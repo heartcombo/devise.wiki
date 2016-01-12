@@ -10,7 +10,7 @@ You will be prompted for modules you want and the scope
 Output
 
     Specify devise scope ('users' by default) : 
-    Devise modules: sessions registrations passwords unlocks confirmations
+    Devise modules: Sessions Registrations Passwords Unlocks Confirmations
     Specify devise module(s) you want to override, separated by a space. (all by default) : 
     Generating controller for sessions ...
     Generating controller for registrations ...
