@@ -1,5 +1,7 @@
 This little script help you to generate Devise controllers in your app in few seconds
 
+NOTE: If you want the scope and modules to be capitalized automatically, you need bash 4+. Otherwise, just capitalize them when you type them in.
+
 Usage
 -----
 Run this script on the ROOT of your Rails app.
@@ -10,7 +12,7 @@ You will be prompted for modules you want and the scope
 Output
 
     Specify devise scope ('users' by default) : 
-    Devise modules: Sessions Registrations Passwords Unlocks Confirmations
+    Devise modules: sessions registrations passwords unlocks confirmations
     Specify devise module(s) you want to override, separated by a space. (all by default) : 
     Generating controller for sessions ...
     Generating controller for registrations ...
