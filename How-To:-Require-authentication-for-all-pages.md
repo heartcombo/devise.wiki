@@ -7,7 +7,7 @@ end
 root to: redirect('/users/sign_in')
 ```
 
-In case your app has only `omniauthable` but no `database_authenticatable`, then the path `/users/signin` would not make sense. Something like following might suit well in such case:
+In case your app has only `omniauthable` but no `database_authenticatable`, then the path `/users/sign_in` would not make sense. Something like following might suit well in such case:
 ```ruby
 authenticated :user do
   root to: 'home#dashboard', as: :authenticated_root
