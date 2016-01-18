@@ -19,7 +19,7 @@ Here we'll use Facebook as an example, but you are free to use whatever and as m
 Next up, you should add the columns "provider" (string) and "uid" (string) to your User model. 
 
 ```rails
-rails g migration AddOmniauthToUsers provider:index uid:index
+rails g migration AddOmniauthToUsers provider:string uid:string
 rake db:migrate
 ```
 
