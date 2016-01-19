@@ -46,7 +46,7 @@ end
 ```
 
 
-You can also Generate view if haven't already
+You can also Generate views if haven't already
 
 ```
 rails generate devise:views users
@@ -54,13 +54,15 @@ rails generate devise:views users
 
 Do the migration ``rake db:migrate``
 
-Restart the server. All done! 
+Restart the server. 
 
-If not using reconfirmable, update the configuration in `config/initializers/devise.rb`
+If you are not using :reconfirmable (i.e leave the commented out lines as they are in the change method described above), update the configuration in `config/initializers/devise.rb`
 
 ```ruby
 config.reconfirmable = false
 ```
+
+Before you can actually _send_ the confirmation mail, you need the Devise::Mailer or a [custom mailer](https://github.com/plataformatec/devise/wiki/How-To:-Use-custom-mailer) configured.
 
 ### Redirecting user
 If you want to redirect the user to a specific url after they clicked the link in the confirmation email, override the after_inactive_sign_up_path in your registrations_controller:
