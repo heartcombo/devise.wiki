@@ -6,7 +6,7 @@ The difficulty to migrate to Devise 2.0 will depend on when you started developi
 
 Devise 2.0 provides two main features:
 
-* Support for e-mail reconfirmation when it changes. You can benefit from this change by setting `Devise.reconfirmable` to true and adding an `unconfirmed_email` column to your Devise models;
+* Support for e-mail reconfirmation when it changes. You can benefit from this change by setting `Devise.reconfirmable` to true and adding an `unconfirmed_email` column to your Devise models (and add the new I18n key mentioned below);
 * Deprecation of Devise's migration methods. **All applications migrating to Devise 2.0 will have to upgrade their original Devise migrations. [This page describes exactly how to do it](https://github.com/plataformatec/devise/wiki/How-To:-Upgrade-to-Devise-2.0-migration-schema-style);**
 
 Besides, a few configuration options were renamed or removed:
@@ -37,6 +37,15 @@ en:
       signed_up_but_unconfirmed: 'A message with a confirmation link has been sent to your email address. Please open the link to activate your account.'
       signed_up_but_inactive: 'You have signed up successfully. However, we could not sign you in because your account is not yet activated.'
       signed_up_but_locked: 'You have signed up successfully. However, we could not sign you in because your account is locked.'
+```
+
+There's also a new key for the reconfirmable feature:
+
+```yaml
+en:
+  devise:
+    registrations:
+      update_needs_confirmation: "You updated your account successfully, but we need to verify your new email address. Please check your email and click on the confirm link to finalize confirming your new email address."
 ```
 
 If you also used Devise's `render_with_scope` method, you may notice that we removed it on 2.0 versions. If you used this method on your controllers (and have properly added your `scoped_path`) you should now only do a `render 'template'`, because Devise overrides Rails's `_prefixes` method and thus the correct path is added to the Rails lookup. 
