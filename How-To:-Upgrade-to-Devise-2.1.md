@@ -20,3 +20,14 @@ Now the `sign_out` through JSON or XML returns a contentless response instead of
 
 The `views/devise/_links.html.erb` has been moved back to `views/devise/shared/_links.html.erb` so if you
 updated customized views in 2.0 you will need to update the path.
+
+### Localization changes
+
+The following I18n keys were added:
+
+```yaml
+en:
+  devise:
+    passwords:
+      no_token: "You can't access this page without coming from a password reset email. If you do come from a password reset email, please make sure you used the full URL provided."
+```
