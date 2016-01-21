@@ -37,7 +37,7 @@ end
 ~~~~  
   
    
-#### 4.  Update the user model with soft_delete method & check is user is active when authenticating  
+#### 4.  Update the user model with soft_delete method & check if user is active when authenticating  
 ~~~~ruby  
   # app/models/user.rb  
   
