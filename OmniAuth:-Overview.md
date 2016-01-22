@@ -229,6 +229,13 @@ config.omniauth :facebook, "APP_ID", "APP_SECRET",
   :client_options => {:ssl => {:ca_file => '/usr/lib/ssl/certs/ca-certificates.crt'}}
 ```
 
+If you are using a strategy that uses the OAuth gem eg [omniauth-oauth](https://github.com/intridea/omniauth-oauth) then specify the certificate file this way:
+
+```ruby
+config.omniauth :facebook, "APP_ID", "APP_SECRET",
+  :client_options => {:ca_file => '/usr/lib/ssl/certs/ca-certificates.crt'}
+```
+
 On OS/X, for development only, it may be easiest just to disable certificate verification because the certificates are stored in the keychain, not the file system:
 
 ```ruby
