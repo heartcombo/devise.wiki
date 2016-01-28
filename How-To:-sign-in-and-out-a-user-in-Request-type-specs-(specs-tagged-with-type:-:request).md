@@ -79,11 +79,11 @@ RSpec.describe "Sessions" do
     
     sign_in user
     get authenticated_root_path
-    expect(request.env['action_controller.instance'].current_user).to eq(user)
+    expect(controller.current_user).to eq(user)
     
     sign_out user
     get authenticated_root_path
-    expect(request.env['action_controller.instance'].current_user).to be_nil
+    expect(controller.current_user).to be_nil
   end
 
 end
