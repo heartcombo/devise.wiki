@@ -111,7 +111,7 @@ end
   end
 ```
 
-### 3) Lists the database fields explicitly for your migrations
+### 3) List the database fields explicitly for your migrations
 
 Since Devise 2.0 helper methods for your migrations are no longer included. Instead, it explicitly lists the database fields.
 
