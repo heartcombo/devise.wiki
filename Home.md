@@ -9,3 +9,4 @@ Welcome to the Devise Wiki where you'll find lots of additional information abou
 * [[Extensions]] - add functionality above and beyond what is included with Devise.
 * [[I18n]] - You may be interested in one of the many translations that are available on our wiki.
 * [[OmniAuth: Overview]] - Devise comes with OmniAuth support out of the box.
+* [Cool Ruby Guy](https://github.com/kirillweb)
