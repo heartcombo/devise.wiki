@@ -15,7 +15,7 @@ This is how you can soft delete a user:
 
   
 #### 2.  Override the delete route in `config/routes.rb`      
-`devise_for :users, :controllers => { :registrations => 'registrations' }`  
+`devise_for :users, :controllers => { :registrations => 'users/registrations' }`  
 
   
 #### 3.  Override `users/registrations#destroy` in registrations controller  
