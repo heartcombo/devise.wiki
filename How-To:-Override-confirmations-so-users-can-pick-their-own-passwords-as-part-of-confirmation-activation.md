@@ -10,9 +10,139 @@ If you do want to allow for a "service preview", in `config/initializers/devise.
 
 If you do **not** want to allow for a "service preview", make sure that `confirm_within` or `allow_unconfirmed_access_for` is set to 0 in `config/initializers/devise.rb`. This is to prevent people from signing in. If you manage several scopes with Devise, you may set `confirm_within` or `allow_unconfirmed_access_for` *per model*, as an option to the `devise` instruction. Thus you could require admins to confirm their account, but allows `2.days` free-sign up for users.
 
-## For Rails 3/4 & Devise 2.0.0
+## For Rails 3/4 & Devise 3.1+
 
-To use Rails 3/4 and Devise 2.0.0, you must do the same as it was to Devise 1.2.x (see below), with a few exceptions. 
+To use Rails 3/4 and Devise 3.1+, you must do the same as in older versions, but with an updated confirmations_controller, because Devise 3.1 introduced encrypted confirmation_tokens.
+
+### 1) Change `render_with_scope` method to render on `ConfirmationsController`
+
+`Devise::Controllers::ScopedViews::render_with_scope` was removed in version 2.0.0. One solution is to call `render` inside your controller, passing the path of the view, as usual.
+
+```ruby
+# app/controllers/confirmations_controller.rb
+class ConfirmationsController < Devise::ConfirmationsController
+  # Remove the first skip_before_filter (:require_no_authentication) if you
+  # don't want to enable logged users to access the confirmation page.
+  skip_before_filter :require_no_authentication
+  skip_before_filter :authenticate_user!
+
+  # PUT /resource/confirmation
+  def update
+    with_unconfirmed_confirmable do
+      if @confirmable.has_no_password?
+        @confirmable.attempt_set_password(params[:user])
+        if @confirmable.valid? and @confirmable.password_match?
+          do_confirm
+        else
+          do_show
+          @confirmable.errors.clear #so that we wont render :new
+        end
+      else
+        @confirmable.errors.add(:email, :password_already_set)
+      end
+    end
+
+    if !@confirmable.errors.empty?
+      self.resource = @confirmable
+      render 'devise/confirmations/new' #Change this if you don't have the views on default path
+    end
+  end
+
+  # GET /resource/confirmation?confirmation_token=abcdef
+  def show
+    with_unconfirmed_confirmable do
+      if @confirmable.has_no_password?
+        do_show
+      else
+        do_confirm
+      end
+    end
+    unless @confirmable.errors.empty?
+      self.resource = @confirmable
+      render 'devise/confirmations/new' #Change this if you don't have the views on default path 
+    end
+  end
+  
+  protected
+
+  def with_unconfirmed_confirmable
+    @confirmable = User.find_or_initialize_with_error_by(:confirmation_token, params[:confirmation_token])
+    if !@confirmable.new_record?
+      @confirmable.only_if_unconfirmed {yield}
+    end
+  end
+
+  def do_show
+    original_token = params[:confirmation_token]
+    confirmation_token = Devise.token_generator.digest(User, :confirmation_token, original_token)
+    @confirmable = User.find_or_initialize_with_error_by(:confirmation_token, confirmation_token)
+    @requires_password = true
+    self.resource = @confirmable
+    render 'devise/confirmations/show' #Change this if you don't have the views on default path
+  end
+
+  def do_confirm
+    @confirmable.confirm
+    set_flash_message :notice, :confirmed
+    sign_in_and_redirect(resource_name, @confirmable)
+  end
+end
+```
+### 2) Add these methods to your user model:
+
+```ruby
+
+  # new function to set the password without knowing the current 
+  # password used in our confirmation controller. 
+  def attempt_set_password(params)
+    p = {}
+    p[:password] = params[:password]
+    p[:password_confirmation] = params[:password_confirmation]
+    update_attributes(p)
+  end
+
+  # new function to return whether a password has been set
+  def has_no_password?
+    self.encrypted_password.blank?
+  end
+
+  # Devise::Models:unless_confirmed` method doesn't exist in Devise 2.0.0 anymore. 
+  # Instead you should use `pending_any_confirmation`.  
+  def only_if_unconfirmed
+    pending_any_confirmation {yield}
+  end
+```
+
+### 3) List the database fields explicitly for your migrations
+
+Since Devise 2.0 helper methods for your migrations are no longer included. Instead, it explicitly lists the database fields.
+
+```ruby
+class AddUserConfirmable < ActiveRecord::Migration
+  def self.up
+    add_column :users, :confirmation_token, :string
+    add_column :users, :confirmed_at, :datetime
+    add_column :users, :confirmation_sent_at, :datetime
+    # add_column :users, :unconfirmed_email, :string # Only if using reconfirmable
+    add_index :users, :confirmation_token, :unique => true
+
+    User.update_all({:confirmed_at => DateTime.now, :confirmation_sent_at => DateTime.now})
+  end
+
+  def self.down
+    remove_column :users, [:confirmed_at, :confirmation_token, :confirmation_sent_at]
+  end
+end
+```
+
+### 4) Update `config/intializers/devise.rb`
+If not using reconfirmable, update the configuration in `config/intializers/devise.rb`
+
+    config.reconfirmable = false
+
+## For Rails 3/4 & Devise 2.x-3.0
+
+To use Rails 3/4 and Devise 2.x-3.0, you must do the same as it was to Devise 1.2.x (see below), with a few exceptions. 
 
 ### 1) Change `render_with_scope` method to render on `ConfirmationsController`
 
