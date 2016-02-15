@@ -142,6 +142,26 @@ class SessionsController < Devise::SessionsController
 end
 ```
 
+#### Or with prepend_before_action
+
+```ruby
+class SessionsController < Devise::SessionsController
+
+  prepend_before_action :recaptcha, only: [:create]
+
+  def recaptcha    
+    if not verify_recaptcha
+      redirect_to "/users/sign_in"
+    end    
+  end
+
+  def create
+    # custom sign-in code
+  end
+
+end
+```
+
 More info about this: [#2016](https://github.com/plataformatec/devise/issues/2106)
 
 ## Captcha with Devise 2.x
