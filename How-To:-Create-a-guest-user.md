@@ -107,5 +107,4 @@ Devise.setup do |config|
 end
 ```
 
-
-    
+Wait a sec... `manager.default_strategies(scope: :user).unshift :guest_user` makes the `:guest_user` strategy the first/zeroth element of the default_strategies array, which means that the `:guest_user` strategy is the first strategy to be run by Warden. Doesn't this mean that once `session[:guest_user_id]` is set, the `guest_user` will be the only thing authenticated, even on successful email/password login? Shouldn't the `:guest_user` strategy be the last Warden strategy attempted?
