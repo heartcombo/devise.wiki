@@ -1,3 +1,5 @@
+# Option 1: With an `Admin` model
+
 First generate the model and migration for the Admin role:
 
 ```sh
@@ -40,7 +42,6 @@ class DeviseCreateAdmins < ActiveRecord::Migration
 end
 ```
 
-
 **Earlier Devise Versions:**
 
 ```ruby
@@ -66,8 +67,9 @@ Routes should be automatically updated to contain the following
 devise_for :admins
 ```
 
-Enjoy!
-Option 2 - Adding an admin attribute
+----
+
+# Option 2: Adding an `admin` attribute
 
 The easiest way of supporting an admin role is to simply add an attribute that can be used to identify administrators.
 
