@@ -44,26 +44,15 @@ Steps 1 - 4 are the same
 ```ruby
 class Users::RegistrationsController < Devise::RegistrationsController
   def create
-    if !verify_recaptcha
-      flash.delete :recaptcha_error
-      build_resource sign_up_params
-      resource.errors.add :base, "There was an error with the recaptcha code below. Please re-enter the code."
-      clean_up_passwords resource
-      respond_with_navigational(resource) { render_with_scope :new }
-    else
-      flash.delete :recaptcha_error
+    if verify_recaptcha
       super
+    else
+      build_resource sign_up_params
+      respond_with_navigational(resource) { render_with_scope :new }
     end
-  end
-  
-  def clean_up_passwords(*args)
-    # Delete or comment out this method to prevent the password fields from 
-    # repopulating after a failed registration
   end
 end
 ```
-
-The `flash.delete :recaptcha_error` gets rid of the default error from the ReCaptcha gem, which in my case kept appearing as "incorrect-captcha-sol".
 
 For Devise 2.x change
 
