@@ -5,27 +5,28 @@ Easiest solution is: you can simply remove the **password_confirmation** field f
 
 The reason for this lies in **lib/devise/models/validatable.rb** in the Devise source:
 
-`module Devise`
-  `module Models`
-    `module Validatable`
+module Devise
+  module Models
+    module Validatable
 
 
-      `def self.included(base)`
+      def self.included(base)
 
-        `base.class_eval do`
-          `#....SNIP...`
-          `validates_confirmation_of :password, :if => :password_required?`
-        `end`
-      `end`
+        base.class_eval do
+          #....SNIP...
+          validates_confirmation_of :password, :if => :password_required?
+        end
+      end
 
-      `#...SNIP...`
+      #...SNIP...
 
-      `def password_required?`
-        `!persisted? || !password.nil? || !password_confirmation.nil?`
-      `end`
-    `end`
-  `end`
-`end`
+      def password_required?
+        !persisted? || !password.nil? || !password_confirmation.nil?
+      end
+    end
+  end
+end
+
 
 
 Note that the validation is only triggered **if password_required?** returns **true**, and **password_required?** will return **false** if the **password_confirmation** field is **nil**.
