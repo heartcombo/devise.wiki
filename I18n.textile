@@ -251,6 +251,7 @@ h4. Romanian (devise.ro.yml)
 
 h4. Russian (devise.ru.yml)
 
+"https://gist.github.com/kirbrown/2d04e83ec79562d5650e":https://gist.github.com/kirbrown/2d04e83ec79562d5650e (for device 3.5.6)
 "https://gist.github.com/baznikin/c26672dcb6e5d607f455":https://gist.github.com/baznikin/c26672dcb6e5d607f455 (for devise 3.4)
 "https://gist.github.com/sekrett/11380738":https://gist.github.com/sekrett/11380738 (for devise 3.2)
 "https://gist.github.com/1242140":https://gist.github.com/1242140, by "@Antiarchitect":https://github.com/Antiarchitect - it has some problems
