@@ -15,3 +15,6 @@ In your User model use
     end
 
 This means your :confirmation_sent_at, :confirmed_at, :confirmation_token, :primary columns will reside in Email model
+
+### Any other ways?
+There is a gem [devise-multi_email](https://github.com/allenwq/devise-multi_email) which implements this properly and further lets you to recover password and send confirmations to any one of the user's emails. 
