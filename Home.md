@@ -1,4 +1,4 @@
-EmilianorkWelcome to the Devise Wiki where you'll find lots of additional information about Devise and answers to the most frequently asked questions.
+Welcome to the Devise Wiki where you'll find lots of additional information about Devise and answers to the most frequently asked questions.
 
 * [Getting Started](https://github.com/plataformatec/devise#getting-started)
 * [Documentation](http://rubydoc.info/github/plataformatec/devise/)
