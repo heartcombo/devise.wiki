@@ -19,3 +19,19 @@ class RegistrationsController < Devise::RegistrationsController
     end
 end
 ```
+
+Alternatively, you can modify the `create` action in `RegistrationsController`:
+
+``` ruby
+class RegistrationsController < Devise::RegistrationsController
+
+  def create
+    super do |resource|
+      verify_recaptcha(model: resource, message: 'reCAPTCHA verification response is incorrect, please try again.')
+    end
+  end
+
+end
+```
+
+Some of the available options for `#verify_recaptcha` can be found [here](https://github.com/ambethia/recaptcha#verify_recaptcha)
