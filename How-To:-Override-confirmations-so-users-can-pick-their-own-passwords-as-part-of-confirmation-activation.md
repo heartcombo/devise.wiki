@@ -75,7 +75,7 @@ class ConfirmationsController < Devise::ConfirmationsController
   def do_show
     original_token = params[:confirmation_token]
     confirmation_token = Devise.token_generator.digest(User, :confirmation_token, original_token)
-    @confirmable = User.find_or_initialize_with_error_by(:confirmation_token, confirmation_token)
+    @confirmable = User.find_or_initialize_with_error_by(:confirmation_token, original_token)
     @requires_password = true
     self.resource = @confirmable
     render 'devise/confirmations/show' #Change this if you don't have the views on default path
