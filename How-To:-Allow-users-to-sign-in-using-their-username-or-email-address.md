@@ -268,7 +268,7 @@ config.confirmation_keys = [ :username ]
 ```
 
 #### Use `find_first_by_auth_conditions` instead of `find_for_database_authentication`
-Replace (in your `Users.rb`):
+Replace (in your `User.rb`):
 ```ruby
 def self.find_for_database_authentication(warden_conditions)
   conditions = warden_conditions.dup
