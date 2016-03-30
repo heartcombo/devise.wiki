@@ -1,4 +1,4 @@
-The proposed way is available since Devise 1.2.rc.
+The proposed way is available since Devise 1.2.rc
 
 ## 1. Make a new controller "registrations_controller.rb" and customize the appropriate method:
 
