@@ -33,7 +33,7 @@ class RegistrationsController < Devise::RegistrationsController
 
 end
 ```
-4. Add the below lines in config/routes.rb
+4. If you are adding reCaptcha in registration page then add the below lines in config/routes.rb.
 
 ``` ruby
 devise_for :users, controllers: { ... , registrations: "user/registrations", ... }
