@@ -33,9 +33,18 @@ class RegistrationsController < Devise::RegistrationsController
 
 end
 ```
-4. If you are adding reCaptcha in registration page then add the below lines in config/routes.rb.
+4. If you are adding reCaptcha in registration page then add the below lines in config/routes.rb. The first one is configuration of devise generated controller (rails g devise:controller [scope]), but if you are using your own "registrations_controller.rb" then use it accordingly.
+
+a) For Devise Generated Controller Route Settings (config/routes.rb):
 
 ``` ruby
 devise_for :users, controllers: { ... , registrations: "user/registrations", ... }
 ```
+
+b) For custom "registrations_controller.rb" in "app/controller" directory, use this Route Settings (config/routes.rb):
+
+``` ruby
+devise_for :users, controllers: { ... , registrations: "registrations", ... }
+```
+
 Some of the available options for `#verify_recaptcha` can be found [here](https://github.com/ambethia/recaptcha#verify_recaptcha)
