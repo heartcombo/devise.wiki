@@ -33,5 +33,9 @@ class RegistrationsController < Devise::RegistrationsController
 
 end
 ```
+4. Add the below lines in config/routes.rb
 
+``` ruby
+devise_for :users, controllers: { ... , registrations: "user/registrations", ... }
+```
 Some of the available options for `#verify_recaptcha` can be found [here](https://github.com/ambethia/recaptcha#verify_recaptcha)
