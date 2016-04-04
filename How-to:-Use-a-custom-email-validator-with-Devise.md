@@ -6,22 +6,14 @@ The Devise email validator is intentionally relaxed to reduce the likelihood of 
 
 Rails permits custom validators, so it is quite simple to add your own custom email validator, and no change to Devise is necessary (as long as you want Devise's built-in validator to also be applied). You'll get the union of the two validators, eg, an email has to pass both validators. If your custom validator is "more strict" than Devise's validator (as in this example), your app will have the benefit of the stricter validation automatically.
 
-One approach to a non-regex email validation is documented at 
-http://my.rails-royce.org/2010/07/21/email-validation-in-ruby-on-rails-without-regexp/
-
-N.B. If your goal is to replace, not supplement, Devise's email validator, the same blog also outlines how to here:
-
-http://my.rails-royce.org/2010/10/20/rails-how-to-skip-or-remove-validations-in-a-model/
 
 If your goal is to supplement, but not replace, the Devise email validation, the approach is simpler:
 
-1) Add to your User model:
+Add to your User model:
 
 ```ruby
 validates :email, :presence => true, :email => true
 ```
-
-2) Add to the app/validators directory, copied verbatim from http://my.rails-royce.org/2010/07/21/email-validation-in-ruby-on-rails-without-regexp/ 
 
 (Update 2015-Mar-24: the :tree method used was private and is no longer available. A limited check/hack would be to ensure the domain contains at least one '.')
 
@@ -46,7 +38,7 @@ class EmailValidator < ActiveModel::EachValidator
       # We exclude valid email values like <user@localhost.com>
       # Hence we use m.__send__(tree).domain
       # r &&= (t.domain.dot_atom_text.elements.size > 1)
-    rescue Exception => e   
+    rescue   
       r = false
     end
     record.errors[attribute] << (options[:message] || "is invalid") unless r
