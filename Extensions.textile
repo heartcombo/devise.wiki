@@ -72,6 +72,8 @@ h3. Miscellaneous
 *any_login* - easy login with any user to make your development life easier.
 "https://github.com/igorkasyanchuk/any_login":https://github.com/igorkasyanchuk/any_login
 
+*devise-verifiable* - Adds a second step to Devise's signup process. Useful if you want to collect extra information or verify user's identity through a 3rd-party service. "github.com/Rodrigora/devise-verifiable":github.com/Rodrigora/devise-verifiable
+
 h3. External authentication integration
 
 *devise-browserid* - Adds support for Mozilla Persona / BrowserID authentication. 
