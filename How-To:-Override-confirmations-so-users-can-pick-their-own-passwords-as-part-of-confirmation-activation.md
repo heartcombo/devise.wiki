@@ -142,6 +142,8 @@ If not using reconfirmable, update the configuration in `config/intializers/devi
 
     config.reconfirmable = false
 
+**Please note:** you will also need to add a custom confirmations view and to override `User#password_required?` if you are using the Validatable strategy. See the examples for older versions below.
+
 ## For Rails 3/4 & Devise 2.x-3.0
 
 To use Rails 3/4 and Devise 2.x-3.0, you must do the same as it was to Devise 1.2.x (see below), with a few exceptions. 
