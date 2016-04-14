@@ -4,11 +4,11 @@ Since version 1.5, Devise supports OmniAuth 1.0 forward which will be the versio
 
 # Before you start
 
-Remember that config.omniauth adds omniauth provider middleware to your application. This means you should **not** add this provider middleware again in config/initializers/omniauth.rb as they'll clash with each other and result in always-failing authentication.
+Remember that config.omniauth adds omniauth provider middleware to your application. This means you should **not** add this provider middleware again in `config/initializers/omniauth.rb` as they'll clash with each other and result in always-failing authentication.
 
 # Facebook example
 
-The first step then is to add an OmniAuth gem to your application. This can be done in our Gemfile:
+The first step then is to add an OmniAuth gem to your application. This can be done in our `Gemfile`:
 
 ```ruby
 gem 'omniauth-facebook'
@@ -23,7 +23,7 @@ rails g migration AddOmniauthToUsers provider:string uid:string
 rake db:migrate
 ```
 
-Next, you need to declare the provider in your config/initializers/devise.rb:
+Next, you need to declare the provider in your `config/initializers/devise.rb`:
 
 ```ruby
 config.omniauth :facebook, "APP_ID", "APP_SECRET"
@@ -39,7 +39,7 @@ and replace `APP_ID` and `APP_SECRET` with your app id and secret.
 
 To alter the permissions or scopes requested, check the [omniauth-facebook](https://github.com/mkdynamic/omniauth-facebook) gem's README.
 
-After configuring your strategy, you need to make your model (e.g. app/models/user.rb) omniauthable:
+After configuring your strategy, you need to make your model (e.g. `app/models/user.rb`) omniauthable:
 
 ```ruby
 devise :omniauthable, :omniauth_providers => [:facebook]
@@ -49,7 +49,7 @@ _Note: If you're running a rails server, you'll need to restart it to recognize 
 
 Currently, Devise only allows one model to be omniauthable. If you want to use OmniAuth with multiple models, check out [OmniAuth with multiple models](https://github.com/plataformatec/devise/wiki/OmniAuth-with-multiple-models).
 
-After making a model named `User` omniauthable and if `devise_for :users` was already added to your config/routes.rb, Devise will create the following url methods:
+After making a model named `User` omniauthable and if `devise_for :users` was already added to your `config/routes.rb`, Devise will create the following url methods:
 
 * user_omniauth_authorize_path(provider)
 * user_omniauth_callback_path(provider)
@@ -62,13 +62,13 @@ Note that devise does not create *_url methods. While you will never use the cal
 
 _Note: The symbol passed to the_ user_omniauth_authorize_path _method matches the symbol of the provider passed to Devise's config block. Please check that omniauth-* gem's README to know which symbol you should pass._
 
-By clicking on the above link, the user will be redirected to Facebook. (If this link doesn't exist, try restarting the server.) After inserting their credentials, they will be redirected back to your application's callback method. To implement a callback, the first step is to go back to our config/routes.rb file and tell Devise in which controller we will implement Omniauth callbacks:
+By clicking on the above link, the user will be redirected to Facebook. (If this link doesn't exist, try restarting the server.) After inserting their credentials, they will be redirected back to your application's callback method. To implement a callback, the first step is to go back to our `config/routes.rb` file and tell Devise in which controller we will implement Omniauth callbacks:
 
 ```ruby
 devise_for :users, :controllers => { :omniauth_callbacks => "users/omniauth_callbacks" }
 ```
 
-Now we just add the file "app/controllers/users/omniauth_callbacks_controller.rb":
+Now we just add the file `app/controllers/users/omniauth_callbacks_controller.rb`:
 
 ```ruby
 class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
@@ -108,7 +108,7 @@ This action has a few aspects worth describing:
 
 4. In case the user is not persisted, we store the OmniAuth data in the session. Notice we store this data using "devise." as key namespace. This is useful because Devise removes all the data starting with "devise." from the session whenever a user signs in, so we get automatic session clean up. At the end, we redirect the user back to our registration form.
 
-After the controller is defined, we need to implement the `from_omniauth` method in our model (e.g. app/models/user.rb):
+After the controller is defined, we need to implement the `from_omniauth` method in our model (e.g. `app/models/user.rb`):
 
 ```ruby
 def self.from_omniauth(auth)
