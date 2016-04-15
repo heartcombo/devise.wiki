@@ -2,7 +2,7 @@ You can override the default behaviour by creating an `after_sign_in_path_for` [
 
 ```ruby
 def after_sign_in_path_for(resource_or_scope)
- current_user_path
+ current_user
 end
 ```
 
