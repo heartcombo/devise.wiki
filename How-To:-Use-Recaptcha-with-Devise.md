@@ -20,19 +20,6 @@ class RegistrationsController < Devise::RegistrationsController
 end
 ```
 
-Alternatively, you can modify the `create` action in `RegistrationsController`:
-
-``` ruby
-class RegistrationsController < Devise::RegistrationsController
-
-  def create
-    super do |resource|
-      verify_recaptcha(model: resource, message: 'reCAPTCHA verification response is incorrect, please try again.')
-    end
-  end
-
-end
-```
 4. If you are adding reCaptcha in registration page then add the below lines in config/routes.rb. The first one is configuration of devise generated controller (rails g devise:controller [scope]), but if you are using your own "registrations_controller.rb" then use it accordingly.
 
 a) For Devise Generated Controller Route Settings (config/routes.rb):
