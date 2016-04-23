@@ -323,4 +323,5 @@ h4. Thai (devise.th.yml)
 "https://gist.github.com/73e186ddd80d625ac3af":https://gist.github.com/73e186ddd80d625ac3af by "@not001praween001":https://github.com/not001praween001
 
 h4. Myanmar (devise.my.yml)
+
 "https://gist.github.com/dreamingblackcat/9b1e168c77973715ae6c":https://gist.github.com/dreamingblackcat/9b1e168c77973715ae6c by "@dreamingblackcat":https://github.com/dreamingblackcat
