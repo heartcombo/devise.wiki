@@ -20,7 +20,9 @@ Now we are ready to create the model used by devise to store user details needed
 
     $ bundle exec rails generate devise:user
 
-This will generate the 'user' model with attributes including email and password. Since we are going to use 'username' instead of email, we will need to add 'username' to our model. But first lets 
+This will generate the 'user' model with attributes including email and password. Since we are going to use 'username' instead of email, we will need to add 'username' to our model. But first lets get the default setup to work before customizing it.
+
+   
 
 
 
