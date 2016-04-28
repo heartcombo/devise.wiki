@@ -6,9 +6,24 @@ The following instructions are tested with rails 4.2.6 and devise 4.0.0
 
 Add the following line to the Gemfile
 
+Before we can add devise, we need to have a rails application with a root path that points to a page created by us. The standard homepage that is provided by rails when you start should not be used.
+
+First add devise to the Gemfile
     gem 'devise'
 
 And then do
+
     $ bundle install
+    $ bundle exec rails generate devise:install
+
+Now we are ready to create the model used by devise to store user details needed for authentication. Let's call our model 'user'
+
+    $ bundle exec rails generate devise:user
+
+This will generate the 'user' model with attributes including email and password. Since we are going to use 'username' instead of email, we will need to add 'username' to our model. But first lets 
+
+
+
+
 
 
