@@ -39,6 +39,16 @@ First we need to add the 'username' attribute to the Model
 
     rails generate migration add_username_to_users username:string:uniq
 
+Then we need to tell devise that we want to use username as the 'authentication key'
+Open the devise.rb filein the config/initializers/ folder. You will find the following line which is commented out
+
+    #config.authentication_keys = [:email]
+
+As that line is commented out, at the moment no Authentication_keys are specified. Which means email will be used as the default. But if we need to specify anything other than the email, we need to specify this in the file. Since we are going to use the username, we have to uncomment the above line and replace :email with :username as shown below.
+
+    config.authentication_keys = [:username]
+
+
 
 
 
