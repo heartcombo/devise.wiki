@@ -32,6 +32,11 @@ Every controller should check for authentication before allowing access. So we c
 
 Now you should be able to test it. If you now start your server and try to access your root path you will see a login screen.
 
+       <p class="notice"><%= notice %></p>
+       <p class="alert"><%= alert %></p>
+
+config.assets.initialize_on_precompile = false
+
 
 ## Using username instead of email
 
