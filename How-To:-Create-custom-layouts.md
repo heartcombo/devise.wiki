@@ -2,8 +2,22 @@ If you simply want to use a custom layout across every Devise views, you can sim
 
 If you would like be more specific about how your custom layouts for Devise, you have two main options:
 
-1. Define layouts in the ApplicationController
-1. Define layouts in config (config/environment.rb for rails 2, config/application.rb in rails 3)
+1. Define layouts in the Controller
+2. Define layouts in the ApplicationController
+3. Define layouts in config (config/environment.rb for rails 2, config/application.rb in rails 3)
+
+## Define in Controller
+The most straightforward method to edit a layout file is:
+
+```
+class User::RegistrationsController < Devise::RegistrationsController
+  layout 'dashboard', only: [:edit]
+
+  def edit
+    super
+  end
+end
+```
 
 ## Define in ApplicationController
 By using the `devise_controller?` helper you can determine when a Devise controller is active and respond accordingly. To have Devise use a separate layout to the rest of your application, you could do something like this:
