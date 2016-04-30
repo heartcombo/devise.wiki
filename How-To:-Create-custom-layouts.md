@@ -7,7 +7,7 @@ If you would like be more specific about how your custom layouts for Devise, you
 3. Define layouts in config (config/environment.rb for rails 2, config/application.rb in rails 3)
 
 ## Define in Controller
-The most straightforward method to edit a layout file is:
+The laziest method is to add a layout definition to the top of the controller and limit it to the needed action:
 
 ```
 class User::RegistrationsController < Devise::RegistrationsController
