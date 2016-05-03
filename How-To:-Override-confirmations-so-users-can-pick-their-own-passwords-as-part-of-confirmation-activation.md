@@ -14,6 +14,8 @@ If you do **not** want to allow for a "service preview", make sure that `confirm
 
 To use Rails 3/4 and Devise 3.1+, you must do the same as in older versions, but with an updated confirmations_controller, because Devise 3.1 introduced encrypted confirmation_tokens.
 
+**Note:** *For Devise 3.5.2+ the confirmation_token is no longer encrypted! Code snippets below must be adjusted accordingly.*
+
 ### 1) Change `render_with_scope` method to render on `ConfirmationsController`
 
 `Devise::Controllers::ScopedViews::render_with_scope` was removed in version 2.0.0. One solution is to call `render` inside your controller, passing the path of the view, as usual.
