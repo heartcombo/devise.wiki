@@ -10,11 +10,9 @@ If you do want to allow for a "service preview", in `config/initializers/devise.
 
 If you do **not** want to allow for a "service preview", make sure that `confirm_within` or `allow_unconfirmed_access_for` is set to 0 in `config/initializers/devise.rb`. This is to prevent people from signing in. If you manage several scopes with Devise, you may set `confirm_within` or `allow_unconfirmed_access_for` *per model*, as an option to the `devise` instruction. Thus you could require admins to confirm their account, but allows `2.days` free-sign up for users.
 
-## For Rails 3/4 & Devise 3.1+
+## For Rails 3/4 & Devise 3.1-3.5.1
 
-To use Rails 3/4 and Devise 3.1+, you must do the same as in older versions, but with an updated confirmations_controller, because Devise 3.1 introduced encrypted confirmation_tokens.
-
-**Note:** *For Devise 3.5.2+ the confirmation_token is no longer encrypted! Code snippets below must be adjusted accordingly.*
+To use Rails 3/4 and Devise 3.1-3.5.1, you must do the same as in older versions, but with an updated confirmations_controller, because Devise 3.1 introduced encrypted confirmation_tokens (and removed it again in Devise 3.5.2).
 
 ### 1) Change `render_with_scope` method to render on `ConfirmationsController`
 
@@ -146,7 +144,7 @@ If not using reconfirmable, update the configuration in `config/intializers/devi
 
 **Please note:** you will also need to add a custom confirmations view and to override `User#password_required?` if you are using the Validatable strategy. See the examples for older versions below.
 
-## For Rails 3/4 & Devise 2.x-3.0
+## For Rails 3/4 & Devise 2.x-3.0, Devise 3.5.2+
 
 To use Rails 3/4 and Devise 2.x-3.0, you must do the same as it was to Devise 1.2.x (see below), with a few exceptions. 
 
