@@ -17,7 +17,7 @@ Notice: This'll work if you didn't do any modification in your **routes.rb** fil
 Notice 2: If you use the latest Devise with Strong Parameters, you should add this line to your ApplicationController.rb :
 ```ruby
 class ApplicationController < ActionController::Base
-  before_filter :configure_permitted_parameters, if: :devise_controller?
+  before_action :configure_permitted_parameters, if: :devise_controller?
 
   def configure_permitted_parameters
     devise_parameter_sanitizer.for(:account_update) { |u| 
@@ -57,7 +57,7 @@ But sometimes, developers want to provide their custom actions that change the p
 ```ruby
 class UsersController < ApplicationController
   
-  before_filter :authenticate_user!
+  before_action :authenticate_user!
 
   def edit
     @user = current_user
