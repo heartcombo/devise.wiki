@@ -22,7 +22,7 @@ _app/controllers/registrations_controller.rb:_
 ``` ruby 
 class RegistrationsController < Devise::RegistrationsController
 
-  before_action :one_user_registered?
+  before_action :one_user_registered?, only: [:new, :create]
   
   protected
 
