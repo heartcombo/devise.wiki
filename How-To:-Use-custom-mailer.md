@@ -10,7 +10,9 @@ end
 
 Then, in your `config/initializers/devise.rb`, set `config.mailer` to `"MyMailer"`.
 
-You may now use your `MyMailer` in the same way as any other mailer. In case you want to override specific mails to add extra headers, you can do so by simply overriding the method and calling `super` at the end of your custom method, to trigger Devise's default behavior. For instance, we can add a new header for the confirmation_instructions e-mail as follow:
+You may now use your `MyMailer` in the same way as any other mailer. In case you want to override specific mails to add extra headers, you can do so by simply overriding the method and calling `super` at the end of your custom method, to trigger Devise's default behavior. 
+
+For instance, we can add a new header for the `confirmation_instructions` e-mail as follow:
 
 ```ruby
 def confirmation_instructions(record, token, opts={})
