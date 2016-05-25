@@ -236,6 +236,7 @@ script/generate devise_views
 ```
 
 *Use :login and not :username in the sessions/new.html.erb*
+
 `registrations/new.html.erb`:
 
 ```diff
