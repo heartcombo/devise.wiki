@@ -228,8 +228,6 @@ script/generate devise_views
 
 `sessions/new.html.erb`:
 
-*Use :login and not :username in the sessions/new.html.erb*
-
 ```diff
   -  <p><%= f.label :email %><br />
   -  <%= f.email_field :email %></p>
@@ -237,6 +235,7 @@ script/generate devise_views
   +  <%= f.text_field :login %></p>
 ```
 
+*Use :login and not :username in the sessions/new.html.erb*
 `registrations/new.html.erb`:
 
 ```diff
