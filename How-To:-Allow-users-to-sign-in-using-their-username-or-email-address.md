@@ -227,12 +227,13 @@ script/generate devise_views
 ### Modify the views
 
 `sessions/new.html.erb`:
+_Use :login and not :username in the sessions/new.html.erb_
 
 ```diff
   -  <p><%= f.label :email %><br />
   -  <%= f.email_field :email %></p>
-  +  <p><%= f.label **:login** %><br />
-  +  <%= f.text_field **:login** %></p>
+  +  <p><%= f.label :login %><br />
+  +  <%= f.text_field :login %></p>
 ```
 
 `registrations/new.html.erb`:
