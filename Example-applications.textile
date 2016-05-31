@@ -22,5 +22,4 @@ h2. Older Examples
 |_. Author |_. Project |_. Comments |
 | Andi Altendorfer | "Community Base Application (CBA)":http://github.com/iboard/CBA | Rails 3.2, Devise 1.4.2, OmniAuth 1.0.2, Mongoid, CanCan, Paperclip, etc. |
 | W.R. de Vos | "rails_template":https://github.com/foxycoder/rails_template | Rails 3.2, Devise 2.1.2, Oauth with Facebook and Google login (OmniAuth 1.1.1), Mongoid, Cancan, Carrierwave, Rspec, Cucumber |
-| Fernando Tapia Rico | "Devise, OmniAuth, Mongoid":https://github.com/fertapric/rails3-mongoid-devise-omniauth | Combines Devise 1.3.0dev and OmniAuth 0.2.0 for use with MongoDB |
 
