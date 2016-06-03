@@ -12,3 +12,6 @@ Example: add the following line to user.rb in app/models directory. Edit Regex t
            end
         end
       end
+
+
+Afterwards, password created by the user, admin must meet the regex requirements.
