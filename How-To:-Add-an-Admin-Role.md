@@ -118,3 +118,7 @@ The code below can be used to grant admin status to the current user.
 ```ruby
 current_user.update_attribute :admin, true
 ```
+
+### Questions
+
+* Any ideas on how to add a super admin user in addition to admin user?
