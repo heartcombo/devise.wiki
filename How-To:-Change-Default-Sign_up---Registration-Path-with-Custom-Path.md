@@ -7,7 +7,7 @@ Devise uses the default sign_path which is `/users/sign_up`. If for some reason 
 Rails.application.routes.draw do
   devise_scope :user do
     get "/sign_in" => "devise/sessions#new" //custom path to login/sign_in
-    get "/sign_up" => "devise/sessions#new", as: "new_user_registration" // custom path to sign_up/registration
+    get "/sign_up" => "devise/registrations#new", as: "new_user_registration" // custom path to sign_up/registration
   end
 
   # Below for all other routes:
