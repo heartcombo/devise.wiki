@@ -39,12 +39,32 @@ end
 
 If you don't put stored_location_for before request.referer you'll get some weird behaviour and sometimes, you won't get to the stored location.
 
-Add below snippet to new action of Devise::SessionsController if you want add customise redirect url
+Add below snippet to new action of Devise::SessionsController if you want to customise redirect url
   
 ```ruby
 if params[:redirect_to].present?
   store_location_for(resource, params[:redirect_to])	
 end
+```
+
+Or you can do this in a controller you inherit from `Devise::SessionsController` - first, in `controllers/users/sessions_controller.rb`:
+
+```ruby
+module Users
+  class SessionsController < Devise::SessionsController
+   def new
+     self.resource = resource_class.new(sign_in_params)
+     store_location_for(resource, params[:redirect_to])
+     super
+   end
+  end
+end
+```
+
+In `config/routes.rb`, you would have also added:
+
+```ruby
+devise_for :users, controllers: {sessions: 'users/sessions'}
 ```
 
 ## Preventing redirect loops
