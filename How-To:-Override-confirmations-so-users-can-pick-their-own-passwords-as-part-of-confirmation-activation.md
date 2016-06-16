@@ -146,7 +146,7 @@ If not using reconfirmable, update the configuration in `config/intializers/devi
 
 ## For Rails 3/4 & Devise 2.x-3.0, Devise 3.5.2+
 
-To use Rails 3/4 and Devise 2.x-3.0, you must do the same as it was to Devise 1.2.x (see below), with a few exceptions. 
+You'll also need to copy the route changes and add the template as specified for **For Rails 3 & Devise 1.2x**, as well as any other parts of necessary code.
 
 ### 1) Change `render_with_scope` method to render on `ConfirmationsController`
 
@@ -223,6 +223,12 @@ end
 ### 2) Add these methods to your user model:
 
 ```ruby
+  def password_match?
+     self.errors[:password] << "can't be blank" if password.blank?
+     self.errors[:password_confirmation] << "can't be blank" if password_confirmation.blank?
+     self.errors[:password_confirmation] << "does not match password" if password != password_confirmation
+     password == password_confirmation && !password.blank?
+  end
 
   # new function to set the password without knowing the current 
   # password used in our confirmation controller. 
