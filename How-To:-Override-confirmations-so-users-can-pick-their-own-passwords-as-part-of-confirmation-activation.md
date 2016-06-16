@@ -365,7 +365,7 @@ end
 <%= form_for resource, :as => resource_name, :url => update_user_confirmation_path, :html => {:method => 'put'}, :id => 'activation-form' do |f| %>
   <%= devise_error_messages! %>
   <fieldset>
-    <legend>Account Activation<% if resource.user_name %> for <%= resource.user_name %><% end %></legend>
+    <legend>Account Activation<% if resource.try(:user_name) %> for <%= resource.user_name %><% end %></legend>
 
   <% if @requires_password %>
       <p><%= f.label :password,'Choose a Password:' %> <%= f.password_field :password %></p>
