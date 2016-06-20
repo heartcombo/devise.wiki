@@ -1,7 +1,7 @@
 If you find yourself needing to introduce lockable to your User model (stored as the users table) after the application has already been used for sometime.
 
 First, update the lockable configuration properties in `config/initializers/devise.rb` to your liking.
-```
+```ruby
   # ==> Configuration for :lockable
   # Defines which strategy will be used to lock an account.
   # :failed_attempts = Locks an account after a number of failed attempts to sign in.
@@ -30,17 +30,17 @@ First, update the lockable configuration properties in `config/initializers/devi
 ```
 
 Then, add devise `:lockable` to your `models/user.rb` file
-```
+```ruby
 devise :registerable, :locakble
 ```
 
 Then, do the migration as:
-```
+```shell
 rails g migration add_lockable_to_devise
 ```
 
 Will generate `db/migrate/YYYYMMDDxxx_add_lockable_to_devise.rb`. Add the following to it in order to do the migration.
-```
+```ruby
 class AddLockableToDevise < ActiveRecord::Migration
   def change
     add_column :users, :failed_attempts, :integer, default: 0, null: false # Only if lock strategy is :failed_attempts
@@ -51,7 +51,7 @@ end
 ```
 
 You can also Generate views if haven't already
-```
+```shell
 rails generate devise:views users
 ```
 Do the migration `rake db:migrate`
