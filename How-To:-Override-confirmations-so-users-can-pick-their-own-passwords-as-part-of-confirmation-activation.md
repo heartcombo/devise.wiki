@@ -146,7 +146,7 @@ If not using reconfirmable, update the configuration in `config/intializers/devi
 
 ## For Rails 3/4 & Devise 2.x-3.0, Devise 3.5.2+
 
-You'll also need to copy the route changes and add the template as specified for **For Rails 3 & Devise 1.2x**, as well as any other parts of necessary code.
+You'll also need to copy the route changes and add the template as specified for **For Rails 3 & Devise 1.2x**, as well as any other parts of necessary code. If you are using the Validatable strategy you should also override `User#password_required?` as specified in **For Rails 3 & Devise 1.2x**.
 
 ### 1) Change `render_with_scope` method to render on `ConfirmationsController`
 
