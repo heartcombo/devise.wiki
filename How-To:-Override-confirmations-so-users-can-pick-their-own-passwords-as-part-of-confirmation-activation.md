@@ -137,8 +137,8 @@ class AddUserConfirmable < ActiveRecord::Migration
 end
 ```
 
-### 4) Update `config/intializers/devise.rb`
-If not using reconfirmable, update the configuration in `config/intializers/devise.rb`
+### 4) Update `config/initializers/devise.rb`
+If not using reconfirmable, update the configuration in `config/initializers/devise.rb`
 
     config.reconfirmable = false
 
@@ -273,8 +273,8 @@ class AddUserConfirmable < ActiveRecord::Migration
 end
 ```
 
-### 4) Update `config/intializers/devise.rb`
-If not using reconfirmable, update the configuration in `config/intializers/devise.rb`
+### 4) Update `config/initializers/devise.rb`
+If not using reconfirmable, update the configuration in `config/initializers/devise.rb`
 
     config.reconfirmable = false
 
