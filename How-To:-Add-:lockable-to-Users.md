@@ -31,7 +31,7 @@ First, update the lockable configuration properties in `config/initializers/devi
 
 Then, add devise `:lockable` to your `models/user.rb` file
 ```ruby
-devise :registerable, :locakble
+devise :registerable, :lockable
 ```
 
 Then, do the migration as:
