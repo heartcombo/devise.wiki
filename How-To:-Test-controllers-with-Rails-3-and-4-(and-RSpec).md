@@ -1,5 +1,7 @@
 First, be sure to [speed up your tests](https://github.com/plataformatec/devise/wiki/Speed-up-your-unit-tests)!
 
+Check the [source](https://github.com/plataformatec/devise/blob/master/lib/devise/test/controller_helpers.rb) for the current best practice regarding controller testing with Devise.
+
 ## Controller tests (Test::Unit)
 
 To sign in as admin for a given test case, just do:
