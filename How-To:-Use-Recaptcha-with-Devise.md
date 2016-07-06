@@ -32,4 +32,9 @@ b) For custom "registrations_controller.rb" in "app/controller" directory, use t
 devise_for :users, controllers: { ... , registrations: "registrations", ... }
 ```
 
+``` show recaptcha error, add below line, where you want show flash, ex. registrations\new.html.erb
+  <%= flash[:recaptcha_error] %> # <== add this one
+  <%= recaptcha_tags %>
+```
+
 Some of the available options for `#verify_recaptcha` can be found [here](https://github.com/ambethia/recaptcha#verify_recaptcha)
