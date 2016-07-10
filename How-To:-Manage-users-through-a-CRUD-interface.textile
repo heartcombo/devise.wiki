@@ -42,4 +42,4 @@ end
     end</code></pre>
 
 
-<pre><code> # enter examples of other CRUD actions </code></pre>
+<pre><code> # enter other examples of other CRUD actions below: </code></pre>
