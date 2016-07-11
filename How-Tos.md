@@ -103,6 +103,7 @@ Feel free to add your own how-to and categorize it in this list.
 ## Special Configurations
 
 * [Add :confirmable to Users](https://github.com/plataformatec/devise/wiki/How-To:-Add-:confirmable-to-Users)
+* [Add :lockable to Users](https://github.com/plataformatec/devise/wiki/How-To:-Add-:lockable-to-Users)
 * [Create a custom encryptor](https://github.com/plataformatec/devise/wiki/How-To:-Create-a-custom-encryptor)
 * [Create Haml and Slim Views](https://github.com/plataformatec/devise/wiki/How-To:-Create-Haml-and-Slim-Views)
 * [Configure a master password](https://github.com/plataformatec/devise/wiki/How-To:-Configure-a-master-password)
