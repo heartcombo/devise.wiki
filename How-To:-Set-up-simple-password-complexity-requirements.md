@@ -6,7 +6,7 @@ Example: add the following line to user.rb in app/models directory. Edit Regex t
 
       validate :password_complexity
       def password_complexity
-        if !password.present?
+        if password.present?
            if !password.match(/^(?=.*[a-z])(?=.*[A-Z])/) 
              errors.add :password, "Password complexity requirement not met"
            end
