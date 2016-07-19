@@ -10,8 +10,6 @@ h3. Use the devise-i18n gem
 
 An effort to homogenize translations for devise is being made here: "https://github.com/tigrish/devise-i18n":https://github.com/tigrish/devise-i18n
 
-For devise views use "https://github.com/mcasimir/devise-i18n-views":https://github.com/mcasimir/devise-i18n-views
-
 h3. Use a custom locale file
 
 Alternatively use one of the following locale files.
