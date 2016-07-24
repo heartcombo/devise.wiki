@@ -340,6 +340,6 @@ Another way to do this is me.com and gmail style. You allow an email or the user
   # You might want to use the self.find_first_by_auth_conditions(warden_conditions) above instead
   # instead of using this find_for_database_authentication as this one causes problems.
   # def self.find_for_database_authentication(conditions)
-  #   self.where(:yusername => conditions[:email]).first || self.where(:email => conditions[:email]).first
+  #   where(:username => conditions[:email]).first || where(:email => conditions[:email]).first
   # end
 ```
