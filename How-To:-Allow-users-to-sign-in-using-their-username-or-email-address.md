@@ -168,6 +168,9 @@ def validate_username
   end
 end
 ```
+
+However, note that relying ONLY on this second validation still allows a user to choose someone else's valid email address as a username, as long as that email is not yet associated with an account. This should therefore be used only as a backup validation.
+
 #### For Mongoid:
 
 Note: This code for Mongoid does some small things differently than the ActiveRecord code above.  Would be great if someone could port the complete functionality of the ActiveRecord code over to Mongoid [basically you need to port the 'where(conditions)'].  It is not required but will allow greater flexibility.
