@@ -187,7 +187,7 @@ h4. Indonesian (devise.id.yml)
 
 h4. Italian (devise.it.yml)
 
-"https://gist.github.com/iwan/91c724774594c8b484c95ff1db5d1a15":https://gist.github.com/iwan/91c724774594c8b484c95ff1db5d1a15, by "epistrephein":https://github.com/epistrephein and "@iwan":https://github.com/iwan (Devise 4.2)
+"https://gist.github.com/iwan/91c724774594c8b484c95ff1db5d1a15":https://gist.github.com/iwan/91c724774594c8b484c95ff1db5d1a15, by "epistrephein":https://github.com/epistrephein and "@iwan":https://github.com/iwan
 "https://gist.github.com/epistrephein/fc6d1bc7081af8d9f0ee":https://gist.github.com/epistrephein/fc6d1bc7081af8d9f0ee, by "epistrephein":https://github.com/epistrephein (Devise 3.5)
 "https://gist.github.com/xpepper/8052632":https://gist.github.com/xpepper/8052632, by "xpepper":https://github.com/xpepper (Devise 3.2)
 "https://gist.github.com/fuzziness/5262777":https://gist.github.com/fuzziness/5262777, by "@fuzziness":https://github.com/fuzziness (Devise 2.2)
