@@ -40,6 +40,8 @@ $ rake db:seed
 class User < ActiveRecord::Base
   belongs_to :role
   before_create :set_default_role
+  # or 
+  # before_validation :set_default_role 
 
   private
   def set_default_role
