@@ -65,17 +65,21 @@ config.reconfirmable = false
 Before you can actually _send_ the confirmation mail, you need the Devise::Mailer or a [custom mailer](https://github.com/plataformatec/devise/wiki/How-To:-Use-custom-mailer) configured.
 
 ### Redirecting user
-If you want to redirect the user to a specific url after they clicked the link in the confirmation email, override the after_inactive_sign_up_path in your registrations_controller:
+If you want to redirect the user to a specific url after they clicked the link in the confirmation email, override the after_confirmation_path_for in your confirmations_controller:
 
-(*** I think this part is wrong? The overwritten method should be after_confirmation_path_for in Devise::ConfirmationsController. The authors please confirm. ***)
+Create a new `confirmations_controller.rb` in `app/controllers` directory:
 ```ruby
-class Users::RegistrationsController < Devise::RegistrationsController
-  def after_inactive_sign_up_path_for(resource_or_scope)
-    session["user_return_to"] || root_path
+class ConfirmationsController < Devise::ConfirmationsController
+  private
+  def after_confirmation_path_for(resource_name, resource)
+    your_new_after_confirmation_path
   end
 end
 ```
+In `config/routes.rb`, add this line so that Devise will use your custom ConfirmationsController. This assumes Devise operates on users table (you may edit to match yours).
 
+`devise_for :users, controllers: { confirmations: 'confirmations' }`
+Restart the web server, and you should have it.
 
 ### Allowing Unconfirmed Access
 If you want to add a "grace period" where unconfirmed users may still login, use the `allow_unconfirmed_access_for` config option (which defaults to 0):  
