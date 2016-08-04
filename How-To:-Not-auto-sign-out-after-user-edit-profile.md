@@ -1,0 +1,1 @@
+http://stackoverflow.com/questions/4264750/devise-logging-out-automatically-after-password-change
