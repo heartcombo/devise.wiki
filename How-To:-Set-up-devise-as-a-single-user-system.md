@@ -45,7 +45,7 @@ You can add this to your application.html.erb to make some quick and easy links:
 
 ```erb
 <% if user_signed_in? %>
-   <%= link_to('logout', method: :delete, destroy_user_session_path) %>
+   <%= link_to('logout', destroy_user_session_path, method: :delete) %>
 <% else %>
   <%= link_to('login', new_user_session_path) %>
 <% end %>
