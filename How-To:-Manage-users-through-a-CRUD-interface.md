@@ -32,14 +32,16 @@ end
 
 *Examples of CRUD Actions in UsersController*
 
-<pre><code>  def destroy
-    @user.destroy!
- 
-    respond_to do |format|
-      format.json { respond_to_destroy(:ajax) }
-      format.xml  { head :ok }
-      format.html { respond_to_destroy(:html) }      
-    end</code></pre>
+```ruby
+def destroy
+  @user.destroy!
 
+  respond_to do |format|
+    format.json { respond_to_destroy(:ajax) }
+    format.xml  { head :ok }
+    format.html { respond_to_destroy(:html) }      
+  end
+end
+```
 
-<pre><code> # enter other examples of other CRUD actions below: </code></pre>
+`# enter other examples of other CRUD actions below:`
