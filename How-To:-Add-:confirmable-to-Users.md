@@ -1,14 +1,18 @@
-If you find yourself needing to introduce confirmable to your `User` model (stored as the `users` table) after the application has already been used for sometime, you will end up marking existing users as unconfirmed in the application.
+The following instructions demonstrate how to enable :confirmable in a new or existing application.
 
-For example, assume that you have a system full of users and you need to implement email notifications for user accounts. In doing this, existing user accounts will be left unconfirmed thus unable to log in.
+Keep in mind that for existing applications with an established user base, active users must be marked as confirmed or they will be unable to log in following activation of the :confirmable module.  
 
-Here's how you can introduce confirmable to users while also marking existing users as confirmed.
+Confirming existing users is addressed in the migration portion below.
+
+### Modifying the User Model
 
 First, add ``devise :confirmable`` to your `models/user.rb` file
 
 ```ruby
 devise :registerable, :confirmable
 ```
+
+### Create a New Migration
 
 Then, do the migration as:
 
@@ -46,7 +50,7 @@ end
 ```
 
 
-You can also Generate views if haven't already
+You can also generate the corresponding Devise views if they have not yet been created:
 
 ```
 rails generate devise:views users
