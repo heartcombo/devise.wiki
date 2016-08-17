@@ -79,7 +79,7 @@ Then in my users controller I have this:
 ```ruby
   def index
     if params[:approved] == "false"
-      @users = User.find_by_approved(false)
+      @users = User.where(approved: false)
     else
       @users = User.all
     end
