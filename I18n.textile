@@ -199,7 +199,7 @@ h4. Japanese (devise.ja.yml)
 
 See "devise-i18n":https://github.com/tigrish/devise-i18n
 
-(>= 4.2.0) "https://gist.github.com/kaorumori/7276cec9c2d15940a3d93c6fcfab19f3":https://gist.github.com/kaorumori/7276cec9c2d15940a3d93c6fcfab19f3 by "@kaorumori":https://gist.github.com/kaorumori
+(>= 4.2.0) "https://gist.github.com/kaorumori/7276cec9c2d15940a3d93c6fcfab19f3":https://gist.github.com/kaorumori/7276cec9c2d15940a3d93c6fcfab19f3 by "@kaorumori":https://github.com/kaorumori
 (>= 3.4.0) "https://gist.github.com/satour/6c15f27211fdc0de58b4":https://gist.github.com/satour/6c15f27211fdc0de58b4 by "@satour":https://github.com/satour
 (>= 2.2) "https://gist.github.com/4729292":https://gist.github.com/4729292 by "@kawamoto":https://github.com/kawamoto
 (>= 2.1.2) "https://gist.github.com/3104030":https://gist.github.com/3104030 by "@orzccc":https://github.com/orzccc
