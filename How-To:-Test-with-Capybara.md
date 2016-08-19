@@ -10,16 +10,12 @@ of the file, `spec/rails_helper.rb`:
 
 ```ruby
 include Warden::Test::Helpers
-Warden.test_mode!
 ```
 
 You can also write those lines as:
 ```ruby
 RSpec.configure do |config|
   config.include Warden::Test::Helpers
-  config.before :suite do
-    Warden.test_mode!
-  end
 end
 ```
 
