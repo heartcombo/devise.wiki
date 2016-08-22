@@ -57,7 +57,7 @@ After making a model named `User` omniauthable and if `devise_for :users` was al
 Note that devise does not create *_url methods. While you will never use the callback helper above directly, you only need to add the first one to your layouts in order to provide facebook authentication:
 
 ```ruby
-<%= link_to "Sign in with Facebook", user_omniauth_authorize_path(:facebook) %>
+<%= link_to "Sign in with Facebook", user_facebook_omniauth_authorize_path(:facebook) %>
 ```
 
 _Note: The symbol passed to the_ user_omniauth_authorize_path _method matches the symbol of the provider passed to Devise's config block. Please check that omniauth-* gem's README to know which symbol you should pass._
