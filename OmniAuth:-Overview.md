@@ -35,7 +35,7 @@ config.omniauth :facebook, "APP_ID", "APP_SECRET",
                 callback_url: "CALLBACK_URL"
 ```
 
-and replace `APP_ID` and `APP_SECRET` with your app id and secret.
+and replace `APP_ID` and `APP_SECRET` with your app id and secret. `CALLBACK_URL` should be something like FULL_DOMAIN + "/users/auth/facebook/callback" where FULL_DOMAIN is the full qualified domainname.
 
 To alter the permissions or scopes requested, check the [omniauth-facebook](https://github.com/mkdynamic/omniauth-facebook) gem's README.
 
