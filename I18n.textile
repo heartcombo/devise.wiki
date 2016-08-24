@@ -63,6 +63,8 @@ h4. Catalan (devise.ca.yml)
 
 h4. Chinese Simplified 
 
+devise.zh-CN.yml (for Devise v4.2.0)
+"https://gist.github.com/HealthGrid/2d702b38aa6ffe0233f27d3d5be9250f":https://gist.github.com/HealthGrid/2d702b38aa6ffe0233f27d3d5be9250f by "@HealthGrid":https://github.com/HealthGrid
 devise.zh-CN.yml (for Devise v3.5.2)
 "https://gist.github.com/Kenrick-Zhou/7909822":https://gist.github.com/Kenrick-Zhou/7909822 by "@Kenrick-Zhou":https://github.com/Kenrick-Zhou
 devise.zh-CN.yml (for Devise v2.1)
