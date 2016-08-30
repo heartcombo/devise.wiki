@@ -31,7 +31,7 @@ module RequestSpecHelper
   private
 
   def warden_scope(resource)
-    resource.class.name.downcase.to_sym
+    resource.class.name.underscore.to_sym
   end
 
 end
