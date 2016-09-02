@@ -3,7 +3,7 @@ Imagine we have the following devise user `User`.
 ## Setting up the controller for sign in
 
 ```ruby
-# app/controllers/applicaiton_controller.rb
+# app/controllers/application_controller.rb
 
 class ApplicationController < ActionController::Base
   after_filter :store_action
@@ -30,7 +30,7 @@ In this case the user will be redirected to the last viewed page before he is au
 ## Setting up the controller for sign out
 
 ```ruby
-# app/controllers/applicaiton_controller.rb
+# app/controllers/application_controller.rb
 
 class ApplicationController < ActionController::Base
   def after_sign_out_path_for(resource_or_scope)
