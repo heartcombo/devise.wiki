@@ -45,24 +45,24 @@ After configuring your strategy, you need to make your model (e.g. `app/models/u
 devise :omniauthable, :omniauth_providers => [:facebook]
 ```
 
-_Note: If you're running a rails server, you'll need to restart it to recognize the change in the Devise initializer or adding :omniauthable to your User model will create an error._
+>**Note**: If you're running a rails server, you'll need to restart it to recognize the change in the `Devise` initializer or adding `:omniauthable` to your `User` model will create an error.
 
-Currently, Devise only allows one model to be omniauthable. If you want to use OmniAuth with multiple models, check out [OmniAuth with multiple models](https://github.com/plataformatec/devise/wiki/OmniAuth-with-multiple-models).
+Currently, Devise only allows one model to be omniauthable. If you want to use `OmniAuth` with multiple models, check out [OmniAuth with multiple models](https://github.com/plataformatec/devise/wiki/OmniAuth-with-multiple-models).
 
 After making a model named `User` omniauthable and if `devise_for :users` was already added to your `config/routes.rb`, Devise will create the following url methods:
 
 * user_omniauth_authorize_path(provider)
 * user_omniauth_callback_path(provider)
 
-Note that devise does not create *_url methods. While you will never use the callback helper above directly, you only need to add the first one to your layouts in order to provide facebook authentication:
+Note that devise does not create `*_url` methods. While you will never use the callback helper above directly, you only need to add the first one to your layouts in order to provide facebook authentication:
 
 ```ruby
 <%= link_to "Sign in with Facebook", user_facebook_omniauth_authorize_path %>
 ```
 
-_Note: The symbol passed to the_ user_omniauth_authorize_path _method matches the symbol of the provider passed to Devise's config block. Please check that omniauth-* gem's README to know which symbol you should pass._
+>**Note**: The symbol passed to the_ user_omniauth_authorize_path _method matches the symbol of the provider passed to Devise's config block. Please check that `omniauth-*` gem's **README** to know which symbol you should pass.
 
-By clicking on the above link, the user will be redirected to Facebook. (If this link doesn't exist, try restarting the server.) After inserting their credentials, they will be redirected back to your application's callback method. To implement a callback, the first step is to go back to our `config/routes.rb` file and tell Devise in which controller we will implement Omniauth callbacks:
+By clicking on the above link, the user will be redirected to `Facebook`. (If this link doesn't exist, try restarting the server.) After inserting their credentials, they will be redirected back to your application's callback method. To implement a callback, the first step is to go back to our `config/routes.rb` file and tell Devise in which controller we will implement Omniauth callbacks:
 
 ```ruby
 devise_for :users, :controllers => { :omniauth_callbacks => "users/omniauth_callbacks" }
@@ -124,7 +124,7 @@ end
 This method tries to find an existing user by the `provider` and `uid` fields. If no user is found, a new one is created with a random password and some extra information.
 Note that the [`first_or_create` method](http://apidock.com/rails/v3.2.1/ActiveRecord/Relation/first_or_create) automatically sets the `provider` and `uid` fields when creating a new user. The [`first_or_create!` method](http://apidock.com/rails/v3.2.1/ActiveRecord/Relation/first_or_create!) operates similarly, except that it will raise an Exception if the user record fails validation.
  
-Notice that Devise's RegistrationsController by default calls "User.new_with_session" before building a resource. This means that, if we need to copy data from session whenever a user is initialized before sign up, we just need to implement `new_with_session` in our model. Here is an example that copies the facebook email if available:
+Notice that Devise's `RegistrationsController` by default calls `User.new_with_session` before building a resource. This means that, if we need to copy data from session whenever a user is initialized before sign up, we just need to implement `new_with_session` in our model. Here is an example that copies the facebook email if available:
 
 ```ruby
 class User < ActiveRecord::Base
@@ -138,12 +138,13 @@ class User < ActiveRecord::Base
 end
 ```
 
-Finally, if you want to allow your users to cancel sign up with Facebook, you can redirect them to "cancel_user_registration_path". This will remove all session data starting with "devise." and the `new_with_session` hook above will no longer be called.
+Finally, if you want to allow your users to cancel sign up with Facebook, you can redirect them to `cancel_user_registration_path`. This will remove all session data starting with `devise.` and the `new_with_session` hook above will no longer be called.
 
 ### Logout links
 
-config/routes.rb
+
 ```ruby
+# config/routes.rb
 devise_scope :user do
   delete 'sign_out', :to => 'devise/sessions#destroy', :as => :destroy_user_session
 end
@@ -155,7 +156,7 @@ And that is all you need! After you get your integration working, it's time to w
 
 # Using OmniAuth without other authentications
 
-If you are using ONLY omniauth authentication, you need to define a route named new_user_session (if not defined, root will be used). Below is an example of such routes (you don't need to include it if you are also using database or other authentication with omniauth):
+If you are using **ONLY** omniauth authentication, you need to define a route named `new_user_session` (if not defined, root will be used). Below is an example of such routes (you don't need to include it if you are also using database or other authentication with omniauth):
 
 ```ruby
 devise_for :users, :controllers => { :omniauth_callbacks => "users/omniauth_callbacks" }
@@ -168,7 +169,7 @@ end
 
 In the example above, the sessions controller doesn't need to do anything special. For example, showing a link to the provider authentication will suffice. 
 
-_Note: If your Devise configuration specifies `sign_out_via = :delete`, you may need to adjust your sign_out route to match an incoming DELETE request instead._
+>**Note**: If your Devise configuration specifies `sign_out_via = :delete`, you may need to adjust your sign_out route to match an incoming DELETE request instead.
 
 Also, if you are not using `:database_authenticatable` you have to define the helper method `new_session_path(scope)` so it can correctly redirect in case of failure:
 
