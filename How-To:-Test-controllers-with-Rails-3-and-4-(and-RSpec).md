@@ -8,7 +8,7 @@ To sign in as admin for a given test case, just do:
 
 ```ruby
 class SomeControllerTest < ActionController::TestCase
-  include Devise::Test::ControllerHelpers
+  include Devise::TestHelpers
 
   def setup
     @request.env["devise.mapping"] = Devise.mappings[:admin]
@@ -44,7 +44,7 @@ require 'rspec/rails'
 require 'devise'
 
 RSpec.configure do |config|
-  config.include Devise::Test::ControllerHelpers, :type => :controller
+  config.include Devise::TestHelpers, :type => :controller
 end
 ```
 
@@ -86,7 +86,7 @@ Then in `spec/rails_helper.rb` or `spec/support/devise.rb`:
 
 ```ruby
 RSpec.configure do |config|
-  config.include Devise::Test::ControllerHelpers, :type => :controller
+  config.include Devise::TestHelpers, :type => :controller
   config.extend ControllerMacros, :type => :controller
 end
 ```
