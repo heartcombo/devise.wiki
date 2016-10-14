@@ -9,7 +9,7 @@ If you would like be more specific about how your custom layouts for Devise, you
 ## Define in Controller
 The laziest method is to add a layout definition to the top of the controller and limit it to the needed action:
 
-```
+```ruby
 class User::RegistrationsController < Devise::RegistrationsController
   layout 'dashboard', only: [:edit]
 
