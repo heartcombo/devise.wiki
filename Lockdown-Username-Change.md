@@ -14,7 +14,7 @@
 Change registrations/edit.html.erb
 `     <div class="form-group">`
      `<%= f.label :username %><br />`
-     `<%= f.text_field :username, autofocus: true, class: 'form-control', :readonly => true %>`
+     `<%= f.text_field :username, autofocus: true, class: 'form-control', **:readonly => true** %>`
     </div>
 
 Congratulations Users can't change username now
