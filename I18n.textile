@@ -157,7 +157,7 @@ h4. German (devise.de.yml)
 
 h4. Greek (devise.gr.yml)
 
-"https://gist.github.com/AlexAvlonitis/b709e941178ca3f8a14a2ebcb6f72eef" by "@AlexAvlonitis":https://github.com/alexavlonitis (Devise 4.0)
+"https://gist.github.com/AlexAvlonitis/b709e941178ca3f8a14a2ebcb6f72eef":https://gist.github.com/AlexAvlonitis/b709e941178ca3f8a14a2ebcb6f72eef by "@AlexAvlonitis":https://github.com/alexavlonitis (Devise 4.0)
 "https://gist.github.com/4390007":https://gist.github.com/4390007 by "@johndel":https://github.com/johndel
 
 devise.el.yml
