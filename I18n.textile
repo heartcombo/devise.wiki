@@ -254,7 +254,8 @@ h4. Portugal Portuguese (devise.pt-PT.yml)
 
 "https://gist.github.com/3118595":https://gist.github.com/3118595 by "@luisramalho":https://gist.github.com/luisramalho
 "https://gist.github.com/579087":https://gist.github.com/579087 by "@alexreisner":https://github.com/alexreisner
-"https://gist.github.com/1002747":https://gist.github.com/1002747 by "@pama":https://github.com/pama
+"https://gist.github.com/1002747":https://gist.github.com/1002747 by "@pama":https://github.com/pama (~> v4.2.0)
+
 
 h4. Romanian (devise.ro.yml)
 
