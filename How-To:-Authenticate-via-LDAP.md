@@ -18,7 +18,7 @@ module Devise
             user = User.find_or_create_by(email: email)
             success!(user)
           else
-            fail(:invalid_login)
+            return fail(:invalid_login)
           end
         end
       end
