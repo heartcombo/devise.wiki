@@ -1,4 +1,4 @@
-## Allow users to Sign In using their username or email address aa
+## Allow users to Sign In using their username or email address
 
 For this example, we will assume your model is called `User`.
 
