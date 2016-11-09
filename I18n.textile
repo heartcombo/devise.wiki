@@ -327,6 +327,7 @@ h4. Vietnamese (devise.vi.yml)
 
 h4. Ukrainian (devise.uk.yml)
 
+"https://gist.github.com/stimoshik/0757a1e4ca3d6911fdd7a2e816e18f5b":https://gist.github.com/stimoshik/0757a1e4ca3d6911fdd7a2e816e18f5b by "@stimoshik":https://github.com/stimoshik (>= 4.2.0)
 "https://gist.github.com/1502781":https://gist.github.com/1502781 by "@kolodiazhnyi":https://github.com/kolodiazhnyi
 "https://gist.github.com/emeraldMaster/5270173":https://gist.github.com/emeraldMaster/5270173 (devise >= 2.2)
 
