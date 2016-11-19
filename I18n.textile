@@ -311,6 +311,7 @@ h4. Spanish (devise.es.yml)
 "https://gist.github.com/f3d8c313e9e9361cac75":https://gist.github.com/f3d8c313e9e9361cac75 (Neutral Spanish [tú] for devise 3.2.4) by "@jordigg":https://github.com/jordigg, forked from "8278002":https://gist.github.com/8278002
 "https://gist.github.com/30fe17c6328d5deab9ec":https://gist.github.com/30fe17c6328d5deab9ec (Neutral Spanish [usted] for devise 3.2.4) by "@jordigg":https://github.com/jordigg, forked from "8278358":https://gist.github.com/8278358
 "https://gist.github.com/daao87/e9a0be2f302c971f9d92":https://gist.github.com/daao87/e9a0be2f302c971f9d92 (Argentina [tú] for devise 3.4.1) by "@daao87":https://github.com/daao87
+"https://gist.github.com/rrussell/3b9c45c560146f35b11b67846fb629c8":https://gist.github.com/rrussell/3b9c45c560146f35b11b67846fb629c8 by "@rrussell":https://github.com/rrussell (for Devise 4.2.0)
 
 h4. Swedish (devise.sv.yml)
 
