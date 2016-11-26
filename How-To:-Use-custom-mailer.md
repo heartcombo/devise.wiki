@@ -16,18 +16,18 @@ For instance, we can add a new header for the `confirmation_instructions` e-mail
 
 ```ruby
 def confirmation_instructions(record, token, opts={})
-  headers["Custom-header"] = "Bar"
   super
+  headers["Custom-header"] = "Bar"
 end
 ```
 You can also override any of the basic headers (from, reply_to, etc) by manually setting the options hash:
 
 ```ruby
 def confirmation_instructions(record, token, opts={})
+  super
   headers["Custom-header"] = "Bar"
   opts[:from] = 'my_custom_from@domain.com'
   opts[:reply_to] = 'my_custom_from@domain.com'
-  super
 end
 ```
 In order to get preview (if `User` is your devise model name):
