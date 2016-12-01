@@ -4,7 +4,7 @@ h2. Rails 5.0.0 Example
 
 |_. Author |_. Project |_. Comments |
 | bilal basharat | "Devise with Rails":https://github.com/bilalbash/rails_5_devise_app | Rails 5.0.0, Devise 4.2.0, plus Bootstrap |
-| sachin | "Rails5 skeleton":https://github.com/sachin/rails5-skeleton | Rails 5.0.0.1, Devise 4.2.0, plus Bootstrap4, Active Admin, STI for App patrons| 
+| sachin | "Rails5 skeleton":https://github.com/sachin/rails5-skeleton | Rails 5.0.0.1, Devise 4.2.0, plus Bootstrap4, Active Admin, STI for App patrons|
 | RailsApps | "Devise and Rails":https://github.com/RailsApps/rails-devise | Rails 4.2, Devise 3.2, plus Bootstrap or Foundation |
 
 
