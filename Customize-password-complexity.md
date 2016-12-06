@@ -1,4 +1,4 @@
-Provide your own function to check password on user creation:
+Provide your own function to check password on user creation. In `models/user.rb`:
 ```
   devise :database_authenticatable, :validatable
 
