@@ -86,7 +86,7 @@ end
 If you are using several scopes, specify the one you are signing in:
 
 ```ruby
-sign_in :user, @user, bypass: true
+bypass_sign_in @user, scope: :user
 ```
 
 The route should be the following:
