@@ -1,36 +1,40 @@
-If you simply want to use a custom layout across every Devise views, you can simply create a layout and name it `devise.html.erb`.
+If you would like to use a custom layout or layouts for Devise views, you have the following options:
 
-If you would like be more specific about how your custom layouts for Devise, you have two main options:
+1. Use `layout` in individual Controllers
+2. Use `layout` and `devise_controller?` in ApplicationController
+3. Configure layouts for individual controllers in `config/application.rb`
 
-1. Define layouts in the Controller
-2. Define layouts in the ApplicationController
-3. Define layouts in config (config/environment.rb for rails 2, config/application.rb in rails 3)
-
-## Define in Controller
-The laziest method is to add a layout definition to the top of the controller and limit it to the needed action:
+## Individual Controller
+The easiest method is to provide your own controller as a subclass of a Devise controller and override the layout in the conventional Rails way:
 
 ```ruby
+# With custom single controller
 class User::RegistrationsController < Devise::RegistrationsController
-  layout 'dashboard', only: [:edit]
+  layout "devise", only: [:edit]
+end
 
-  def edit
-    super
-  end
+# With custom Devise parent controller
+# config/initializers/devise.rb
+config.parent_controller = 'MyBaseDeviseController'
+
+# Controller
+class MyBaseDeviseController < ActionController::Base
+  layout "devise"
 end
 ```
 
-## Define in ApplicationController
-By using the `devise_controller?` helper you can determine when a Devise controller is active and respond accordingly. To have Devise use a separate layout to the rest of your application, you could do something like this:
+## ApplicationController
+By using the `devise_controller?` helper you can determine when a Devise controller is active and override the layout accordingly:
 
 ```ruby
 class ApplicationController < ActionController::Base
   layout :layout_by_resource
 
-  protected
+  private
 
   def layout_by_resource
     if devise_controller?
-      "layout_name_for_devise"
+      "devise"
     else
       "application"
     end
@@ -38,13 +42,10 @@ class ApplicationController < ActionController::Base
 end
 ```
 
-You can build upon this to set a layout per role (or even per action). Below, `resource_name` is used to detect when Devise is handling an admin. 
+You can build upon this to set a layout per role (or even per action). Below, `resource_name` is used to detect when Devise is handling an admin.
 
 ```ruby
-layout :layout_by_resource
-
-protected
-
+# Layout per resource_name
 def layout_by_resource
   if devise_controller? && resource_name == :admin
     "layout_name_for_devise_admin"
@@ -52,15 +53,8 @@ def layout_by_resource
     "application"
   end
 end
-```
 
-Here is an example of a layout by action
-
-```ruby
-layout :layout_by_resource
-
-protected
-
+# Layout per resource_name AND action
 def layout_by_resource
   if devise_controller? && resource_name == :user && action_name == "new"
     "layout_name_for_devise"
@@ -70,23 +64,17 @@ def layout_by_resource
 end
 ```
 
-Note that if you have a `devise.html.erb` layout, it will take precedence over a layout specified in ApplicationController.
-
-## Define in config
-You can also set the layout for specific Devise controllers using a callback in config/environment.rb (rails 2) or config/application.rb (rails 3). This needs to be done in a `to_prepare` callback because it's executed once in production and before each request in development.
+## Application / Devise Config
+You can also set the layout for specific Devise controllers using a callback in `config/application.rb`. This needs to be done in a `to_prepare` callback because it's executed once in production and before each request in development.
 
 This allows for layouts to be specified on a per-controller basis. If, for example, you want a specific layout assigned to `Devise::SessionsController` views:
 
 ```ruby
 config.to_prepare do
-  Devise::SessionsController.layout "layout_for_sessions_controller" 
-end
-```
+  # Configure single controller layout
+  Devise::SessionsController.layout "layout_for_sessions_controller"
 
-Or to configure the email layout:
-
-```ruby
-config.to_prepare do
+  # Or to configure mailer layout
   Devise::Mailer.layout "email" # email.haml or email.erb
 end
 ```
@@ -107,10 +95,7 @@ If you prefer to put all config stuff in devise.rb config file:
 ```ruby
 # append to end of config/initializers/devise.rb
 Rails.application.config.to_prepare do
-  Devise::SessionsController.layout "devise"
   Devise::RegistrationsController.layout proc { |controller| user_signed_in? ? "application" : "devise" }
-  Devise::ConfirmationsController.layout "devise"
-  Devise::UnlocksController.layout "devise"
-  Devise::PasswordsController.layout "devise"
+  # And/or Sessions, Confirmations, Unlocks, Passwords
 end
 ```
