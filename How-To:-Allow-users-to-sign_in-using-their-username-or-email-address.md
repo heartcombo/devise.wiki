@@ -43,7 +43,7 @@ config.authentication_keys = [:login]
 
 2. Overwrite Devise’s `find_for_database_authentication` method in Users
 
-* **For ActiveRecord:**
+  * **For ActiveRecord:**
 
 ```ruby
 def self.find_for_database_authentication warden_conditions
@@ -53,7 +53,7 @@ def self.find_for_database_authentication warden_conditions
 end
 ```
 
-* **For Mongoid:**
+  * **For Mongoid:**
 
 Note: This code for Mongoid does some small things differently then the ActiveRecord code above. Would be great if someone could port the complete functionality of the ActiveRecord code over to Mongoid [basically you need to port the ‘where(conditions)’]. It is not required but will allow greater flexibility.
 
@@ -66,7 +66,7 @@ def self.find_for_database_authentication conditions
 end
 ```
 
-* **For MongoMapper:**
+  * **For MongoMapper:**
 
 ```ruby
 def self.find_for_database_authentication conditions
