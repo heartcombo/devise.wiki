@@ -130,7 +130,7 @@ Note that the [`first_or_create` method](http://apidock.com/rails/v3.2.1/ActiveR
 Notice that Devise's `RegistrationsController` by default calls `User.new_with_session` before building a resource. This means that, if we need to copy data from session whenever a user is initialized before sign up, we just need to implement `new_with_session` in our model. Here is an example that copies the facebook email if available:
 
 ```ruby
-class User < ApplicationController
+class User < ApplicationRecord
   def self.new_with_session(params, session)
     super.tap do |user|
       if data = session["devise.facebook_data"] && session["devise.facebook_data"]["extra"]["raw_info"]
