@@ -19,6 +19,13 @@ private
   def store_current_location
     store_location_for(:user, request.url)
   end
+
+  # specify the #after_sign_in_path_for hook to use the stored location
+  # if available. Otherwise redirect them to the root path (or any path
+  # that you prefer).
+  def after_sign_in_path_for(resource)
+    stored_location_for(resource) || root_path
+  end
 ```
 
 Add the following to the ```ApplicationController``` to make sign out redirect:
