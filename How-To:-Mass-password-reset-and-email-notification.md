@@ -3,7 +3,6 @@
 
 namespace :devise do
 
-
   desc "Send password reset instructions to all users (but does not actually reset passwords)"
   task send_password_reset_instructions: :environment do
     User.all.each do |user|
