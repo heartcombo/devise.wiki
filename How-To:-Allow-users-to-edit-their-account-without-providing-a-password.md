@@ -2,11 +2,13 @@ By default, Devise allows users to change their password using the `:registerabl
 
 Keep in mind though to be restrictive in the parameters you allow to be changed. In particular, you likely want to permit just user data fields and avoid e-mail, password and such information to be changed:
 
-    params[:user].permit(:first_name, :last_name, :address)
+```ruby
+params(:user).permit(:first_name, :last_name, :address)
+```
 
 An alternative solution would be to simply override "update resource" method in your registrations controller as follows:
 
-```
+```ruby
 class RegistrationsController < Devise::RegistrationsController
 
   protected
@@ -20,6 +22,8 @@ end
 
 When using this solution you will need to tell devise to use your controller in `routes.rb:` 
 
-    devise_for :users, controllers: {registrations: 'registrations'}
+```ruby
+devise_for :users, controllers: { registrations: 'registrations' }
+```
 
 Finally, if you have generated views using devise, remove the corresponding form input for 'current_password' in `app/views/devise/registrations/edit.html.erb`.
