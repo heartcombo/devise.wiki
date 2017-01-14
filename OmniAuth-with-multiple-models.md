@@ -21,9 +21,15 @@ So to allow OmniAuth authentication for multiple models:
   ```
 
 3. Create your own OmniAuth routes. Here's an example of a possible route, given you have an `authentications_controller.rb`:
-
+  
+  For Rails 3 and 4:
   ```ruby
   get "/auth/:action/callback", :to => "authentications", :constraints => { :action => /twitter|google/ }
+  ```
+
+  For Rails 5:
+  ```ruby
+  get "/auth/:action/callback", :controller => "authentications", :constraints => { :action => /twitter|google/ }
   ```
 
   Or if you want all OmniAuth authentications to be directed to the same `create` action, independently of the provider used:
