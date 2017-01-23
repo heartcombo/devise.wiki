@@ -17,18 +17,14 @@ Add these routes
 Add this action to the user controller:
 
     def savenew
-     rawsql = "insert into users (email, created_at,updated_at) values ('#{user_params[:email]}',now(), now())"
-                 sql = rawsql
-            ActiveRecord::Base.connection.execute(sql)
-            redirect_to action: 'index'
+        ActiveRecord::Base.connection.execute([
+          "insert into users (email, created_at, updated_at) values (?, ?, ?)",
+          user_params[:email], Time.now, Time.now,
+        ])
+        redirect_to action: 'index'
     end
-
-I wanted to sanitize rawsql while assigning it to SQL, but had an issue with that so will do soon.
 
 View:  change the form_for so that submit will go to the new route and action, not the default Rails one.
 new.html.erb
 
     <%= form_for User, :url => {:action => "savenew"} do |f| %>
-
-
-
