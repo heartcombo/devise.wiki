@@ -117,3 +117,6 @@ h3. External authentication integration
 
 *devise-radius-authenticatable* - Adds support for authenticating against radius servers
 "https://github.com/cbascom/devise-radius-authenticatable":https://github.com/cbascom/devise-radius-authenticatable
+
+*devise-jwt* - JWT token authentication with devise
+"https://github.com/waiting-for-dev/devise-jwt":https://github.com/waiting-for-dev/devise-jwt
