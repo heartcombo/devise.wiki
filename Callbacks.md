@@ -9,3 +9,5 @@ An `after_password_reset` callback was deprecated in 3.5.1. Issue [#3631](https:
 
 - a `before_save` callback on your model that checks for a change in the encrypted password field
 - override `reset_password(new_password, new_password_confirmation)` in your model, call super and do the extra work.
+
+You also have [Warden's callbacks](https://github.com/hassox/warden/wiki/Callbacks) available.
