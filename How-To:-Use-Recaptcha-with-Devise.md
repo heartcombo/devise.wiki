@@ -1,8 +1,30 @@
 To add Google's ReCaptcha to your site:
 
-1. Install the [ReCaptcha gem](https://github.com/ambethia/recaptcha)
-2. Add `<%= recaptcha_tags %>` to your view.
-3. Include a `prepend_before_action` for any action you want to secure:
+## Install ReCaptcha gem
+
+Please see [ReCaptcha gem](https://github.com/ambethia/recaptcha) for installation details and API key setup.
+
+Some of the available options for `#verify_recaptcha` can be found [here](https://github.com/ambethia/recaptcha#verify_recaptcha)
+
+## Add ReCaptcha to views
+
+Add `<%= recaptcha_tags %>` to your view and show recaptcha error. 
+
+Example for a page `registrations\new.html.erb`
+
+``` ruby
+  <%= flash[:recaptcha_error] %>
+  <%= recaptcha_tags %>
+```
+For details on how to edit devise views see [configuring-views](https://github.com/plataformatec/devise#configuring-views)
+
+## Add ReCaptcha verification in controllers
+
+Include a `prepend_before_action` for any action you want to secure:
+
+### Devise::RegistrationsController
+
+To add ReCaptcha in registration page, create a 'app/controllers/registrations_controller.rb` 
 
 ```ruby
 class RegistrationsController < Devise::RegistrationsController
@@ -18,24 +40,37 @@ class RegistrationsController < Devise::RegistrationsController
 end
 ```
 
-4. If you are adding reCaptcha in registration page then add the below lines in config/routes.rb. The first one is configuration of devise generated controller (rails g devise:controller [scope]), but if you are using your own "registrations_controller.rb" then use it accordingly.
-
-a) For Devise Generated Controller Route Settings (config/routes.rb):
-
-``` ruby
-devise_for :users, controllers: { ... , registrations: "user/registrations", ... }
-```
-
-b) For custom "registrations_controller.rb" in "app/controller" directory, use this Route Settings (config/routes.rb):
+and configure devise for using your controller changing `config/routes.rb`
 
 ``` ruby
 devise_for :users, controllers: { ... , registrations: "registrations", ... }
 ```
 
-show recaptcha error, add below line, where you want show flash, ex. registrations\new.html.erb
-``` ruby
-  <%= flash[:recaptcha_error] %> # <== add this one
-  <%= recaptcha_tags %>
+### Devise::PasswordsController
+
+To add ReCaptcha in password reset page, , create a `app/controllers/passwords_controller.rb`
+
+```ruby
+class PasswordsController < Devise::PasswordsController
+  prepend_before_action :check_captcha, only: [:create]
+
+  private
+
+  def check_captcha
+    unless verify_recaptcha
+      self.resource = resource_class.new
+      respond_with_navigational(resource) { render :new }
+    end
+  end
+end
 ```
 
-Some of the available options for `#verify_recaptcha` can be found [here](https://github.com/ambethia/recaptcha#verify_recaptcha)
+and configure devise for using your controller changing `config/routes.rb`
+
+``` ruby
+devise_for :users, controllers: { ... , passwords: "passwords", ... }
+```
+
+** Follow these instructions also if you are using devise generated controller (rails g devise:controller [scope]). In this case the route to use in devise_for is `registrations: "user/registrations"` and 
+`passwords: "user/passwords"`**
+
