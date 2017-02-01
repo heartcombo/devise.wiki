@@ -10,7 +10,7 @@ Some of the available options for `#verify_recaptcha` can be found [here](https:
 
 Add `<%= recaptcha_tags %>` to the forms you want to protect and show recaptcha error. 
 
-Example for a page `registrations\new.html.erb`
+Example for a page `app/views/devise/registrations/new.html.erb`
 
 ```ruby
 <%= flash[:recaptcha_error] %>
