@@ -47,9 +47,6 @@ user = FactoryGirl.create(:user)
 user.confirmed_at = Time.now
 user.save
 ```
-
-If you are seeing an initial authentication success but subsequent authentication failures, you may need to override 'encrypted_password' in your factory as well. 
-
 To make sure this works correctly you will need to reset warden after each test. You can do this by calling
 
 ```
