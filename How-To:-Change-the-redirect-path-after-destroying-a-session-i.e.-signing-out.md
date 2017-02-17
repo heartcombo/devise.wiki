@@ -17,6 +17,7 @@ within the gem.
 You should also override method [Devise::Controllers::Helpers#stored_location_for](http://rubydoc.info/gems/devise/Devise/Controllers/Helpers#stored_location_for-instance_method) in your application controller, to return nil. This applies to after_sign_in_path_for also. YMMV.
 
 
+## Multiple Models
 In scenarios you'll need to redirect to path based on multiple instances of models. 
 Example.. you may have current_user and current_admin as login instances.
 
