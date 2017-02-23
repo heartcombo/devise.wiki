@@ -1,6 +1,6 @@
 ## Required Reading
 
-This wiki page is fairly out-of-date, just read the code: [`lib/devise/controllers/store_location.rb`][1]
+This wiki page is fairly out-of-date, just read the code: [`lib/devise/controllers/store_location.rb`][1]. The implication of this is described with an example in the final section titled "A Simpler Solution?" below.
 
 ## Code
 ### Devise 4.0
@@ -102,7 +102,7 @@ There is a change at least in Devise 3.03 and Rails 4. If you user should confir
 
 ****
 ###A Simpler Solution?
-Note that devise actually sets the last request for you when a user fails to authenticate. This occurs here and here in store_location! and store_location_for respectively as part of the failure scenario.
+Note that devise actually sets the last request for you when a user fails to authenticate. This occurs [here][1] and here in store_location! and store_location_for respectively as part of the failure scenario.
 
 This means that writing your own solution for storing the session is redundant and not necessary for every single request that hits your application. The below code examples should suffice:
 
