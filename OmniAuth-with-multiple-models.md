@@ -42,7 +42,7 @@ So to allow OmniAuth authentication for multiple models:
 
   ```ruby
   devise_scope :user do
-    get "/auth/:provider/callback" => "omniauth_callbacks#all"
+    get "/auth/:provider/callback" => "authentications#create"
   end
   ```
 
