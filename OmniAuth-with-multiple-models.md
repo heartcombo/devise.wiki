@@ -38,6 +38,14 @@ So to allow OmniAuth authentication for multiple models:
   get "/auth/:provider/callback" => "authentications#create"
   ```
 
+  If you get a mapping error, wrap the route in a `devise_scope`:
+
+  ```ruby
+  devise_scope :user do
+    get "/auth/:provider/callback" => "omniauth_callbacks#all"
+  end
+  ```
+
 4. Setup OmniAuth's `on_failure` hook. You can do this inside OmniAuth's configuration block:
 
   ```ruby
