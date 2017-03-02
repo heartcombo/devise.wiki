@@ -18,7 +18,7 @@ Place them under config/locales.
 h4. Albanian (devise.sq.yml)
 
 "https://gist.github.com/5aa556456bee098029f7":https://gist.github.com/5aa556456bee098029f7 by "@ttomor":https://github.com/ttomor
-"https://gist.github.com/fatosmorina/5f099464f7e0f7d717436aa6ee7e6282:https://gist.github.com/fatosmorina/5f099464f7e0f7d717436aa6ee7e6282 by "@fatosmorina":https://github.com/fatosmorina
+"https://gist.github.com/5f099464f7e0f7d717436aa6ee7e6282":https://gist.github.com/fatosmorina/5f099464f7e0f7d717436aa6ee7e6282 by "@fatosmorina":https://github.com/fatosmorina
 
 h4. Arabic (devise.ar.yml)
 
