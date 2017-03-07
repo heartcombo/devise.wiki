@@ -8,9 +8,9 @@ To sign in as admin for a given test case, just do:
 
 ```ruby
 class SomeControllerTest < ActionController::TestCase
-  # For Devise <= 4.1.0
+  # For Devise >= 4.1.1
   include Devise::Test::ControllerHelpers
-  # Use the following instead if you are on Devise >= 4.1.1
+  # Use the following instead if you are on Devise <= 4.1.0
   # include Devise::TestHelpers
 
   def setup
