@@ -21,6 +21,8 @@ private
   end
 ```
 
+Usually you need to store only GET requests, so add ```request.get?``` condition as well. 
+
 Add the following to the ```ApplicationController``` to make sign out redirect:
 ```ruby
 private
