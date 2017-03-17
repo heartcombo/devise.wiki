@@ -57,7 +57,7 @@ Feel free to add your own how-to and categorize it in this list.
 * [Allow users to sign in with something other than their email address](https://github.com/plataformatec/devise/wiki/How-To:-Allow-users-to-sign-in-with-something-other-than-their-email-address)
 * [Authenticate via LDAP](https://github.com/plataformatec/devise/wiki/How-To:-Authenticate-via-LDAP)
 * [Create a guest user](https://github.com/plataformatec/devise/wiki/How-To:-Create-a-guest-user)
-* [Email-only sign-up](https://github.com/plataformatec/devise/wiki/How To: Email-only sign-up)
+* [Email-only sign-up](https://github.com/plataformatec/devise/wiki/How-To:-Email-only-sign-up)
 * [Edit an account without providing a password](https://github.com/plataformatec/devise/wiki/How-To:-Allow-users-to-edit-their-account-without-providing-a-password)
 * [HTTP Authentication](https://github.com/plataformatec/devise/wiki/How-To:-Use-HTTP-Basic-Authentication)
 * [HTTP Auth Basic](https://github.com/plataformatec/devise/wiki/How-To:-Use-HTTP-Auth-Basic-with-Devise)
