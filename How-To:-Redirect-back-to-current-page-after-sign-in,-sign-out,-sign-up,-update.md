@@ -105,7 +105,7 @@ There is a change at least in Devise 3.03 and Rails 4. If you user should confir
     end
 
 ****
-###A Simpler Solution?
+### A Simpler Solution?
 Note that devise actually sets the last request for you when a user fails to authenticate. This occurs [here][1] and here in store_location! and store_location_for respectively as part of the failure scenario.
 
 This means that writing your own solution for storing the session is redundant and not necessary for every single request that hits your application. The below code examples should suffice:
