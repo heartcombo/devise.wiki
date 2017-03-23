@@ -51,3 +51,11 @@ class MyMailerPreview < ActionMailer::Preview
   end
 end
 ```
+
+In order to control which queue name the mailer queues up new email, add the following method to your class (`MyMailer`, above):
+
+```ruby
+def deliver_later
+   Devise::Mailer.delay(queue: 'my_queue').send(...)
+end
+```
