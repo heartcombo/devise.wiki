@@ -90,7 +90,7 @@ rails g devise:views
 +  <p><%= f.label :login %><br />
 +  <%= f.text_field :login %></p>
 ```
-  + `egistrations/new.html.erb`
+  + `registrations/new.html.erb`
 ```diff
 +  <p><%= f.label :username %><br />
 +  <%= f.text_field :username %></p>
