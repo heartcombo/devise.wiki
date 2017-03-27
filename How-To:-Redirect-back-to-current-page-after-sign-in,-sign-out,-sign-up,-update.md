@@ -110,7 +110,7 @@ Note that devise actually sets the last request for you when a user fails to aut
 
 This means that writing your own solution for storing the session is redundant and not necessary for every single request that hits your application. The below code examples should suffice:
 
-```
+```ruby
 class ApplicationController < ActionController::Base
 
 
