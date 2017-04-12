@@ -8,7 +8,7 @@ Since Devise 3.5.3 this functionality has been built-in, but it is disabled by d
 +  config.send_password_change_notification = true
 ```
 
-You can customize the password change email by editing the `devise/passwords/password_change.html.erb` template.
+You can customize the password change email by editing the `devise/mailer/password_change.html.erb` template.
 
 If you are using a version of Devise earlier than 3.5.3, then upgrade and make the change detailed above. 
 
