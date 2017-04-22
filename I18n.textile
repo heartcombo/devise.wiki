@@ -64,38 +64,26 @@ h4. Catalan (devise.ca.yml)
 
 h4. Chinese Simplified 
 
-devise.zh-CN.yml (for Devise v4.2.0)
-"https://gist.github.com/HealthGrid/2d702b38aa6ffe0233f27d3d5be9250f":https://gist.github.com/HealthGrid/2d702b38aa6ffe0233f27d3d5be9250f by "@HealthGrid":https://github.com/HealthGrid
-devise.zh-CN.yml (for Devise v3.5.2)
-"https://gist.github.com/Kenrick-Zhou/7909822":https://gist.github.com/Kenrick-Zhou/7909822 by "@Kenrick-Zhou":https://github.com/Kenrick-Zhou
-devise.zh-CN.yml (for Devise v2.1)
-"https://gist.github.com/3768778":https://gist.github.com/3768778 by "@shichuan":https://github.com/shichuan
-devise.zh-CN.yml (for Devise v2.0)
-"https://gist.github.com/1693549":https://gist.github.com/1693549 by "@HungYuHei":https://github.com/HungYuHei
-devise.zh-cn.yml
+- Devise 4.2.1 := "https://gist.github.com/Artoria2e5/6d2a06ca9e92a417afc627b5000f4690#file-devise-zh-cn-yml":https://gist.github.com/Artoria2e5/6d2a06ca9e92a417afc627b5000f4690#file-devise-zh-cn-yml by "@Artoria2e5":https://github.com/Artoria2e5
+- Devise 4.2.0 := "https://gist.github.com/HealthGrid/2d702b38aa6ffe0233f27d3d5be9250f":https://gist.github.com/HealthGrid/2d702b38aa6ffe0233f27d3d5be9250f by "@HealthGrid":https://github.com/HealthGrid
+- Devise 3.5.2 := "https://gist.github.com/Kenrick-Zhou/7909822":https://gist.github.com/Kenrick-Zhou/7909822 by "@Kenrick-Zhou":https://github.com/Kenrick-Zhou
+- Devise 2.1 := "https://gist.github.com/3768778":https://gist.github.com/3768778 by "@shichuan":https://github.com/shichuan
+- Devise 2.0 := "https://gist.github.com/1693549":https://gist.github.com/1693549 by "@HungYuHei":https://github.com/HungYuHei
+- Undated translations :=
 "https://gist.github.com/482530":https://gist.github.com/482530 by "@doabit":https://github.com/doabit
-devise.zh-CN.yml
 "https://gist.github.com/1008642":https://gist.github.com/1008642
-devise.zh-CN.yml
-"https://gist.github.com/1319590":https://gist.github.com/1319590 by "@acenqiu":https://github.com/acenqiu
+"https://gist.github.com/1319590":https://gist.github.com/1319590 by "@acenqiu":https://github.com/acenqiu =:
 
 h4. Chinese Traditional
 
-devise.zh-TW.yml (for Devise v4.1.1)
-"https://gist.github.com/MitsunChieh/8b4249859274acd15df5f4d757e55bc2":https://gist.github.com/MitsunChieh/8b4249859274acd15df5f4d757e55bc2 by "@MitsunChieh":https://github.com/MitsunChieh
-
-devise.zh-TW.yml (for Devise v3.5.2)
-"https://gist.github.com/twbcs/caa28a79efde013f0397":https://gist.github.com/twbcs/caa28a79efde013f0397 by "@twbcs":https://github.com/twbcs
-
-devise.zh-TW.yml (for Devise v3.2.4)
-"https://gist.github.com/9662064":https://gist.github.com/9662064 by "@danny8376":https://github.com/danny8376
-
-devise.zh-TW.yml (for Devise v2.0, thanks to "@l4u":https://github.com/l4u and "@gugod":https://github.com/gugod)
-"https://gist.github.com/2410992":https://gist.github.com/2410992 by "@tomchentw":https://github.com/tomchentw
-
-devise.zh-TW.yml
+- Devise 4.2.1 := "https://gist.github.com/Artoria2e5/6d2a06ca9e92a417afc627b5000f4690#file-devise-zh-tw-yml":https://gist.github.com/Artoria2e5/6d2a06ca9e92a417afc627b5000f4690#file-devise-zh-tw-yml by "@Artoria2e5":https://github.com/Artoria2e5
+- Devise 4.1.1 := "https://gist.github.com/MitsunChieh/8b4249859274acd15df5f4d757e55bc2":https://gist.github.com/MitsunChieh/8b4249859274acd15df5f4d757e55bc2 by "@MitsunChieh":https://github.com/MitsunChieh
+- Devise 3.5.2 := "https://gist.github.com/twbcs/caa28a79efde013f0397":https://gist.github.com/twbcs/caa28a79efde013f0397 by "@twbcs":https://github.com/twbcs
+- Devise 3.2.4 := "https://gist.github.com/9662064":https://gist.github.com/9662064 by "@danny8376":https://github.com/danny8376
+- Devise 2.0 := "https://gist.github.com/2410992":https://gist.github.com/2410992 by "@tomchentw":https://github.com/tomchentw (thanks to "@l4u":https://github.com/l4u and "@gugod":https://github.com/gugod)
+- Undated translations :=
 "https://gist.github.com/964066":https://gist.github.com/964066 by "@l4u":https://github.com/l4u
-"https://gist.github.com/477126":https://gist.github.com/477126 by "@gugod":https://github.com/gugod
+"https://gist.github.com/477126":https://gist.github.com/477126 by "@gugod":https://github.com/gugod =:
 
 h4. Croatian (devise.hr.yml)
 
