@@ -108,3 +108,43 @@ end
 ```
 
 Wait a sec... `manager.default_strategies(scope: :user).unshift :guest_user` makes the `:guest_user` strategy the first/zeroth element of the default_strategies array, which means that the `:guest_user` strategy is the first strategy to be run by Warden. Doesn't this mean that once `session[:guest_user_id]` is set, the `guest_user` will be the only thing authenticated, even on successful email/password login? Shouldn't the `:guest_user` strategy be the last Warden strategy attempted?
+
+### Testing
+Follow this instructions: [How To: Test controllers with Rails 3 and 4 (and RSpec)](https://github.com/plataformatec/devise/wiki/How-To:-Test-controllers-with-Rails-3-and-4-(and-RSpec)). Add `login_guest` to `ControllerMacros`:
+```ruby
+module ControllerMacros
+  # ...
+  def login_guest(guest = false)
+    guest ||= FactoryGirl.create(:guest_user)
+    @request.session[:guest_user_id] = guest.id
+  end
+end
+```
+Add `:guest_user` to your `users.rb` factory:
+```ruby
+FactoryGirl.define do
+  factory :user do
+    ...
+  end
+
+  factory :guest_user, class: 'User' do
+    sequence(:email)  { Faker::Internet.email }
+    role              :guest
+    to_create         { |instance| instance.save(validate: false) }
+  end
+end
+```
+Usage:
+```ruby
+describe PagesController, type: :controller do
+  context '#index' do
+    before do
+      login_guest
+      get :index
+    end
+
+    it { expect(response).to have_http_status(:success) }
+    it { expect(response).to render_template('pages/index') }
+  end
+end
+```
