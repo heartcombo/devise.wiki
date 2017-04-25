@@ -329,6 +329,6 @@ h4. Myanmar (devise.my.yml)
 
 "https://gist.github.com/dreamingblackcat/9b1e168c77973715ae6c":https://gist.github.com/dreamingblackcat/9b1e168c77973715ae6c by "@dreamingblackcat":https://github.com/dreamingblackcat
 
-h4. Occitan (devise.oc.uml)
+h4. Occitan (devise.oc.yml)
 
 "Version 4.2.0 for Mastodon":https://github.com/tootsuite/mastodon/blob/627e7c3ca53057779c09128f13cf68e89165fe32/config/locales/devise.oc.yml by "@Quent-in":https://github.com/Quent-in 
