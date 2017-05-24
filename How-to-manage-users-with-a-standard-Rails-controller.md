@@ -91,3 +91,19 @@ In your new controller, you can remove the need for providing a password when an
 ```
 
 This won't work for creating users though as the validation is on the user model. I would advise against creating users with no password at all, instead consider generating a password with `Devise.friendly_token.first(16)` or similar methods and just leave it in.
+
+Now if you want to skip notifications make sure to call it in the controllers that should not trigger change notifications:
+
+```ruby
+  def create
+    @user = User.new(user_params)
+    # don't send email notifications from admin interface
+    @user.skip_notifications!
+    # ...
+  end
+  def update
+    # don't send email notifications from admin interface
+    @user.skip_notifications!
+    # ...
+  end
+```
