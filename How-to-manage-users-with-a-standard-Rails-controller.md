@@ -78,4 +78,16 @@ In your new controller, you can remove the need for providing a password when an
 
 ```ruby
   before_action :allow_without_password, only: [:update]
+
+  # ...
+
+  private
+    def allow_without_password
+      if params[:user][:password].blank? && params[:user][:password_confirmation].blank?
+          params[:user].delete(:password)
+          params[:user].delete(:password_confirmation)
+      end
+    end
 ```
+
+This won't work for creating users though as the validation is on the user model. I would advise against creating users with no password at all, instead consider generating a password with `Devise.friendly_token.first(16)` or similar methods and just leave it in.
