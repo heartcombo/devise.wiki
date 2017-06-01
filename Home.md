@@ -2,7 +2,7 @@ Welcome to the Devise Wiki where you'll find lots of additional information abou
 
 * [Getting Started](https://github.com/plataformatec/devise#getting-started)
 * [Documentation](http://rubydoc.info/github/plataformatec/devise/)
-* ["How-To" Articles](http://github.com/plataformatec/devise/wiki/How-Tos) - 99 articles and growing!
+* ["How-To" Articles](http://github.com/plataformatec/devise/wiki/How-Tos) - 128 articles and growing!
 * [[Bug reports]] - If you discover a problem with Devise, we would like to know about it!
 * [[Contributing]] - We hope that you will consider contributing to Devise!
 * [[Example Applications]] - demonstrate various features of Devise with different versions of Rails.
