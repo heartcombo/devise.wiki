@@ -1,7 +1,7 @@
-#Allow users to Sign In using their username or email address
+# Allow users to Sign In using their username or email address
 For this example, we will assume your model is called Users
 
-##Create a username field in Users
+## Create a username field in Users
 1. Create a migration:
 ```sh
 rails generate migration add_username_to_users username:string
@@ -17,7 +17,7 @@ rake db:migrate
 attr_accessible :username
 ```
 
-##Create a login virtual attribute in Users
+## Create a login virtual attribute in Users
 
 1. Add login as an attr_accessor
 
@@ -33,7 +33,7 @@ attr_accessor :login
 attr_accessible :login
 ```
 
-##Tell Devise to use :login in the authentication_keys
+## Tell Devise to use :login in the authentication_keys
 
 1. Modify `config/initializers/devise.rb` to have:
 
@@ -75,7 +75,7 @@ def self.find_for_database_authentication conditions
 end
 ```
 
-##Update your views
+## Update your views
 1. Make sure you have the Devise views in your project so that you can customize them
 
 ```sh
@@ -105,7 +105,7 @@ rails g devise:views
    <%= f.email_field :email %></p>
 ```
 
-##Manipulate the :login label that Rails will display
+## Manipulate the :login label that Rails will display
 1. Modify `config/locales/en.yml` to contain something like:
 ```yaml
 en:
@@ -115,17 +115,17 @@ en:
         login: "Username or email"
 ```
 
-#Allow users to recover their password using either username or email address
+# Allow users to recover their password using either username or email address
 
 This section assumes you have run through the steps in **Allow users to Sign In using their username or password.**
 
-##Tell Devise to use `:login` in the `reset_password_keys`
+## Tell Devise to use `:login` in the `reset_password_keys`
 
 ```ruby
 config.reset_password_keys = [:login]
 ```
 
-##Overwrite Devise’s finder methods in Users
+## Overwrite Devise’s finder methods in Users
   * **For ActiveRecord:**
 ```ruby
 protected
@@ -195,7 +195,7 @@ rescue
   nil
 end
 ```
-##Update your views
+## Update your views
 Modify the views `passwords/new.html.erb`
 ```diff
 -  <p><%= f.label :email %><br />
@@ -204,7 +204,7 @@ Modify the views `passwords/new.html.erb`
 +  <%= f.text_field :login %></p>
 ```
 
-#Gmail or me.com Style
+# Gmail or me.com Style
 Another way to do this is me.com and gmail style. You allow an email or the username of the email. For public facing accounts, this has more security. Rather than allow some hacker to enter a username and then just guess the password, they would have no clue what the user’s email is. Just to make it easier on the user for logging in, allow a short form of their email to be used e.g `someone@domain.com` or just `someone` for short.
 
 ```ruby
