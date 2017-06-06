@@ -66,5 +66,5 @@ This package include a tool called `erb2slim` which can convert erb file to slim
 Option `-d` for delete the erb file after the convert finished.
 
 ```sh
-erb2slim -d DIR
+erb2slim DIR -d
 ```
