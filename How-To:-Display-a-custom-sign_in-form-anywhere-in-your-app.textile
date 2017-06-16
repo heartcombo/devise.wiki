@@ -33,7 +33,7 @@ Whilst the above method works, it should be noted that using the name of a resou
 Now the trick is defining those helper methods in other controllers. Assuming your devise model is called "user", place the following methods either in the helper class of the controller you are using to display the form or in your application helper:
 
 ```ruby
-  helper_method :resource_name, :resource, :devise_mapping
+  helper_method :resource_name, :resource, :devise_mapping, :resource_class
 
   def resource_name
     :user
@@ -41,6 +41,10 @@ Now the trick is defining those helper methods in other controllers. Assuming yo
  
   def resource
     @resource ||= User.new
+  end
+
+  def resource_class
+    User
   end
  
   def devise_mapping
