@@ -251,7 +251,7 @@ h4. Romanian (devise.ro.yml)
 "https://gist.github.com/3323183":https://gist.github.com/3323183 by "@polmolea":https://github.com/polmolea
 
 h4. Russian (devise.ru.yml)
-
+"https://gist.github.com/Vetal4eg/3f5872ffc9cd157e2f41b05e9cd34db3":https://gist.github.com/Vetal4eg/3f5872ffc9cd157e2f41b05e9cd34db3 (for devise 4.3.0)
 "https://gist.github.com/k1r8r0wn/2d04e83ec79562d5650e":https://gist.github.com/k1r8r0wn/2d04e83ec79562d5650e (for devise 3.5.6)
 "https://gist.github.com/baznikin/c26672dcb6e5d607f455":https://gist.github.com/baznikin/c26672dcb6e5d607f455 (for devise 3.4)
 "https://gist.github.com/sekrett/11380738":https://gist.github.com/sekrett/11380738 (for devise 3.2)
