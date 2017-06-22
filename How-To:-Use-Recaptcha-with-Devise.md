@@ -60,6 +60,7 @@ class PasswordsController < Devise::PasswordsController
   def check_captcha
     unless verify_recaptcha
       self.resource = resource_class.new
+      resource.validate # Look for any other validation errors besides Recaptcha
       respond_with_navigational(resource) { render :new }
     end
   end
