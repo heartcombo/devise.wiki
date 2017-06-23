@@ -2,25 +2,69 @@ One of the best features of Devise is its ability to provide a complete set of f
 
 Now we could combine Devise with some role ability gem so that we have a database attribute that checks which type of user is signing in. There are advantages to this approach.
 
-However, creating a single devise model for each type gives your application more flexibility and feels natural. By doing this we are able to have sign up, log in, forget password, mailers, confirmation instructions all specific to that type of user with the namespace included. A technical issue with this type of setup, however, is that a signed in devise user will be able to access sign in and login pages of another devise user. This is definitely not a desired result.
+However, creating a single devise model for each type gives your application more flexibility and feels natural. By doing this we are able to have sign up, log in, forget password, mailers, confirmation instructions all specific to that type of user with the namespace included. 
+
+This stackoverflow answer inspired the new version for this page: https://stackoverflow.com/questions/37145991/using-devise-for-multiple-models
+
+After following the docs on how to get Devise up and running (don't ignore any of the steps) do:
+
+## 1. Generate multiple devise models. 
+For this example we'll be creating a User model and a Admin model
+```ruby
+rails generate devise user
+rails generate devise admin
+```
+## 2. Name your routes
+```ruby
+devise_for :users, path: 'users'
+# eg. http://localhost:3000/users/sign_in
+devise_for :admins, path: 'admins'
+# eg. http://localhost:3000/admins/sign_in
+```
+## 3. If you want scoped views
+```ruby
+# config/initializers/devise.rb
+config.scoped_views = true
+# run
+rails g devise:views users
+rails g devise:views admins
+```
+## 4. Expose controllers to further customize them (see section XXX)
+```ruby
+rails generate devise:controllers users
+rails generate devise:controllers admins
+```
+## 5. Modify your routes to reflect your changes
+```ruby
+devise_for :users, path: 'users', controllers: { sessions: "users/sessions" etc....}
+devise_for :admins, path: 'admins', controllers: { sessions: "users/sessions" etc....}
+```
+## 6. Fix cross model visits (fancy name for: Users can visit admins login and viceversa and mess up your auth tokens)
+`actioncontroller::InvalidAuthenticityToken` happens when a logged in Devise model (eg. User) logs in, in the same browser, as another Devise Model (eg. Admin)
+
+A technical issue with this type of setup, however, is that a signed in devise user will be able to access sign in and login pages of another devise user. This is definitely not a desired result.
 
 As a solution, a simple concern can be implemented. Here it is called, `Accessible`.
 
-    module Accessible
-      extend ActiveSupport::Concern
+```ruby
+# ../controllers/concerns/accessible.rb
+module Accessible
+  extend ActiveSupport::Concern
+  included do
+    before_action :check_user
+  end
 
-      protected
-
-      def check_user
-        flash.clear
-        if current_admin
-          redirect_to(rails_admin.dashboard_path) && return
-        elsif current_shopper
-          redirect_to(authenticated_shopper_root_path) && return
-        elsif current_retailer
-         redirect_to(authenticated_retailer_root_path) && return
-        end
-      end
+  protected
+  def check_user
+    flash.clear
+    if current_admin
+      # if you have rails_admin. You can redirect anywhere really
+      redirect_to(rails_admin.dashboard_path) && return
+    elsif current_shopper
+      # The authenticated root path can be defined in your routes.rb in: devise_scope :user do...
+      redirect_to(authenticated_user_root_path) && return
     end
-
+  end
+end
+````
 Here we are redirecting and returning any user that is trying to access pages that are not specific to the type of user they are. Including this concern in your Sessions and Registrations Controller while performing this check as a before_action on your new methods is one simple way to setup multiple users for devise.
