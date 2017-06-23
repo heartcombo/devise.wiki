@@ -1,10 +1,11 @@
-One of the best features of Devise is its ability to provide a complete set of functionality for multiple types of Users. For example, say we want to build an ecommerce app where there will be three types of users: Shoppers, Retailers and Admins.
+One of the best features of Devise is its ability to provide a complete set of functionality for multiple types of Users.
 
 Now we could combine Devise with some role ability gem so that we have a database attribute that checks which type of user is signing in. There are advantages to this approach.
 
 However, creating a single devise model for each type gives your application more flexibility and feels natural. By doing this we are able to have sign up, log in, forget password, mailers, confirmation instructions all specific to that type of user with the namespace included. 
 
 This stackoverflow answer inspired the new version for this page: https://stackoverflow.com/questions/37145991/using-devise-for-multiple-models
+Credit and thanks go to: https://stackoverflow.com/users/4509585/pyfl88
 
 After following the docs on how to get Devise up and running (don't ignore any of the steps) do:
 
