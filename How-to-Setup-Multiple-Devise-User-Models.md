@@ -70,3 +70,12 @@ module Accessible
 end
 ````
 Here we are redirecting and returning any user that is trying to access pages that are not specific to the type of user they are. Including this concern in your Sessions and Registrations Controller while performing this check as a before_action on your new methods is one simple way to setup multiple users for devise.
+
+## 7. Include your freshly baked concern in the needed devise controllers
+```ruby
+# eg. ../controllers/admins/sessions_controller.rb
+# eg. ../controllers/admins/registrations_controller.rb
+# eg. ../controllers/users/sessions_controller.rb
+# eg. ../controllers/users/registrations_controller.rb
+include Accessible
+```
