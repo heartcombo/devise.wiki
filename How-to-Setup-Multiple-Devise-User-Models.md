@@ -30,7 +30,8 @@ config.scoped_views = true
 rails g devise:views users
 rails g devise:views admins
 ```
-## 4. Expose controllers to further customize them (see section XXX)
+## 4. Expose controllers to further customize them
+This will become important in Section 6
 ```ruby
 rails generate devise:controllers users
 rails generate devise:controllers admins
