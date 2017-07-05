@@ -27,7 +27,7 @@ attr_accessible :username
 attr_accessor :login
 ```
 
-2. Add login to devise_parameter_sanitizer.permit in app/controllers/application_controller.rb
+2. Add login and username in `app/controllers/application_controller.rb`
 
 ```ruby
 before_action :configure_permitted_parameters, if: :devise_controller?
