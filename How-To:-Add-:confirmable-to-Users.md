@@ -56,7 +56,7 @@ You can also generate the corresponding Devise views if they have not yet been c
 rails generate devise:views users
 ```
 
-Do the migration ``rails db:migrate``
+Do the migration ``rake db:migrate``
 
 Restart the server. 
 
