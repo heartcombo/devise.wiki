@@ -29,13 +29,15 @@ Next, you need to declare the provider in your `config/initializers/devise.rb`:
 config.omniauth :facebook, "APP_ID", "APP_SECRET"
 ```
 
-Note: v2.0.1 has an issue with callback url error. You need to add a callback url on config.
+> **Note:** v2.0.1 has an issue with callback url error. You need to add a callback url on config.
 ```ruby
 config.omniauth :facebook, "APP_ID", "APP_SECRET",
                 callback_url: "CALLBACK_URL"
 ```
-
 and replace `APP_ID` and `APP_SECRET` with your app id and secret. `CALLBACK_URL` should be something like `https://myapp.com/users/auth/facebook/callback`.
+
+>**Note:** v2.9+ work fine without `callback_url` option being defined in `devise.rb`. `omniauth-facebook` does that for you.
+
 
 To alter the permissions or scopes requested, check the [omniauth-facebook](https://github.com/mkdynamic/omniauth-facebook) gem's README.
 
