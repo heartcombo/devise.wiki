@@ -78,7 +78,7 @@ h3. Miscellaneous
 "https://github.com/honeybadger-io/honeybadger-ruby":https://github.com/honeybadger-io/honeybadger-ruby
 
 *devise-uncommon_password* - Prevents a user from using a password in the list of the 100 most common passwords.
-https://github.com/HCLarsen/devise-uncommon_password
+"https://github.com/HCLarsen/devise-uncommon_password":https://github.com/HCLarsen/devise-uncommon_password
 
 h3. External authentication integration
 
