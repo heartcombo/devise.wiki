@@ -77,6 +77,9 @@ h3. Miscellaneous
 *honeybadger* - When used together, exceptions reported to honeybadger will automatically be associated with the current Devise user.
 "https://github.com/honeybadger-io/honeybadger-ruby":https://github.com/honeybadger-io/honeybadger-ruby
 
+*devise-uncommon_password* - Prevents a user from using a password in the list of the 100 most common passwords.
+https://github.com/HCLarsen/devise-uncommon_password
+
 h3. External authentication integration
 
 *devise-browserid* - Adds support for Mozilla Persona / BrowserID authentication. 
