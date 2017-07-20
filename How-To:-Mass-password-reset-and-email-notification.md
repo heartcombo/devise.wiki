@@ -19,7 +19,7 @@ namespace :devise do
   task reset_and_send_password_reset_instructions: :environment do
     User.all.each do |user|
       # Generate random, long password that the user will never know:
-      new_password = Devise.friendly_token(length = 50)
+      new_password = Devise.friendly_token(50)
       user.reset_password(new_password, new_password)
 
       # Send instructions so user can enter a new password:
