@@ -12,11 +12,6 @@ rails generate migration add_username_to_users username:string
 rake db:migrate
 ```
 
-3. Modify the User model and add username to attr_accessible
-```sh
-attr_accessible :username
-```
-
 ## Create a login virtual attribute in Users
 
 1. Add login as an attr_accessor
