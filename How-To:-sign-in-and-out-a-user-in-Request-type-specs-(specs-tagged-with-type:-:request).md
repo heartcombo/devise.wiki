@@ -76,6 +76,7 @@ RSpec.describe "Sessions" do
 
   it "signs user in and out" do
     user = User.create!(email: "user@example.org", password: "very-secret")
+    user.confirm
     
     sign_in user
     get authenticated_root_path
