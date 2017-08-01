@@ -39,7 +39,7 @@ rails generate devise:controllers admins
 ## 5. Modify your routes to reflect your changes
 ```ruby
 devise_for :users, path: 'users', controllers: { sessions: "users/sessions" etc....}
-devise_for :admins, path: 'admins', controllers: { sessions: "users/sessions" etc....}
+devise_for :admins, path: 'admins', controllers: { sessions: "admins/sessions" etc....}
 ```
 ## 6. Fix cross model visits (fancy name for: Users can visit admins login and viceversa and mess up your auth tokens)
 `actioncontroller::InvalidAuthenticityToken` happens when a logged in Devise model (eg. User) logs in, in the same browser, as another Devise Model (eg. Admin)
