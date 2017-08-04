@@ -2,8 +2,7 @@
 
 This wiki page is fairly out-of-date, just read the code: [`lib/devise/controllers/store_location.rb`][1]. The implication of this is described with an example in the final section titled "A Simpler Solution?" below.
 
-## Code
-### Devise 4.0
+### Rails 5.1 & above
 Devise automatically redirects on sign in and sign up as long as you store the location of the current page using devise's ```store_location_for(resource)```. To do this, edit your ```ApplicationController``` in ```app/controllers/application_controller.rb```. Add:
 ```ruby
 # saves the location before loading each page so we can return to the
@@ -35,7 +34,9 @@ private
   end
 ```
 
-### Possibly Out of Date Part
+### Rails 4 
+**IMPORTANT NOTE:** This method uses ```before_filter``` / ```after_filter``` (depreciated in Rails 5.1). If you are using Rails 5.1, instead use ```before_action``` / ```after_action``` methods or the code from **Rails 5.1 section above**.
+
 In ```ApplicationController``` write following:
 
 ```ruby
@@ -60,8 +61,6 @@ def after_sign_in_path_for(resource)
 end
 ```
 Note that if you happen to have ```before_filter :authenticate_user!``` in your ```ApplicationController``` you will need to use ```before_filter :store_location``` rather than ```after_filter :store_location``` and make sure to place it ahead of ```before_filter :authenticate_user!```. This is due to the likelihood that if a user fails to be authenticated they will by default be redirected to ```/users/sign_in``` and thus not appropriately set the ```session[:previous_url]``` value.
-
-**Deprecation Warning for Rails 5.1 & up users:** ```before_filter``` / ```after_filter``` is deprecated and will be removed in Rails 5.1. Use ```before_action``` / ```after_action``` instead.
 
 Also, note that some types of requests you receive you may not want to store as a previous URL, for example JS or JSON requests. If you stored such a URL, the user went away, and later returned and this was still stored in their session, they will be redirected to a URL that they probably did not intend. Additionally, it may make sense to ensure the previously requested URL is recent and not from an abandoned session long ago. This could look like:
 ```ruby
