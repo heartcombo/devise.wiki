@@ -105,8 +105,8 @@ h4. Dutch (devise.nl.yml)
 "https://gist.github.com/JanDintel/5424640":https://gist.github.com/JanDintel/5424640 by "@JanDintel":https://gist.github.com/JanDintel
 "https://gist.github.com/448125":https://gist.github.com/448125 by "@wilco":https://github.com/wilco
 "https://gist.github.com/jwkloos/f3136056b96241f1d46f":https://gist.github.com/jwkloos/f3136056b96241f1d46f (polite) by "@jwkloos":https://github.com/jwkloos
-"https://gist.github.com/M1dgard/a87894bb529c7e93768a6f356764c59a":https://gist.github.com/M1dgard/a87894bb529c7e93768a6f356764c59a (high quality translation, polite) by "@Midgard":https://gist.github.com/M1dgard
-"https://gist.github.com/M1dgard/3fe21ad4d4f7db288c51f84fbfb5d9b4":https://gist.github.com/M1dgard/3fe21ad4d4f7db288c51f84fbfb5d9b4 (high quality translation, casual) by "@Midgard":https://gist.github.com/M1dgard
+"https://gist.github.com/M1dgard/a87894bb529c7e93768a6f356764c59a":https://gist.github.com/M1dgard/a87894bb529c7e93768a6f356764c59a (Devise 4.3, high quality translation, polite) by "@Midgard":https://gist.github.com/M1dgard
+"https://gist.github.com/M1dgard/3fe21ad4d4f7db288c51f84fbfb5d9b4":https://gist.github.com/M1dgard/3fe21ad4d4f7db288c51f84fbfb5d9b4 (Devise 4.3, high quality translation, casual) by "@Midgard":https://gist.github.com/M1dgard
 
 h4. English (default)
 
