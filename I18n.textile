@@ -51,6 +51,7 @@ h4. Brazilian Portuguese (devise.pt-BR.yml)
 "https://gist.github.com/daniambrosio/8616255":https://gist.github.com/daniambrosio/8616255 for Devise 3.2.2 by "@daniambrosio":https://github.com/daniambrosio
 "https://gist.github.com/KelvinVenancio/96a98a18554d8c2079e5":https://gist.github.com/KelvinVenancio/96a98a18554d8c2079e5 for Devise 3.4.1 by "@kelvinvenancio":https://github.com/KelvinVenancio
 "https://gist.github.com/victorximenis/24edd5bb21b640a351e8f5367d7ecc2c":https://gist.github.com/victorximenis/24edd5bb21b640a351e8f5367d7ecc2c for Devise 4.1.1 by "@victorximenis":https://github.com/victorximenis
+"https://gist.github.com/hasken-14/df6171f5a183fb61b0d4ad361af1c445":https://gist.github.com/hasken-14/df6171f5a183fb61b0d4ad361af1c445 for Devise 4.3.0 by "@hasken-14":https://github.com/hasken-14
 
 h4. Bulgarian (devise.bg.yml)
 
