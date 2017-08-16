@@ -28,5 +28,6 @@ module DeviseHelper
 
 end
 ```
+You could also check the current [devise_helper.rb](https://github.com/plataformatec/devise/blob/master/app/helpers/devise_helper.rb) for any new change not reflected in this wiki.
 
 More information at [this StackOverflow thread](http://stackoverflow.com/questions/4101641/rails-devise-handling-devise-error-messages).
