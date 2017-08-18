@@ -79,3 +79,15 @@ Here we are redirecting and returning any user that is trying to access pages th
 # eg. ../controllers/users/registrations_controller.rb
 include Accessible
 ```
+
+Note: 
+
+You must `skip_before_action` for the `destroy` action in each `SessionsController` to prevent the redirect to happen before the sign out occurs.
+
+```
+class Admins::SessionsController < Devise::SessionsController
+  include Accessible
+  skip_before_action :check_user, only: :destroy
+  # ...
+end
+```
