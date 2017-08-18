@@ -84,7 +84,7 @@ Note:
 
 You must `skip_before_action` for the `destroy` action in each `SessionsController` to prevent the redirect to happen before the sign out occurs.
 
-```
+```ruby
 class Admins::SessionsController < Devise::SessionsController
   include Accessible
   skip_before_action :check_user, only: :destroy
