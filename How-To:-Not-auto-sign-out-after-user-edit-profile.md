@@ -14,4 +14,5 @@ end
 
 If you are using several scopes, specify the one you are signing in:
 
-````bypass_sign_in @user, scope: :user
+````
+bypass_sign_in @user, scope: :user
