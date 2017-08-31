@@ -199,6 +199,8 @@ config.omniauth :facebook, "APP_ID", "APP_SECRET", scope: 'email', info_fields: 
 ```
 [found solution from here by @techmonster](https://www.digitalocean.com/community/tutorials/how-to-configure-devise-and-omniauth-for-your-rails-application)
 
+If this solution doesn't work for you. Please, try to use fields instead of info_fields.
+
 ### OpenSSL
 
 If you run into an OpenSSL error like this: 
