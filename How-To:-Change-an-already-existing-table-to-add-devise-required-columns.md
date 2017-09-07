@@ -62,3 +62,11 @@ t.change :email, :string,     :null => false, :default => ""
 ```
 
 Notice that for `t.change` to work, you have to specify the type for the field being changed. In the case of the email migration above, the email field was of type string.
+
+### Modify `routes.rb`
+
+Don't forget to add following line to your `routes.rb`.
+
+```
+devise_for :users
+```
