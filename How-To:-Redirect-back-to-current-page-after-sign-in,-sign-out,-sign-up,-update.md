@@ -43,8 +43,8 @@ def after_sign_out_path_for(resource_or_scope)
 end
 ```
 
-## Legacy versions of Devise
-For legacy versions of Devise you can provide your own storage mechanism or backport StoreLocation (upgrading is recommended though):
+## Legacy versions of Devise prior to 3.2.1
+You can provide your own storage mechanism or backport StoreLocation (upgrading is recommended though):
 
 ```RUBY
 module StoreLocationBackport
