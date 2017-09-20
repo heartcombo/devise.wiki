@@ -1,6 +1,6 @@
 This guide reflects current versions of Devise (written as of 4.3 tested on 4.2).
 
-Redirecting back to the "current page" involves saving the current url in the session and then retrieving the url from the session after the user is authenticated / signed out. This should only really be done for GET requests as the other http methods (POST, PUT, PATCH, DELETE) are not idempotent and should not be repeated automatically.
+Redirecting back to the "current page" involves saving the current url in the session and then retrieving the url from the session after the user is authenticated / signed out. This should only really be done for GET requests as the other http methods (POST, PUT, PATCH, DELETE) are not [idempotent](http://restcookbook.com/HTTP%20Methods/idempotency/) and should not be repeated automatically.
 
 ### Why not use request.referer?
 `request.referer` is set by the value of the [HTTP referer header](https://en.wikipedia.org/wiki/HTTP_referer). Many browsers do not send this header. The value of the header can also be tampered with. Therefore the only robust cross-browser way to implement this is by using the session.
@@ -26,7 +26,7 @@ class ApplicationController < ActionController::Base
     #    infinite redirect loop.
     # - The request is an Ajax request as this can lead to very unexpected behaviour.
     def storable_location?
-      request.get? && !devise_controller? && !request.xhr? 
+      request.get? && navigable_format? && !devise_controller? && !request.xhr? 
     end
 
     def store_user_location
