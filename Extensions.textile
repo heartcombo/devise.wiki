@@ -80,6 +80,9 @@ h3. Miscellaneous
 *devise-uncommon_password* - Prevents a user from using a password in the list of the 100 most common passwords.
 "https://github.com/HCLarsen/devise-uncommon_password":https://github.com/HCLarsen/devise-uncommon_password
 
+*devise-pwned_password* - checks user passwords against the "PwnedPasswords":https://haveibeenpwned.com/Passwords dataset.
+"https://github.com/michaelbanfield/devise-pwned_password":https://github.com/michaelbanfield/devise-pwned_password
+
 h3. External authentication integration
 
 *devise-browserid* - Adds support for Mozilla Persona / BrowserID authentication. 
