@@ -5,7 +5,7 @@ class AddDeviseToUsers < ActiveRecord::Migration[5.0]
   def change
     change_table :users do |t|
       ## Database authenticatable
-      t.string :email,              null: false, default: ""
+      t.string :email#,              null: false, default: ""
       t.string :encrypted_password, null: false, default: ""
 
       ## Recoverable
@@ -34,7 +34,6 @@ class AddDeviseToUsers < ActiveRecord::Migration[5.0]
       # t.datetime :locked_at
 
 
-      t.timestamps null: false
     end
 
     add_index :users, :email,                unique: true
