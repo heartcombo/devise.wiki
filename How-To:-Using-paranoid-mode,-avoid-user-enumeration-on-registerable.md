@@ -2,7 +2,7 @@ We have created paranoid mode to avoid enumerating users. First, if you don't kn
 
 * [OWASP testing for user enumeration](http://www.owasp.org/index.php/Testing_for_user_enumeration_(OWASP-AT-002))
 
-If you use Paranoid-mode on Devise, you're protected against user enumeration on confirmable, recoverable and unlockable modules, but not on registerable. One of the validations on creating a new user is for it to have an unique e-mail or login. So, we can't add a response that s to the register controller because the user will not know if his account was created or not. 
+If you use Paranoid-mode on Devise, you're protected against user enumeration on confirmable, recoverable and unlockable modules, but not on registerable. One of the validations on creating a new user is for it to have an unique e-mail or login. So, we can't add a response on the register controller because the user will not know if his account was created or not. 
 
 There are two solutions that are very common in the internet, that should stop robots doing the enumeration:
 
