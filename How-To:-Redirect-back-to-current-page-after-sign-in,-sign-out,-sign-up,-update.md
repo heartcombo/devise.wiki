@@ -6,7 +6,7 @@ Redirecting back to the "current page" involves saving the current url in the se
 `request.referer` is set by the value of the [HTTP referer header](https://en.wikipedia.org/wiki/HTTP_referer). Many browsers do not send this header. Therefore the only robust cross-browser way to implement this functionality is by using the session.
 
 ### StoreLocation to the rescue
-The [Devise::Controllers::StoreLocation](https://github.com/plataformatec/devise/blob/079ed3b6f8b671acde2dd630d28d21adb010fb3a/lib/devise/controllers/store_location.r) helper module defines the `store_location_for` and `stored_location_for` helpers which store and retrieve the values from the session - and which are used internally by Devise.
+The [Devise::Controllers::StoreLocation](https://github.com/plataformatec/devise/blob/079ed3b6f8b671acde2dd630d28d21adb010fb3a/lib/devise/controllers/store_location.rb) helper module defines the `store_location_for` and `stored_location_for` helpers which store and retrieve the values from the session - and which are used internally by Devise.
 
 To store the location for your whole application use `before_action` to set a callback (Use `before_filter` in Rails versions before 4.0).  
 
