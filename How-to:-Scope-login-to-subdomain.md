@@ -56,6 +56,7 @@ If additionally you want to still be able to log in using a URL without a subdom
 config.request_keys = { subdomain: false }
 ```
 
+If you are using column name other than `subdomain` to scope login to subdomain, you may have to use `authentication_keys`. For example, if you have `subdomains` table and are using `subdomain_id` on your Devise model to scope `User`, you will have to add `authentication_keys: [:email, :subdomain_id]` instead of `request_keys: [:subdomain_id]` on `user.rb`. This is because `request_keys` honors only predefined keys such as `:subdomain`.
 
 ### Check that you do not have :validatable in the devise call on the Model
 
