@@ -201,6 +201,17 @@ config.omniauth :facebook, "APP_ID", "APP_SECRET", scope: 'email', info_fields: 
 
 If this solution doesn't work for you. Please, try to use fields instead of info_fields.
 
+### Extra config
+Facebook OAuth gem uses the API version `V2.6` by default. This might not work for you, as your app might be configured to use a different version of GraphAPI. So you need to make sure your web-app is making the correct call. You need to add extra option `client_options`. See an example:
+```ruby
+  config.omniauth :facebook, ENV['FB_APP_ID'], ENV['FB_APP_SECRET'],
+                  scope: 'public_profile,email',
+                  info_fields: 'email,first_name,last_name,gender,birthday,location,picture',
+                  client_options: {
+                      site: 'https://graph.facebook.com/v2.11',
+                      authorize_url: "https://www.facebook.com/v2.11/dialog/oauth"
+                  }
+```
 ### OpenSSL
 
 If you run into an OpenSSL error like this: 
