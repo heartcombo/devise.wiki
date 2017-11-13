@@ -22,13 +22,13 @@ end
 Then, within your test, you can make a call to the warden helper `login_as` with a user resource and specifying the `:scope => :user` to 'log in' a test user.
 
 ```ruby
-user = FactoryGirl.create(:user)
+user = FactoryBot.create(:user)
 login_as(user, :scope => :user)
 ```
 You will then need to create a corresponding user factory in your factories file (e.g. `spec/factories.rb`, `test/factories.rb`). This will look something like this:
 
 ```ruby
-FactoryGirl.define do
+FactoryBot.define do
   factory :user do
     email 'test@example.com'
     password 'f4k3p455w0rd'
@@ -43,7 +43,7 @@ If you have added any fields to your User model, you will need to add these here
 If you are using devise's confirmable module, you will need to ensure that the newly created user also has the 'confirmed_at' field filled in: 
 
 ```ruby
-user = FactoryGirl.create(:user)
+user = FactoryBot.create(:user)
 user.confirmed_at = Time.now
 user.save
 ```
@@ -79,7 +79,7 @@ If you're wondering why we can't just use Devise's built in `sign_in` and `sign_
 ## Capybara-Webkit
 If you have trouble using Warden's login_as method with the **capybara-webkit** driver, try setting run_callbacks to false in the login_as options struct
 ```ruby
-user = FactoryGirl.create(:user)
+user = FactoryBot.create(:user)
 login_as(user, :scope => :user, :run_callbacks => false)
 ```
 
