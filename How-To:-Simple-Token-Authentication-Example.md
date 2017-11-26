@@ -1,9 +1,22 @@
-*Note:* the examples in this page are out of date, [TokenAuthenticatable has been removed from Devise](https://github.com/plataformatec/devise/issues/2739). See [this gist](https://gist.github.com/josevalim/fb706b1e933ef01e4fb6) for alternatives.
+The [TokenAuthenticatable strategy has been removed from Devise](https://github.com/plataformatec/devise/issues/2739). As a consequence, the examples in this page are out of date.
 
-Here is a gem that provides token authentication for devise: https://github.com/lynndylanhurley/devise_token_auth
+See [this gist by José Valim][gist] and some popular alternatives below.
 
-Another gem that provides token authentication for devise: https://github.com/gonzalo-bulnes/simple_token_authentication
+  [gist]: https://gist.github.com/josevalim/fb706b1e933ef01e4fb6
+
+
+## Examples
+
+**Note**: these examples are out of date.
 
 ~~Here is a blog post with some quick code snippets and a link to a quick example app on github. http://zyphdesignco.com/blog/simple-auth-token-example-with-devise~~
 
 ~~And here is another blog post with a detailed example: http://matteomelani.wordpress.com/2011/10/17/authentication-for-mobile-devices/~~
+
+
+## Alternatives
+
+- [Devise Auth Token](https://github.com/lynndylanhurley/devise_token_auth)
+- [Simple Token Authentication](https://github.com/gonzalo-bulnes/simple_token_authentication)
+- [Tiddle](https://github.com/adamniedzielski/tiddle)
+- Make sure to read [this gist by José Valim][gist] if you want to implement token authentication yourself.
