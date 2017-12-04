@@ -34,7 +34,7 @@ To alter the permissions or scopes requested, check the [omniauth-facebook](http
 After configuring your strategy, you need to make your model (e.g. `app/models/user.rb`) omniauthable:
 
 ```ruby
-devise :omniauthable, :omniauth_providers => [:facebook]
+devise :omniauthable, omniauth_providers: %i[facebook]
 ```
 
 >**Note**: If you're running a rails server, you'll need to restart it to recognize the change in the `Devise` initializer or adding `:omniauthable` to your `User` model will create an error.
@@ -46,18 +46,18 @@ After making a model named `User` omniauthable and if `devise_for :users` was al
 * user_omniauth_authorize_path(provider)
 * user_omniauth_callback_path(provider)
 
-Note that devise does not create `*_url` methods. While you will never use the callback helper above directly, you only need to add the first one to your layouts in order to provide facebook authentication:
+Note that Devise does not create `*_url` methods. While you will never use the callback helper above directly, you only need to add the first one to your layouts in order to provide facebook authentication:
 
 ```ruby
 <%= link_to "Sign in with Facebook", user_facebook_omniauth_authorize_path %>
 ```
 
->**Note**: The symbol passed to the_ user_omniauth_authorize_path _method matches the symbol of the provider passed to Devise's config block. Please check that `omniauth-*` gem's **README** to know which symbol you should pass.
+>**Note**: The symbol passed to the `user_omniauth_authorize_path` method matches the symbol of the provider passed to Devise's config block. Please check that `omniauth-*` gem's **README** to know which symbol you should pass.
 
 By clicking on the above link, the user will be redirected to `Facebook`. (If this link doesn't exist, try restarting the server.) After inserting their credentials, they will be redirected back to your application's callback method. To implement a callback, the first step is to go back to our `config/routes.rb` file and tell Devise in which controller we will implement Omniauth callbacks:
 
 ```ruby
-devise_for :users, :controllers => { :omniauth_callbacks => "users/omniauth_callbacks" }
+devise_for :users, controllers: { omniauth_callbacks: 'users/omniauth_callbacks' }
 ```
 
 Now we just add the file `app/controllers/users/omniauth_callbacks_controller.rb`:
@@ -76,8 +76,8 @@ class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
     @user = User.from_omniauth(request.env["omniauth.auth"])
 
     if @user.persisted?
-      sign_in_and_redirect @user, :event => :authentication #this will throw if @user is not activated
-      set_flash_message(:notice, :success, :kind => "Facebook") if is_navigational_format?
+      sign_in_and_redirect @user, event: :authentication #this will throw if @user is not activated
+      set_flash_message(:notice, :success, kind: "Facebook") if is_navigational_format?
     else
       session["devise.facebook_data"] = request.env["omniauth.auth"]
       redirect_to new_user_registration_url
@@ -164,7 +164,7 @@ end
 
 In the example above, the sessions controller doesn't need to do anything special. For example, showing a link to the provider authentication will suffice. 
 
->**Note**: If your Devise configuration specifies `sign_out_via = :delete`, you may need to adjust your sign_out route to match an incoming DELETE request instead.
+> **Note**: If your Devise configuration specifies `sign_out_via = :delete`, you may need to adjust your sign_out route to match an incoming DELETE request instead.
 
 Also, if you are not using `:database_authenticatable` you have to define the helper method `new_session_path(scope)` so it can correctly redirect in case of failure:
 
@@ -181,7 +181,9 @@ end
 
 ### User didn't allow email permissions
 
-In the new Facebook login dialog the user can decline to provide email address. Devise usually requires email to register. a quick and dirty solution to this problem is to re-request the email if it wasn't found:
+In the new Facebook login dialog the user can decline to provide email address.
+Devise usually requires email to register. A quick and dirty solution to this problem is to re-request the email if it wasn't found:
+
 ```ruby
 class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
   def facebook
@@ -191,6 +193,7 @@ class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
   end
 end
 ```
+
 ### Facebook returning nulled email 
 
 Since July 8th 2015 Facebook changed to api v2.4, you need to add extra `info_fields` to get email field.
@@ -202,16 +205,22 @@ config.omniauth :facebook, "APP_ID", "APP_SECRET", scope: 'email', info_fields: 
 If this solution doesn't work for you. Please, try to use fields instead of info_fields.
 
 ### Extra config
-Facebook OAuth gem uses the API version `V2.6` by default. This might not work for you, as your app might be configured to use a different version of GraphAPI. So you need to make sure your web-app is making the correct call. You need to add extra option `client_options`. See an example:
+
+Facebook OAuth gem uses the API version `V2.6` by default.
+This might not work for you, as your app might be configured to use a different version of GraphAPI.
+So you need to make sure your web-app is making the correct call.
+You need to add extra option `client_options`. See an example:
+
 ```ruby
-  config.omniauth :facebook, ENV['FB_APP_ID'], ENV['FB_APP_SECRET'],
-                  scope: 'public_profile,email',
-                  info_fields: 'email,first_name,last_name,gender,birthday,location,picture',
-                  client_options: {
-                      site: 'https://graph.facebook.com/v2.11',
-                      authorize_url: "https://www.facebook.com/v2.11/dialog/oauth"
-                  }
+config.omniauth :facebook, ENV['FB_APP_ID'], ENV['FB_APP_SECRET'],
+                scope: 'public_profile,email',
+                info_fields: 'email,first_name,last_name,gender,birthday,location,picture',
+                client_options: {
+                    site: 'https://graph.facebook.com/v2.11',
+                    authorize_url: "https://www.facebook.com/v2.11/dialog/oauth"
+                }
 ```
+
 ### OpenSSL
 
 If you run into an OpenSSL error like this: 
@@ -220,11 +229,12 @@ If you run into an OpenSSL error like this:
 OpenSSL::SSL::SSLError (SSL_connect returned=1 errno=0 state=SSLv3 read server certificate B: certificate verify failed):
 ```
 
-Then you need to explicitly tell OmniAuth where to locate your CA certificate file. Either use the [certified gem](https://github.com/stevegraham/certified) or this method: (depending on the OS you are running on):
+Then you need to explicitly tell OmniAuth where to locate your CA certificate file.
+Either use the [certified gem](https://github.com/stevegraham/certified) or this method (depending on the OS you are running on):
 
 ```ruby
 config.omniauth :facebook, "APP_ID", "APP_SECRET",
-  :client_options => {:ssl => {:ca_path => '/etc/ssl/certs'}}
+  client_options: { ssl: { ca_path: '/etc/ssl/certs' } }
 ```
 
 On Heroku, the CA file is located at `/usr/lib/ssl/certs/ca-certificates.crt`
@@ -235,21 +245,21 @@ These certificates can be set using the `:ca_file` key:
 
 ```ruby
 config.omniauth :facebook, "APP_ID", "APP_SECRET",
-  :client_options => {:ssl => {:ca_file => '/usr/lib/ssl/certs/ca-certificates.crt'}}
+  client_options: { ssl: { ca_file: '/usr/lib/ssl/certs/ca-certificates.crt' } }
 ```
 
 If you are using a strategy that uses the OAuth gem eg [omniauth-oauth](https://github.com/intridea/omniauth-oauth) then specify the certificate file this way:
 
 ```ruby
 config.omniauth :facebook, "APP_ID", "APP_SECRET",
-  :client_options => {:ca_file => '/usr/lib/ssl/certs/ca-certificates.crt'}
+  client_options: { ca_file: '/usr/lib/ssl/certs/ca-certificates.crt' }
 ```
 
-On OS/X, for development only, it may be easiest just to disable certificate verification because the certificates are stored in the keychain, not the file system:
+On macOS, for development only, it may be easiest just to disable certificate verification because the certificates are stored in the keychain, not the file system:
 
 ```ruby
 require "omniauth-facebook"
-config.omniauth :facebook, "APP_ID", "APP_SECRET", :client_options => { :ssl => { :verify => !Rails.env.development? } }
+config.omniauth :facebook, "APP_ID", "APP_SECRET", client_options: { ssl: { verify: !Rails.env.development? } }
 ```
 
 A deeper discussion of this error can be found here: https://github.com/intridea/omniauth/issues/260
