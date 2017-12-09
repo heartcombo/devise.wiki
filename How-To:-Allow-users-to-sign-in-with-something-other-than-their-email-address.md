@@ -51,6 +51,12 @@ class Model < ActiveRecord::Base
   def email_changed?
     false
   end
+  
+  # use this instead of email_changed? for rails >= 5.1
+  def will_save_change_to_email?
+    false
+  end
+
 end
 ```
 If you are using `confirmable` or `recoverable` module, you just need to define `email_changed?` to `false`.
