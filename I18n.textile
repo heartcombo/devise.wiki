@@ -268,6 +268,7 @@ h4. Russian (devise.ru.yml)
 h4. Serbian (ћирилица) (devise.sr.yml)
 
 "https://gist.github.com/2837770":https://gist.github.com/2837770 by "@batamire":https://github.com/batamire (devise >= 2.1)
+Updated to Devise 4.3 [devise.sr.yml](https://github.com/duleorlovic/premesti.se/blob/master/config/locales/devise.sr.yml)
 
 h4. Serbian (latinica) (devise.sr-Latn.yml)
 
