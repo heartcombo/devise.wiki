@@ -14,16 +14,13 @@ class RegistrationsController < Devise::RegistrationsController
   protected
 
   def update_resource(resource, params)
-    # needed so user is able to change his password
-    if params['password'] != "" || params['password_confirmation'] != ""
-      resource.update_with_password(params)
-    else
-      resource.update_without_password(params)
-    end
+    resource.update_without_password(params)
   end
 end
 
 ```
+
+''Attention'': This way of using this method does not allow the user to change his password.
 
 When using this solution you will need to tell devise to use your controller in `routes.rb:` 
 
