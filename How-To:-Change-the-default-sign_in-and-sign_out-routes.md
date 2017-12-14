@@ -1,6 +1,6 @@
 When you are using only one role with Devise you may want to change the sign in and sign out routes to <b>/login</b> and <b>/logout</b> (instead of `/users/sign_in` and `/users/sign_out`).
 
-This does not work by default because Devise inspects the URL to find which scope you are accessing. So when it sees `/users/login`, it knows the scope is `user`, however, when you access `/login`, Devise cannot know which scope it should use. Luckily, Devise provides a mechanism to specify a default scope, allowing us to have short URLs.
+Luckily, Devise provides a mechanism to specify a default scope, allowing us to have short URLs.
 
 ## Steps for Rails 3.0 forward
 
