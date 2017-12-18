@@ -9,12 +9,14 @@ Another way is to change your model:
     devise :database_authenticatable, :authentication_keys => [:username]
 
 Then,add validations to your model:
-    validates :email,uniqueness:  true
-    validates :username,uniqueness:  true 
+
+`    validates :email,uniqueness:  true`
+    `validates :username,uniqueness:  true `
 
 Then,create a migration and migrate:
-    rails generate migration add_username_to_users username:string:uniq
-    rake db:migrate
+
+   ` rails generate migration add_username_to_users username:string:uniq`
+    `rake db:migrate`
 
 Next, make sure you can set that field when you create and edit users. When using the [strong parameters](http://guides.rubyonrails.org/action_controller_overview.html#strong-parameters) feature in newer versions of Rails, permit reading of that parameter in the controller with `.permit(:username)`. Or if you’re using an older version of Rails, make the field accessible in your model with `attr_accessible :username` instead.
 
