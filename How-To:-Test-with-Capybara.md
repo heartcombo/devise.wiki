@@ -38,7 +38,7 @@ FactoryBot.define do
   end
 end
 ```
-If you have added any fields to your User model, you will need to add these here. For more details see the [FactoryGirl docs](https://github.com/thoughtbot/factory_girl/wiki/Usage).
+If you have added any fields to your User model, you will need to add these here. For more details see the [FactoryBot docs](https://github.com/thoughtbot/factory_bot/wiki/Usage).
 
 If you are using devise's confirmable module, you will need to ensure that the newly created user also has the 'confirmed_at' field filled in: 
 
