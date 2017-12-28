@@ -51,6 +51,7 @@ Feel free to add your own how-to and categorize it in this list.
 * [Override devise_error_messages! for use in views](https://github.com/plataformatec/devise/wiki/Override-devise_error_messages!-for-views)
 * [Integrate I18n Flash Messages with Devise and Bootstrap](https://github.com/plataformatec/devise/wiki/How-To:-Integrate-I18n-Flash-Messages-with-Devise-and-Bootstrap)
 * [I18n Messages for Scoped Resources](https://github.com/plataformatec/devise/wiki/How-To:I18n-Message-for-Scoped-Resources)
+* [Add sign_in, sign_out, and sign_up links to your layout template](https://github.com/plataformatec/devise/wiki/How-To:-Add-sign_in,-sign_out,-and-sign_up-links-to-your-layout-template)
 
 ## Custom Authentication Methods
 
