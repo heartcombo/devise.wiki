@@ -119,3 +119,19 @@ The code below can be used to grant admin status to the current user.
 current_user.update_attribute :admin, true
 ```
 
+# Option 3: Using Active Record enum
+
+You can see [complete solution here](https://github.com/RailsApps/rails-devise-roles/blob/master/app/models/user.rb) and [enum documentation here](http://api.rubyonrails.org/classes/ActiveRecord/Enum.html).
+
+```ruby
+class User < ApplicationRecord
+  enum role: [:user, :vip, :admin]
+  after_initialize :set_default_role, :if => :new_record?
+
+  def set_default_role
+    self.role ||= :user
+  end
+
+  # ...
+end
+```
