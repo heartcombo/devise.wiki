@@ -14,4 +14,4 @@ devise_scope :user do
 end
 ```
 
-For more details see devise_registration method from lib/devise/rails/routes.rb.
+For more details see `devise_registration` method from [lib/devise/rails/routes.rb](https://github.com/plataformatec/devise/blob/master/lib/devise/rails/routes.rb).
