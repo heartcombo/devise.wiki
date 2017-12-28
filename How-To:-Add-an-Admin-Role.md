@@ -123,7 +123,7 @@ current_user.update_attribute :admin, true
 
 You can see [complete solution here](https://github.com/RailsApps/rails-devise-roles/blob/master/app/models/user.rb), [enum documentation here](http://api.rubyonrails.org/classes/ActiveRecord/Enum.html) and [the migration](https://github.com/RailsApps/rails-devise-roles/blob/master/db/migrate/20140828012915_add_role_to_users.rb).
 
-        rails g migration AddRoteToUsers role:integer
+        rails g migration AddRoleToUsers role:integer
 
 ```ruby
 class User < ApplicationRecord
