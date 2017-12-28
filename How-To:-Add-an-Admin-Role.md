@@ -135,3 +135,13 @@ class User < ApplicationRecord
   # ...
 end
 ```
+
+Then you can call:
+
+```ruby
+user.admin?
+user.admin!
+user.role
+user.user?
+user.vip?
+```
