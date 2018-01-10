@@ -149,7 +149,7 @@ To fix it, we can add one more validation to check format of username to not all
 # app/models/user.rb
 
 # Only allow letter, number, underscore and punctuation.
-  validates_format_of :username, with: /^[a-zA-Z0-9_\.]*$/, multiline: :true
+  validates_format_of :username, with: /^[a-zA-Z0-9_\.]*$/, :multiline => true
 ```
 
 Or, even more secure with this validation:
