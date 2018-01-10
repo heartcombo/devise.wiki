@@ -71,7 +71,7 @@ If you are using multiple models with Devise, it is best to set the authenticati
 ```ruby
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :trackable, 
-         :validatable, :authentication_keys => [:login]
+         :validatable, authentication_keys: [:login]
 ```
 
 If you need permissions, you should implement that in a before filter. You can also supply a hash where the value is a boolean determining whether or not authentication should be aborted when the value is not present.
@@ -120,11 +120,7 @@ Be sure to add case *insensitivity* to your validations on `:username`:
 ```ruby
 # app/models/user.rb
 
-validates :username,
-  :presence => true,
-  :uniqueness => {
-    :case_sensitive => false
-  } # etc.
+validates :username, presence: :true, uniqueness: { case_sensitive: false }
 ```
 
 Alternatively, change the find conditions like so:
