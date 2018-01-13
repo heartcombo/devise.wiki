@@ -24,7 +24,7 @@ h4. Arabic (devise.ar.yml)
 
 see "devise-i18n":https://github.com/tigrish/devise-i18n
 
-"https://gist.github.com/134dba5215c0cb16bccc":https://gist.github.com/mabras/134dba5215c0cb16bccc (for devise v3.4.1) by "@mabras":https://github.com/mabras
+"https://gist.github.com/134dba5215c0cb16bccc":https://gist.github.com/mabras/134dba5215c0cb16bccc (for devise v3 and v4) by "@mabras":https://github.com/mabras
 "https://gist.github.com/3968291":https://gist.github.com/TamerShlash/3968291 (for devise v2.2.4) by "@TamerShlash":https://github.com/TamerShlash
 "https://gist.github.com/2686633":https://gist.github.com/2686633 by "@tactius":https://github.com/tactius
 
