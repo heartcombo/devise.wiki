@@ -7,7 +7,7 @@ First we need a controller inside the locale scope that sets us the current loca
 Rails.application.routes.draw do
   # We need to define devise_for just omniauth_callbacks:auth_callbacks otherwise it does not work with scoped locales
   # see https://github.com/plataformatec/devise/issues/2813
-  devise_for :users, skip: [:session, :password, :registration, :confirmation], controllers: { omniauth_callbacks: 'omniauth_callbacks' }
+  devise_for :users, only: :omniauth_callbacks, controllers: { omniauth_callbacks: 'omniauth_callbacks' }
 
   scope '(:locale)' do
     # We define here a route inside the locale thats just saves the current locale in the session
