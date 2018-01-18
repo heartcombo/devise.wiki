@@ -1,3 +1,5 @@
+Note: this is a duplicate of https://github.com/plataformatec/devise/wiki/How-To:-Allow-users-to-sign-in-using-their-username-or-email-address
+
 # Allow users to Sign In using their username or email address
 For this example, we will assume your model is called Users
 
