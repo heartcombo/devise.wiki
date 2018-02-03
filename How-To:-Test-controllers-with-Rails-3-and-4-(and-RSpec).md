@@ -25,6 +25,8 @@ Note: If you are using the confirmable module, you should set a `confirmed_at` d
 
 Here is the basics to prepare inside your Factory:
 ```ruby
+# If your model is called User, then use :user instead of :account below:
+
 FactoryGirl.define do
   factory :account do
     email { Faker::Internet.email }
