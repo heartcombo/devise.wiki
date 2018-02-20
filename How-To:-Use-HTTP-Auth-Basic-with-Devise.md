@@ -25,7 +25,7 @@ If you're not using session store and you want to authenticate with HTTP Basic i
 
 ``` ruby
 def sign_in_basic(user)
-  request.env['HTTP_AUTHORIZATION'] = ActionController::HttpAuthentication::Basic.encode_credentials(user.password, "password")
+  request.env['HTTP_AUTHORIZATION'] = ActionController::HttpAuthentication::Basic.encode_credentials(user.email, "password")
 end
 ```
 
