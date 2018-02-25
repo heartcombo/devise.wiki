@@ -1,6 +1,7 @@
 Based on Devise 1.1.3, Cancan 0.4.1, and uses Mongoid.
 
 ### routes.rb
+```ruby
     DeviseRolesUserManagement::Application.routes.draw do
       devise_for :users
       devise_scope :user do
@@ -10,7 +11,7 @@ Based on Devise 1.1.3, Cancan 0.4.1, and uses Mongoid.
       resources :users, :controller => "users"
       root :to => "dashboard#index"
     end
-
+```
 
 ### users_controller.rb
 ```ruby
@@ -70,6 +71,7 @@ end
 The views provide the all the links for the Users with an admin role to add and manage Users. I just created a role field for  user and use CanCan to take care of the authorizations. 
 
 ### ability.rb
+```ruby
     class Ability
       include CanCan::Ability
 
@@ -77,10 +79,12 @@ The views provide the all the links for the Users with an admin role to add and 
         can :manage, :all if user.role == "admin"
       end
     end
+```
 
 And then I catch unauthorized requests and redirect to root_url with a flash message.
 
 ### application_controller.rb
+```ruby
     class ApplicationController < ActionController::Base
       protect_from_forgery
       rescue_from CanCan::AccessDenied do |exception|
@@ -88,7 +92,7 @@ And then I catch unauthorized requests and redirect to root_url with a flash mes
         redirect_to root_url
       end
     end
-
+```
 
 
 Brandon Martin
