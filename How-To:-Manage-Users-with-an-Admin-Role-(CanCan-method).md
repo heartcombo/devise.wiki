@@ -14,7 +14,7 @@ Based on Devise 1.1.3, Cancan 0.4.1, and uses Mongoid.
 
 ### users_controller.rb
 ```ruby
-    class UsersController < ApplicationController
+class UsersController < ApplicationController
   load_and_authorize_resource
 
   def index
