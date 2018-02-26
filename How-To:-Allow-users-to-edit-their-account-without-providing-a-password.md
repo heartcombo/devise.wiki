@@ -9,6 +9,7 @@ params(:user).permit(:first_name, :last_name, :address)
 An alternative solution would be to simply override the `update_resource` method in your registrations controller as follows:
 
 ```ruby
+# app/controllers/registrations_controller.rb
 class RegistrationsController < Devise::RegistrationsController
 
   protected
