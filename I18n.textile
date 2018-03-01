@@ -329,6 +329,7 @@ h4. Ukrainian (devise.uk.yml)
 h4. Thai (devise.th.yml)
 
 "https://gist.github.com/73e186ddd80d625ac3af":https://gist.github.com/73e186ddd80d625ac3af by "@not001praween001":https://github.com/not001praween001
+"https://gist.github.com/ybbuc/07257fc8a2d0ddbe496847a90338b474":https://gist.github.com/ybbuc/07257fc8a2d0ddbe496847a90338b474 by "@ybbuc":https://github.com/ybbuc (4.4.1)
 
 h4. Myanmar (devise.my.yml)
 
