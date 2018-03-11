@@ -57,21 +57,18 @@ You will need to create an entry for `:not_approved` and `:signed_up_but_not_app
 
 You'll want to create a controller method that is admin-accessible only, that lists the unapproved users and provides a simple way to approve them.
 
-I added a simple link in my index.html.haml page to filter the results to show 'Users awaiting approval'
+I added a simple link in my index.html.erb page to filter the results to show 'Users awaiting approval'
 
 ```haml
-%h1 Users
-
-= link_to "All Users", :action => "index"
-|
-= link_to "Users awaiting approval", :action => "index", :approved => "false"
-
-%table
-	- @users.each do |user|
-		%tr
-			%td= user.email
-			%td= user.approved
-			%td= link_to "Edit", edit_user_path(user)
+    <table">
+    <% @users.each do |user| %>
+      <tr>
+        <td><%= user.email %>
+        <td><%= user.approved %>
+        <td><%= link_to "Edit", edit_user_path(user) %>
+      </tr>
+    <% end %>
+    </table>
 ```
 
 Then in my users controller I have this:
@@ -87,13 +84,40 @@ Then in my users controller I have this:
 ```
 ## Email Notifications
 
+Create a new mailer (I used AdminMailer for this example):
+
+```sh
+  $ rails g mailer AdminMailer
+```
+
+Modify mailer configuration file (app/mailers/admin_mailer.rb):
+
+```ruby
+class AdminMailer < Devise::Mailer
+    default from: 'from@example.com'
+    layout 'mailer'
+
+    def new_user_waiting_for_approval(email)
+      @email = email
+      mail(to: 'admin@email.com', subject: 'New User Awaiting Admin Approval')
+    end
+  end
+```
+
 Add to `app/models/user.rb`
 
 ```ruby
   after_create :send_admin_mail
   def send_admin_mail
-    AdminMailer.new_user_waiting_for_approval(self).deliver
+    AdminMailer.new_user_waiting_for_approval(email).deliver
   end
+```
+
+You will also need to create a new mailer template under 'views/admin_mailer/new_user_waiting_for_approval.erb'
+
+```haml
+  <p><%= @email %> has registered to join  F1 Tips!</p>
+  <p>An admin can approve this registration by visitimg the website and editing the user</p>
 ```
 
 For more details how to send email, see [ActionMailer](http://guides.rubyonrails.org/action_mailer_basics.html)
