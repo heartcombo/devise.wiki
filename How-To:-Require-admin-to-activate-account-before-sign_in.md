@@ -60,7 +60,7 @@ You'll want to create a controller method that is admin-accessible only, that li
 I added a simple link in my index.html.erb page to filter the results to show 'Users awaiting approval'
 
 ```haml
-    <table">
+    <table>
     <% @users.each do |user| %>
       <tr>
         <td><%= user.email %>
