@@ -116,7 +116,7 @@ Add to `app/models/user.rb`
 You will also need to create a new mailer template under 'views/admin_mailer/new_user_waiting_for_approval.erb'
 
 ```haml
-  <p><%= @email %> has registered to join  F1 Tips!</p>
+  <p><%= @email %> has registered to join your site!</p>
   <p>An admin can approve this registration by visitimg the website and editing the user</p>
 ```
 
