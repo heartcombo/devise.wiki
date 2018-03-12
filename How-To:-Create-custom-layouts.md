@@ -18,7 +18,7 @@ end
 config.parent_controller = 'MyBaseDeviseController'
 
 # Controller
-class MyBaseDeviseController < ActionController::Base
+class MyBaseDeviseController < ApplicationController
   layout "devise"
 end
 ```
