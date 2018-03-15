@@ -1,6 +1,11 @@
 ## Full list of the changes included
 https://github.com/plataformatec/devise/blob/master/CHANGELOG.md
 
+## Update
+Since this changed devise's behavior significantly, we rolled these changes back, so you can update to `4.4.2` and you won't need to change your validations.
+
+---
+
 ## Trackable now runs validations
 Before this version, the `Trackable` module used to call `#save` with `validate: false`. This could cause issues during the signup: invalid users being registered. See https://github.com/plataformatec/devise/issues/4673 for more details. 
 
