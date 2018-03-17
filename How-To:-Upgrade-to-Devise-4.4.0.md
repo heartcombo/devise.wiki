@@ -2,7 +2,7 @@
 https://github.com/plataformatec/devise/blob/master/CHANGELOG.md
 
 ## Update
-Since this changed devise's behavior significantly, we rolled these changes back, so you can update to `4.4.2` and you won't need to change your validations.
+Since this changed devise's behavior significantly, we rolled these changes back, so you can update to **4.4.3** and you won't need to change your validations.
 
 ---
 
