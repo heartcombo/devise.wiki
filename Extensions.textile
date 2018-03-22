@@ -42,8 +42,8 @@ h3. Miscellaneous
 *devise_lastseenable* - Just adds a last_seen datetime that's updated whenever authenticate! is called.
 "https://github.com/ctide/devise_lastseenable":https://github.com/ctide/devise_lastseenable
 
-*devise_security_extension* - Add "enterprise" functionality (strong passwords, password expire..., new: captcha support)
-"http://github.com/phatworx/devise_security_extension":https://github.com/phatworx/devise_security_extension
+*devise_security* - Add "enterprise" functionality (strong passwords, password expire..., new: captcha support)
+"https://github.com/devise-security/devise-security":https://github.com/devise-security/devise-security
 
 *devise-basecamper* - Add basecamp-style subdomain scoped authentication
 "https://github.com/digitalopera/devise-basecamper":https://github.com/digitalopera/devise-basecamper
