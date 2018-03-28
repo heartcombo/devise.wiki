@@ -36,7 +36,8 @@ class RegistrationsController < Devise::RegistrationsController
       unless verify_recaptcha
         self.resource = resource_class.new sign_up_params
         resource.validate # Look for any other validation errors besides Recaptcha
-        respond_with_navigational(resource) { render :new }
+        set_minimum_password_length
+        respond_with resource
       end 
     end
 end
@@ -78,4 +79,3 @@ devise_for :users, controllers: { ... , passwords: "passwords", ... }
 
 Follow these instructions also if you are using **devise generated controller** (rails g devise:controller [scope]). In this case the route to use in devise_for is `registrations: "user/registrations"` and 
 `passwords: "user/passwords"`
-
