@@ -16,7 +16,7 @@ See [this gist by José Valim][gist] and some popular alternatives below.
 
 ## Alternatives
 
-- [Devise Auth Token](https://github.com/lynndylanhurley/devise_token_auth)
+- [Devise Token Auth](https://github.com/lynndylanhurley/devise_token_auth)
 - [Simple Token Authentication](https://github.com/gonzalo-bulnes/simple_token_authentication)
 - [Tiddle](https://github.com/adamniedzielski/tiddle)
 - Make sure to read [this gist by José Valim][gist] if you want to implement token authentication yourself.
