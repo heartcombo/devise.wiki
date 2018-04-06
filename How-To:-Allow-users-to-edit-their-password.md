@@ -2,7 +2,7 @@ By default, Devise allows users to change their password using the registerable 
 
 Here we are going to provide a few solutions on how to allow users to change their password.
 
-**Solution 1.**
+## Solution 1
 
 Just make such link in your view:
 
@@ -14,7 +14,7 @@ Notice: This'll work if you didn't do any modification in your **routes.rb** fil
 
 `devise_for :users, :skip => [:registrations]`
 
-Notice 2: If you use the latest Devise with Strong Parameters, you should add this line to your ApplicationController.rb :
+Notice 2: If you use the latest Devise with Strong Parameters, you should add this line to your **ApplicationController.rb**:
 ```ruby
 class ApplicationController < ActionController::Base
   before_action :configure_permitted_parameters, if: :devise_controller?
@@ -27,9 +27,9 @@ end
 
 ```
  
-**Solution 2.**
+## Solution 2.
 
-Lets suppose that you don't want to allow to sign up but you want to allow to change password for registered users. Just paste this code in **routes.rb**:
+Let's suppose that you don't want to allow to sign up but you want to allow to change password for registered users. Just paste this code in **routes.rb**:
 
 ```ruby
 devise_for :users, :skip => [:registrations]                                          
@@ -49,7 +49,7 @@ Notice: you will need to update default devise views accordingly, i.e. in `app/v
 
 _Notice: If you are using rails 4.0+ you should be using patch instead of put for updates. You should change the method in the form_tag residing in `app/views/devise/registrations/edit.html.erb` and the `routes.rb` file._
 
-**Solution 3.**
+## Solution 3.
 
 But sometimes, developers want to provide their custom actions that change the password. In such cases, the best option is for you to manually create a controller:
 
