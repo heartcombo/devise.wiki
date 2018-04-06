@@ -27,7 +27,7 @@ end
 
 ```
  
-## Solution 2.
+## Solution 2
 
 Let's suppose that you don't want to allow to sign up but you want to allow to change password for registered users. Just paste this code in **routes.rb**:
 
@@ -49,7 +49,7 @@ Notice: you will need to update default devise views accordingly, i.e. in `app/v
 
 _Notice: If you are using rails 4.0+ you should be using patch instead of put for updates. You should change the method in the form_tag residing in `app/views/devise/registrations/edit.html.erb` and the `routes.rb` file._
 
-## Solution 3.
+## Solution 3
 
 But sometimes, developers want to provide their custom actions that change the password. In such cases, the best option is for you to manually create a controller:
 
