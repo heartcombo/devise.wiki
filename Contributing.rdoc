@@ -16,3 +16,16 @@ When contributing to Devise, we ask that you:
 We have a long list of valued contributors. Check them all at:
 
 http://github.com/plataformatec/devise/contributors
+
+# Testing
+You can run the entire test suite with the default rake task:
+
+```
+rake
+```
+
+To run a single test, specify the file in the `TEST` environment variable:
+
+```
+rake test TEST=test/controllers/password_controller.rb
+```
