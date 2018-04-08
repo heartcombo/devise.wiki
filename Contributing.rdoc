@@ -18,6 +18,7 @@ We have a long list of valued contributors. Check them all at:
 http://github.com/plataformatec/devise/contributors
 
 # Testing
+
 You can run the entire test suite with the default rake task:
 
 ```
