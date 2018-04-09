@@ -70,6 +70,7 @@ Feel free to add your own how-to and categorize it in this list.
 * [Use case insensitive emails](https://github.com/plataformatec/devise/wiki/How-To:-Use-case-insensitive-emails)
 * [Use SSL (HTTPS)](https://github.com/plataformatec/devise/wiki/How-To:-Use-SSL-%28HTTPS%29)
 * [Use subdomains](https://github.com/plataformatec/devise/wiki/How-To:-Use-subdomains)
+* [AWS Cognito Federated Identity Authentication Example](http://c.mirifique.ch/2018/04/09/rails-devise-authenticating-using-aws-cognito-identity)
 
 ### OmniAuth
 
