@@ -100,7 +100,7 @@ h3. External authentication integration
 *devise-twitter* - Adds Sign in via Twitter and Connect your account to Twitter functionality 
 "http://github.com/MSch/devise-twitter":http://github.com/MSch/devise-twitter
 
-*imapable* - Adds support for authentication via imap, a great solution for internal application where no LDAP server exists.
+*imapable* - Adds support for authentication via IMAP, a great solution for internal application where no LDAP server exists.
 "http://github.com/joshk/devise_imapable":http://github.com/joshk/devise_imapable
 
 *ldap_authenticatable* - Adds support for LDAP authentication via simple bind.
