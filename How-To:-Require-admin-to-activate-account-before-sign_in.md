@@ -117,7 +117,7 @@ You will also need to create a new mailer template under 'views/admin_mailer/new
 
 ```haml
   <p><%= @email %> has registered to join your site!</p>
-  <p>An admin can approve this registration by visitimg the website and editing the user</p>
+  <p>An admin can approve this registration by visiting the website and editing the user</p>
 ```
 
 For more details how to send email, see [ActionMailer](http://guides.rubyonrails.org/action_mailer_basics.html)
