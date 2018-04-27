@@ -20,6 +20,9 @@ h3. Encryption Support
 *devise_aes_encryptable* - AES-256 Reversible Encryption
 "http://github.com/chicks/devise_aes_encryptable":http://github.com/chicks/devise_aes_encryptable
 
+*devise-argon2* - Support for Argon2i
+"https://github.com/erdostom/devise-argon2":https://github.com/erdostom/devise-argon2
+
 h3. Mailing List Support
 
 *devise_campaignable* - Have your users automatically added to a mail campaign tool of your choice. Currently supports MailChimp but easy adaptation for CampaignMonitor. "https://github.com/SirRawlins/devise_campaignable":https://github.com/SirRawlins/devise_campaignable
