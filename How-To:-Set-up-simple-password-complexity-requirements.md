@@ -1,3 +1,7 @@
+Best solution would be so use a 3rd party library like strong_password that tries to comply with NIST requirements: 
+
+https://github.com/bdmac/strong_password
+
 June 2016:
 
 Here is a simple method of adding a password strength / complexity requirement to devise without using devise security extension (using extension is recommended.)
@@ -17,7 +21,3 @@ Example: add the following line to user.rb in app/models directory. Edit Regex t
 ```
 
 Afterwards, password created by the user, admin must meet the regex requirements.
-
-An alternative (better) solution would be so use a 3rd party library like strong_password that tries to comply with NIST requirements: 
-
-https://github.com/bdmac/strong_password
