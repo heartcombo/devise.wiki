@@ -40,20 +40,10 @@ end
 
 ### Create a login virtual attribute in the `User` model
 
-Add `login` as an `attr_accessor`:
+Add `login` as an `User`:
 
 ```ruby
-  # Virtual attribute for authenticating by either username or email
-  # This is in addition to a real persisted field like 'username'
-  attr_accessor :login
-```
-
-or, if you will use this variable somewhere else in the code:
-
-```ruby
-  def login=(login)
-    @login = login
-  end
+  attr_writer :login
 
   def login
     @login || self.username || self.email
