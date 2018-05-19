@@ -1,3 +1,19 @@
+The implementation below is fine, but a simpler approach is to just:
+
+**spec/rails_helper.rb**
+
+```
+RSpec.configure do |config|
+  # ...
+  config.include Devise::Test::IntegrationHelpers, type: :request
+end
+```
+
+And just use `sign_in` in your request spec. This is the equivalent of declaring `include Devise::Test::IntegrationHelpers` in an system/feature spec or Rails system/controller test.
+
+---
+
+
 Tested example code with the following environment:
 
 ```
