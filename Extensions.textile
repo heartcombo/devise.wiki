@@ -86,7 +86,7 @@ h3. Miscellaneous
 *devise-pwned_password* - checks user passwords against the "PwnedPasswords":https://haveibeenpwned.com/Passwords dataset.
 "https://github.com/michaelbanfield/devise-pwned_password":https://github.com/michaelbanfield/devise-pwned_password
 
-* devise_date_restrictable* - restrict a user’s account by date range (valid from/valid until/valid between).
+*devise_date_restrictable* - restrict a user’s account by date range (valid from/until/between).
 "https://github.com/jonpearse/devise_date_restrictable":https://github.com/jonpearse/devise_date_restrictable
 
 h3. External authentication integration
