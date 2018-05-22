@@ -80,13 +80,6 @@ NOTE: If you need to override the standard devise views (i.e. app/views/devise/s
 ## Path helpers ##
 Any code that gets run from the context of a Devise controller (controllers, helpers, and views) may require using "fully-qualified" path helpers, e.g. `my_engine.root_path`. The path helpers defined by Devise don't need this. I'm not sure if this is a bug.
 
-## Example ##
-
-http://github.com/BrucePerens/perens-instant-user/
-is an example Rails Engine that adds Devise to the application while keeping most of the complexity of using Devise in the engine rather than your application.
-
-It contains pre-defined mountable routes for Devise, and a pre-defined User model. Its installation steps are easier than those of stand-alone Devise. Unlike stand-alone Devise, you aren't advised to become a Ruby Wizard before installing it :-)
-
 ## Omniauth ##
 
 There is an issue with using Devise's Omniauth integration in an embedded engine. See [this issue](https://github.com/plataformatec/devise/issues/2692) for workarounds.
