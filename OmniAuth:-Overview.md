@@ -32,7 +32,7 @@ config.omniauth :facebook, "APP_ID", "APP_SECRET"
 You many need to add `token_params: { parse: :json }` to your config, i.e.:
 
 ```ruby
-config.omniauth :facebook, "APP_ID", "APP_SECRET"
+config.omniauth :facebook, "APP_ID", "APP_SECRET", token_params: { parse: :json }
 ```
 
 To alter the permissions or scopes requested, check the [omniauth-facebook](https://github.com/mkdynamic/omniauth-facebook) gem's README.
