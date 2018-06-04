@@ -8,7 +8,7 @@ Here's a convenient method for same:
     class User
       def self.authenticate(username, password)
         user = User.find_for_authentication(:username => username)
-        user.valid_password?(password) ? user : nil
+        user&.valid_password?(password) ? user : nil
       end
     end
 
