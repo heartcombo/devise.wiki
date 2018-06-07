@@ -38,6 +38,8 @@ And last but not least, set your queuing backend by creating `config/initializer
 Devise::Async.backend = :resque
 ```
 
+If you're getting `undefined method 'backend=' for Devise::Async:Module`, just skip this step and refer to this [issue](https://github.com/mhfs/devise-async/issues/105).
+
 At least for `:sidekiq`, you will also need to add the [`mailers`](https://github.com/mperham/sidekiq/wiki/Active-Job#action-mailer) queue to your Sidekiq config. That's explained [here](https://github.com/mperham/sidekiq/wiki/Advanced-Options).
 
 Your notification emails should now be gracefully enqueued for background processing.
