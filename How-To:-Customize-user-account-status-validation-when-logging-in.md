@@ -19,9 +19,9 @@ Note: `active_for_authentication?` is called by Devise after authenticating user
 
 Note: `active_for_authentication?` is not being called for each request when using `database_authenticatable`. It only gets called on login. Not sure if this is intended behavior.
 
-If the method 'active_for_authentication?' returns false, method 'inactive_message' is invoked, user will receive notification for being inactive. We need to customize the message as well:
-
 ## Customize error message
+
+If the method 'active_for_authentication?' returns false, method 'inactive_message' is invoked, user will receive notification for being inactive. We need to customize the message as well:
 
 ```ruby
   def inactive_message
