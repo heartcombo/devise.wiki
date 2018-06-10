@@ -18,3 +18,19 @@ The original `active_for_authentication?` method can be found in `devise/lib/dev
 Note: `active_for_authentication?` is called by Devise after authenticating user **and in each request that follows**. This means whatever code you add to the override of `active_for_authentication?` will be run for every request during the user's session.
 
 Note: `active_for_authentication?` is not being called for each request when using `database_authenticatable`. It only gets called on login. Not sure if this is intended behavior.
+
+If the method 'active_for_authentication?' returns false, method 'inactive_message' is invoked, user will receive notification for being inactive. We need to customize the message as well:
+
+```ruby
+  def inactive_message
+    !account_active? ? super : :account_inactive
+  end
+```
+Now this will refer the custom message for 'account_inactive' and not 'inactive', which we need to define in devise translation file.
+
+```ruby
+   devise:
+     failure:
+       inactive: 'Your account was not activated yet.'
+       account_inactive: 'Your account is not active.'
+```
