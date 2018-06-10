@@ -21,6 +21,8 @@ Note: `active_for_authentication?` is not being called for each request when usi
 
 If the method 'active_for_authentication?' returns false, method 'inactive_message' is invoked, user will receive notification for being inactive. We need to customize the message as well:
 
+## Customize error message
+
 ```ruby
   def inactive_message
     !account_active? ? super : :account_inactive
