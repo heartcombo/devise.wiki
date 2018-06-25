@@ -29,7 +29,7 @@ end
  
 ## Solution 2
 
-Let's suppose that you don't want to allow to sign up but you want to allow to change password for registered users. Just paste this code in **routes.rb**:
+Let's suppose that you don't want to allow users to sign up but you want to allow to change password for registered users. Just paste this code in **routes.rb**:
 
 ```ruby
 devise_for :users, :skip => [:registrations]                                          
