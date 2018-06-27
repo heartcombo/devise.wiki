@@ -17,3 +17,7 @@ end
 If you want to ensure that `last_sign_in_at` and `current_sign_in` aren't updated when becoming the user, you can replace `sign_in(:user, User.find(params[:id]))` with `sign_in(:user, User.find(params[:id]), { :bypass => true })` in the example above. The `:bypass` option bypasses warden callbacks and stores the user straight in the session. 
 
 For a slightly more advanced & customizable implementation of this concept, packaged as a gem, check out flyerhzm's [[switch_user|https://github.com/flyerhzm/switch_user]] project. 
+
+***
+
+If you find that the above approaches do not work, there are various other gems to try, including ankane's [[pretender|https://github.com/ankane/pretender]] gem, which has been known to work on projects where the code above and [[switch_user|https://github.com/flyerhzm/switch_user]] have failed.
