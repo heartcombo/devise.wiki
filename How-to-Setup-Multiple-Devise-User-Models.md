@@ -104,3 +104,17 @@ end
 ```
 
 Doing this won't allow other types of users to access these pages, as if another type of user is signed in and tries to access the admin user edit page for example, they'll be redirected to the admin user login page, which will then redirect to your specified route thanks to `Accessible`.
+
+## 8. Setting custom flash messages per resource
+Devise uses `devise.en.yml` to determine which flash messages to display based on the action a user is performing. We can customise these messages per scope.
+
+```yaml
+en:
+  devise:
+    confirmations:
+      admin_user:
+        confirmed: "Your ADMIN email address has been successfully confirmed."
+      confirmed: "Your email address has been successfully confirmed."
+```
+
+If an `admin_user` confirms their email address, in this instance they will see a custom flash message. All other user types will see the default message.
