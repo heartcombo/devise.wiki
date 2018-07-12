@@ -81,7 +81,7 @@ Here we are redirecting and returning any user that is trying to access pages th
 include Accessible
 ```
 
-Note: 
+#### Note: 
 
 You must `skip_before_action` for the `destroy` action in each `SessionsController` to prevent the redirect to happen before the sign out occurs.
 
