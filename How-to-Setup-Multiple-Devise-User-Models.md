@@ -92,3 +92,15 @@ class Admins::SessionsController < Devise::SessionsController
   # ...
 end
 ```
+
+You must also `skip_before_action` for the `edit`, `update`, `destroy`, and `cancel` actions in each `RegistrationsController` to allow current users to edit and cancel their own accounts. Otherwise they will be redirected before they can reach these pages.
+
+```ruby
+class Admins::RegistrationsController < Devise::RegistrationsController
+  include Accessible
+  skip_before_action :check_user, except: [:new, :create]
+  # ...
+end
+```
+
+Doing this won't allow other types of users to access these pages, as if another type of user is signed in and tries to access the admin user edit page for example, they'll be redirected to the admin user login page, which will then redirect to your specified route thanks to `Accessible`.
