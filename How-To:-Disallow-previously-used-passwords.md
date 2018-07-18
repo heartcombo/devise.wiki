@@ -1,4 +1,4 @@
-The [`devise_security_extensions`](https://github.com/phatworx/devise_security_extension) gem handles this, but the following tutorial will show you how to hand-roll your own implementation:
+The [`devise-security`](https://github.com/devise-security/devise-security) gem handles this, but the following tutorial will show you how to hand-roll your own implementation:
 
 This is achieved by storing records of previous password hashes, then checking them as a validation. I am using bcrypt on version 1.3.4 here, and rails 3. If you are using a different encryptor or version, then you might have to adjust the methods to suit your needs, but the concept is the same.
 
