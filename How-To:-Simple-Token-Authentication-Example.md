@@ -16,6 +16,7 @@ See [this gist by José Valim][gist] and some popular alternatives below.
 
 ## Alternatives
 
+- [Devise::JWT](https://github.com/waiting-for-dev/devise-jwt)
 - [Devise Token Auth](https://github.com/lynndylanhurley/devise_token_auth)
 - [Simple Token Authentication](https://github.com/gonzalo-bulnes/simple_token_authentication)
 - [Tiddle](https://github.com/adamniedzielski/tiddle)
