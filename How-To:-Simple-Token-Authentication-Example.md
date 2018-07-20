@@ -16,7 +16,7 @@ See [this gist by José Valim][gist] and some popular alternatives below.
 
 ## Alternatives
 
-- [Devise::JWT](https://github.com/waiting-for-dev/devise-jwt) - the only one with multiple token revocation strategies -whitelist, blacklist, none (just let it expire) and so forth
+- [Devise::JWT](https://github.com/waiting-for-dev/devise-jwt) - the only one with multiple token revocation strategies - whitelist, blacklist, none (just let it expire) and so forth
 - [Devise Token Auth](https://github.com/lynndylanhurley/devise_token_auth)
 - [Simple Token Authentication](https://github.com/gonzalo-bulnes/simple_token_authentication)
 - [Tiddle](https://github.com/adamniedzielski/tiddle)
