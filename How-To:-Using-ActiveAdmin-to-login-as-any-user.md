@@ -26,7 +26,7 @@ _Code Snippet 1-b: member action_
   # Allows admins to login as a user 
   member_action :login_as, :method => :get do
     user = User.find(params[:id])
-    bypass_sign_in
+    bypass_sign_in user
     redirect_to account_path 
   end
 ```
