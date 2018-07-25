@@ -14,7 +14,7 @@ class AdminController < ApplicationController
 end
 ```
 
-If you want to ensure that `last_sign_in_at` and `current_sign_in` aren't updated when becoming the user, you can replace `sign_in(:user, User.find(params[:id]))` with `sign_in(:user, User.find(params[:id]), { :bypass => true })` in the example above. The `:bypass` option bypasses warden callbacks and stores the user straight in the session. 
+If you want to ensure that `last_sign_in_at` and `current_sign_in` aren't updated when becoming the user, you can replace `sign_in(:user, User.find(params[:id]))` with `bypass_sign_in(User.find(params[:id]))` in the example above. The `bypass_sign_in` method bypasses warden callbacks and stores the user straight in the session. 
 
 For a slightly more advanced & customizable implementation of this concept, packaged as a gem, check out flyerhzm's [[switch_user|https://github.com/flyerhzm/switch_user]] project. 
 
