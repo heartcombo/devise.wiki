@@ -34,11 +34,7 @@ Then, override the following methods in your model (User.rb):
   end 
   
   def inactive_message 
-    if !approved? 
-      :not_approved 
-    else 
-      super # Use whatever other message 
-    end 
+    approved? ? super : :not_approved
   end
 ```
 
