@@ -1,5 +1,7 @@
 If a user is not authenticatable you can redirect to a specific page. 
 
+_**Tip:** If you want to redirect to the sign up path (new registration) instead of the sign in path (new session), "see this article":https://github.com/plataformatec/devise/wiki/Redirect-to-new-registration-(sign-up)-path-if-unauthenticated._
+
 For this example we want to use the entire URL with a particular sub-domain. Devise uses the path not the entire URL by default. The workaround is to use a custom failure app inherited from Devise failure app.
 
 h2. Rails 3, Rails 4 & Rails 5
