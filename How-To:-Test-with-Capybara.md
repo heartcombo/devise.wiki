@@ -30,8 +30,9 @@ You will then need to create a corresponding user factory in your factories file
 ```ruby
 FactoryBot.define do
   factory :user do
-    email 'test@example.com'
-    password 'f4k3p455w0rd'
+    email { 'test@example.com' }
+    password { 'f4k3p455w0rd' }
+    # using dynamic attributes over static attributes in FactoryBot
 
     # if needed
     # is_active true
