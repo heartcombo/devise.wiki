@@ -25,7 +25,7 @@ If the method 'active_for_authentication?' returns false, method 'inactive_messa
 
 ```ruby
   def inactive_message
-    !account_active? ? super : :account_inactive
+    !account_active ? super : :account_inactive
   end
 ```
 Now this will refer the custom message for 'account_inactive' and not 'inactive', which we need to define in devise translation file.
