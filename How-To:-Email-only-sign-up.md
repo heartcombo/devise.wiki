@@ -1,10 +1,94 @@
-For Rails 4, check https://github.com/plataformatec/devise/wiki/How-To:-Override-confirmations-so-users-can-pick-their-own-passwords-as-part-of-confirmation-activation
+This guide will show you how to remove the password inputs from your registration page, in favor of asking users to enter a password in the confirmation step. Now clicking the link in the confirmation email will take the user to a webpage that asks them to set their password.
 
-Sometimes, you want a [gradual engagement](http://www.lukew.com/ff/entry.asp?1130) feature where a visitor signs up using only their email address. Or maybe an admin creates user accounts when a client contacts the business. Whatever the logic, the user creates their password after their account is created.
+This customization is often used:
 
-Users will get an email asking them to confirm their email address. A link in the email takes them to a webpage that asks them to set their password. If the user does not set their password, they are not confirmed, they must set their password in order to confirm their account.
+- When you want a [gradual engagement](http://www.lukew.com/ff/entry.asp?1130) experience where your users are asked to provide minimal information at each step of your registration process.
+- When you create accounts on your users' behalf, for example when clients contact you.
 
-You can also keep the default Devise sign up where a new user enters both an email and password. In that case, just skip the first step.
+## Current approach
+
+This is the easiest approach. It simply modifies the confirmation action to redirect the user to the existing Devise view to set a password. A previous approach is described below, but is not recommended. A more complex approach, which is more customizable, is described [in another article](https://github.com/plataformatec/devise/wiki/How-To:-Override-confirmations-so-users-can-pick-their-own-passwords-as-part-of-confirmation-activation).
+
+### For Devise 3 and 4
+
+1. If you haven't already, [enable the confirmable module](https://github.com/plataformatec/devise/#configuring-models)
+1. If you haven't already, follow the Devise instructions for [configuring views](https://github.com/plataformatec/devise#configuring-views)
+1. Remove the `password` and `password_confirmation` inputs from your views/devise/registrations/new.html.erb
+1. Override the Devise definition of `password_required?` in your model:
+    ```
+      protected
+        def password_required?
+          confirmed? ? super : false
+        end
+    ```
+1. Tweak the language in views/devise/passwords/edit.html.erb by changing:
+    1. the page title from "Change your password" to "Set your password"
+    1. the submit button value from "Change my password" to "Set my password"
+1. If you haven't already, follow the Devise instructions for [configuring controllers](https://github.com/plataformatec/devise#configuring-controllers) specifically for ConfirmationsController
+1. Override the Devise definition of `after_confirmation_path_for` in your ConfirmationsController:
+    ```
+      protected
+        def after_confirmation_path_for(resource_name, resource)
+          token = resource.send(:set_reset_password_token)
+          edit_password_url(resource, reset_password_token: token)
+        end
+    ```
+1. Add a test in your model to catch any changes in Devise's behavior in the future (because `set_reset_password_token` is a protected method):
+    ```
+      describe '#set_reset_password_token' do
+        it 'returns the plaintext token' do
+          potential_token = subject.send(:set_reset_password_token)
+          potential_token_digest = Devise.token_generator.digest(subject, :reset_password_token, potential_token)
+          actual_token_digest = subject.reset_password_token
+          expect(potential_token_digest).to eql(actual_token_digest)
+        end
+      end
+    ```
+
+### For Devise 2
+1. Follow the steps above except the final 2
+1. Override the Devise definition of `after_confirmation_path_for` in your ConfirmationsController:
+    ```
+      protected
+        def after_confirmation_path_for(resource_name, resource)
+          token = resource.send(:generate_reset_password_token)
+          edit_password_url(resource, reset_password_token: token)
+        end
+    ```
+1. Add a test in your model to alert you to any changes in Devise's behavior in the future (because `generate_reset_password_token` is a protected method):
+    ```
+      describe '#generate_reset_password_token' do
+        it 'returns the plaintext token' do
+          potential_token = subject.send(:generate_reset_password_token)
+          actual_token = subject.reset_password_token
+          expect(potential_token).to eql(actual_token)
+        end
+      end
+    ```
+
+### Custom redirect after setting password
+
+If you want to change where your user is redirected after setting their password, override the Devise definition of `after_resetting_password_path_for` in your PasswordsController:
+```
+  protected
+    def after_resetting_password_path_for(resource)
+      some_other_url
+    end
+```
+
+### Failure to set a password
+
+If a user does not set a password after clicking the confirmation link (unlikely but possible), they simply have no password and cannot log in.  They cannot re-use the confirmation link - their confirmation is now complete - so they must use the "Forgot your password?" link to trigger a password reset email.  In that case, the Devise `recoverable` module must be enabled.
+
+Note: An account is considered confirmed when a user clicks the confirmation link, regardless of whether the user sets a password after clicking the link. If you would rather ignore attempts to confirm unless the user provides a password, look at [the other approach](https://github.com/plataformatec/devise/wiki/How-To:-Override-confirmations-so-users-can-pick-their-own-passwords-as-part-of-confirmation-activation).
+
+## Previous approach (not recommended)
+
+This approach is more complex than the one described above, and was not designed for the latest versions of Devise or Rails.  It is considered deprecated and appears here for historical reasons.
+
+With this approach, if the user does not set their password, they are not confirmed - they must set their password in order to confirm their account.
+
+With this approach, you can also keep the default Devise sign up where a new user enters both an email and password (so the user has the option to set a password at registration or confirmation). In that case, just skip the first step.
 
 Note: if you use multiple user resource tables (like :clients and :admins) see the example at the bottom.
 
