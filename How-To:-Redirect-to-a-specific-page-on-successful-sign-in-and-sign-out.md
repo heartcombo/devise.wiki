@@ -15,3 +15,6 @@ def after_sign_out_path_for(resource_or_scope)
   request.referrer
 end
 ```
+
+## Note:
+Some versions of Devise may have issues with properly redirecting after signing in ([See Issue 4742](https://github.com/plataformatec/devise/issues/4742)). Upgrade to the latest version while troubleshooting to help with isolating the issue.
