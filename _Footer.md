@@ -1,1 +1,1 @@
- Working
+Anyone has faced an error in signup and log in with your ID password of Gmail, Yahoo, Hotmail, Apple Mail, and others for a solution you can contact to [BT Mail Support](https://www.emailcustomercareservice.com/bt-mail-support-number/) You can get any kind or mail related help from here, I got solution of my mail from here.
