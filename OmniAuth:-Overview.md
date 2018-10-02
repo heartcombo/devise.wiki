@@ -50,8 +50,8 @@ Currently, Devise allows only one model to be omniauthable. If you want to use `
 
 After making a model named `User` omniauthable and if `devise_for :users` was already added to your `config/routes.rb`, Devise will create the following url methods:
 
-* user_omniauth_authorize_path(provider)
-* user_omniauth_callback_path(provider)
+* user_{provider}_omniauth_authorize_path
+* user_{provider}_omniauth_callback_path
 
 Note that Devise does not create `*_url` methods. While you will never use the callback helper above directly, you only need to add the first one to your layouts in order to provide facebook authentication:
 
@@ -59,7 +59,7 @@ Note that Devise does not create `*_url` methods. While you will never use the c
 <%= link_to "Sign in with Facebook", user_facebook_omniauth_authorize_path %>
 ```
 
->**Note**: The symbol passed to the `user_omniauth_authorize_path` method matches the symbol of the provider passed to Devise's config block. Please check that `omniauth-*` gem's **README** to know which symbol you should pass.
+>**Note**: The `{provider}` in the above `*_path` methods matches the symbol of the provider passed to Devise's config block. Please check that `omniauth-*` gem's **README** to know which symbol you should use.
 
 By clicking on the above link, the user will be redirected to `Facebook`. (If this link doesn't exist, try restarting the server.) After inserting their credentials, they will be redirected back to your application's callback method. To implement a callback, the first step is to go back to our `config/routes.rb` file and tell Devise in which controller we will implement Omniauth callbacks:
 
