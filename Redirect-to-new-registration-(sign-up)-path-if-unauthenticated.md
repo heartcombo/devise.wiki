@@ -42,5 +42,4 @@ end
 **Notes:**
 
 * This approach is preferable to overriding `authenticate_user!` in your controller because it won't clobber a lot of "behind the scenes" stuff Devise does (such as storing the attempted URL so the user can be redirected after successful sign in).
-* Ensure `app/lib` folder is autoloaded inside `config/application.rb`, ex: `config.autoload_paths << Rails.root.join('lib')`.
 * You need to restart your Rails server after making changes to `my_failure_app.rb`.
