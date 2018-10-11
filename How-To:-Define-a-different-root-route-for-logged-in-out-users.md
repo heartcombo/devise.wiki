@@ -1,4 +1,4 @@
-This works in Rails 5.2.
+This works in Rails 5.1+
 
 ```ruby
 Rails.application.routes.draw do
