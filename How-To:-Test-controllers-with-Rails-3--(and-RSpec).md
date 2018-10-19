@@ -2,7 +2,7 @@ First, be sure to [speed up your tests](https://github.com/plataformatec/devise/
 
 Check the [source](https://github.com/plataformatec/devise/blob/master/lib/devise/test/controller_helpers.rb) for the current best practice regarding controller testing with Devise.
 
-## Controller tests (Test::Unit)
+## Controller tests (Minitest)
 
 To sign in as admin for a given test case, just do:
 
@@ -36,6 +36,21 @@ FactoryBot.define do
   end
 end
 ```
+
+## Integration tests (Minitest)
+
+If you are using integration tests, to simulate a login, you can use the following:
+
+~~~ruby
+class SomeIntegrationTest < ActionDispatch::IntegrationTest
+  include Devise::Test::IntegrationHelpers
+
+  def setup
+    sign_in FactoryBot.create(:user)
+  end
+end
+~~~
+
 ## Controller specs
 
 Controller specs won't work out of the box if you're using any of devise's utility methods.
