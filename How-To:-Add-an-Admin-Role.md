@@ -92,7 +92,7 @@ end
 Next, execute the migration script:
 
 ```sh
-$ rake db:migrate
+$ rails db:migrate
 ```
 
 Now you're able to identify administrators:
