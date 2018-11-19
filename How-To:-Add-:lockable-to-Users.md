@@ -38,7 +38,6 @@ Then, create the migration as:
 ```shell
 rails g migration add_lockable_to_devise
 ```
-and then run the migrations.
 
 Will generate `db/migrate/YYYYMMDDxxx_add_lockable_to_devise.rb`. Add the following to it in order to do the migration.
 ```ruby
