@@ -21,7 +21,7 @@ end
 
 ```
 
-''Attention'': This way of using this method does not allow the user to change his password.
+''Attention'': This way of using this method does not allow the user to change his or her password.
 
 When using this solution you will need to tell devise to use your controller in `routes.rb:` 
 
