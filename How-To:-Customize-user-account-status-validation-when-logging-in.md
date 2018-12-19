@@ -35,4 +35,8 @@ Now this will refer the custom message for 'account_inactive' and not 'inactive'
      failure:
        inactive: 'Your account was not activated yet.'
        account_inactive: 'Your account is not active.'
+     registrations:
+       signed_up_but_account_inactive: "Thanks for signing up. We'll let you know when your account is active"
+
+
 ```
