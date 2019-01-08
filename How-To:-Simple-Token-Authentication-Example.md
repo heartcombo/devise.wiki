@@ -9,7 +9,7 @@ See [this gist by José Valim][gist] and some popular alternatives below.
 
 **Note**: these examples are out of date.
 
-~~Here is a blog post with some quick code snippets and a link to a quick example app on github. http://zyphdesignco.com/blog/simple-auth-token-example-with-devise~~
+~~Here is a blog post with some quick code snippets and a link to a quick example app on github. https://web.archive.org/web/20120712095509/http://zyphdesignco.com/blog/simple-auth-token-example-with-devise~~
 
 ~~And here is another blog post with a detailed example: http://matteomelani.wordpress.com/2011/10/17/authentication-for-mobile-devices/~~
 
