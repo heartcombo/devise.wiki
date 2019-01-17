@@ -1,5 +1,6 @@
-The implementation below is fine, but a simpler approach is to just:
+There are two approaches by which you can do this: (i) A Simple Approach and (ii) A More Complicated approach:
 
+## Simple Approach
 **spec/rails_helper.rb**
 
 ```
@@ -11,9 +12,31 @@ end
 
 And just use `sign_in` in your request spec. This is the equivalent of declaring `include Devise::Test::IntegrationHelpers` in an system/feature spec or Rails system/controller test.
 
+A quick and dirty sessions test:
+
+```ruby
+#./spec/requests/sessions_spec.rb
+require 'rails_helper'
+RSpec.describe "Sessions" do
+  it "signs user in and out" do
+    # user = create(:user)    ## uncomment if using FactoryBot
+    # user = User.create(email: 'test@test.com', password: "password", password_confirmation: "password") ## uncomment if not using FactoryBot
+    sign_in user
+    get root_path
+    expect(response).to render_template(:index) # add gem 'rails-controller-testing' to your Gemfile first.
+    
+    sign_out user
+    get root_path
+    expect(response).not_to render_template(:index) # add gem 'rails-controller-testing' to your Gemfile first.
+  end
+end
+
+```
+
+And you're off to the races!
 ---
 
-
+## A more complicated example:
 Tested example code with the following environment:
 
 ```
@@ -102,7 +125,6 @@ RSpec.describe "Sessions" do
     get authenticated_root_path
     expect(controller.current_user).to be_nil
   end
-
 end
 ```
 
