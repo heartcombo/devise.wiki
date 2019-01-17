@@ -1,6 +1,6 @@
 There are two approaches by which you can do this: (i) A Simple Approach and (ii) A More Complicated approach:
 
-## Simple Approach
+## (1) Simple Approach
 **spec/rails_helper.rb**
 
 ```
@@ -34,9 +34,9 @@ end
 ```
 
 And you're off to the races!
----
 
-## A more complicated example:
+
+## (2) A more complicated example:
 Tested example code with the following environment:
 
 ```
