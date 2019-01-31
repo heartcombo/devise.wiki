@@ -38,6 +38,12 @@ So to allow OmniAuth authentication for multiple models:
   get "/auth/:provider/callback" => "authentications#create"
   ```
 
+  For Rails 6
+  ```ruby
+  get "/auth/twitter/callback" => "authentications#twitter"
+  get "/auth/google/callback"  => "authentications#google"
+  ```
+
   If you get a mapping error, wrap the route in a `devise_scope`:
 
   ```ruby
