@@ -4,7 +4,7 @@ Since version 1.5, Devise supports OmniAuth 1.0 forward which will be the versio
 
 # Before you start
 
-Remember that config.omniauth adds omniauth provider middleware to your application. This means you should **not** add this provider middleware again in `config/initializers/omniauth.rb` as they'll clash with each other and result in always-failing authentication.
+Remember that `config.omniauth` adds omniauth provider middleware to your application. This means you should **not** add this provider middleware again in `config/initializers/omniauth.rb` as they'll clash with each other and result in always-failing authentication.
 
 # Facebook example
 
