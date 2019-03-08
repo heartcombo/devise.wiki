@@ -1,0 +1,1 @@
+where is the fucking devise :registerable for the users model
