@@ -66,7 +66,8 @@ end
 
 If for some reason you need to log out a logged in test user, you can use Warden's `logout` helper.
 
-```ruby
+```rubyuser = FactoryBot.create(:user)
+login_as(user, :scope => :user, :run_callbacks => false)
 logout(:user)
 ```
 
@@ -88,7 +89,7 @@ login_as(user, :scope => :user, :run_callbacks => false)
 make sure to set transactional fixtures to false in your Rspec spec_helper.rb file
 ```ruby
 RSpec.configure do |config|
-    config.use_transactional_fixtures = false
+  config.use_transactional_fixtures = false
 end
 ```
 See answers here for details: http://stackoverflow.com/questions/6154687/rails-integration-test-with-selenium-as-webdriver-cant-sign-in
