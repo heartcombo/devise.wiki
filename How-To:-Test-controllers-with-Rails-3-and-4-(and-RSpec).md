@@ -1,0 +1,1 @@
+Page has been moved to [here](https://github.com/plataformatec/devise/wiki/How-To:-Test-controllers-with-Rails-(and-RSpec)).  
