@@ -30,9 +30,9 @@ Here is the basics to prepare inside your Factory:
 FactoryBot.define do
   factory :account do
     email { Faker::Internet.email }
-    password "password"
-    password_confirmation "password"
-    confirmed_at Date.today
+    password { "password"} 
+    password_confirmation { "password" }
+    confirmed_at { Date.today }
   end
 end
 ```
