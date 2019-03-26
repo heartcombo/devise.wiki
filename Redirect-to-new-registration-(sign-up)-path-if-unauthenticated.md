@@ -22,6 +22,12 @@ config.warden do |manager|
 end
 ```
 
+If you’re getting an uninitialized constant CustomFailure error, and you’ve put the CustomFailure class under your /lib directory, make sure to autoload your lib files in your application.rb file, like below
+
+```
+config.autoload_paths << Rails.root.join('lib')
+```
+
 ## Working with multiple Devise resources
 
 Say your app has both `Admin` and `User` Devise resources. In that case, you don't want to redirect to a `new_admin_registration_url` — in fact, you probably shouldn't have such a route in your app to begin with 😬
