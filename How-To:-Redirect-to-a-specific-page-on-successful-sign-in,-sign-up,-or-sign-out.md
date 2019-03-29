@@ -1,6 +1,6 @@
 _This page is about redirecting to a **specific** page. For redirecting to the **current** page, see [How To: Redirect back to current page after sign in, sign out, sign up, update](https://github.com/plataformatec/devise/wiki/How-To:-Redirect-back-to-current-page-after-sign-in,-sign-out,-sign-up,-update)_
 
-## Example 1
+## Example 1: Sign In, Sign Out
 
 You can override the default behaviour by creating an `after_sign_in_path_for` [[RDoc](http://rubydoc.info/github/plataformatec/devise/master/Devise/Controllers/Helpers:after_sign_in_path_for)] method in your `ApplicationController` and have it return the path for the page you want. There exists a similar method for sign out; `after_sign_out_path_for` [[RDoc](http://rubydoc.info/github/plataformatec/devise/master/Devise/Controllers/Helpers:after_sign_out_path_for)]
 
@@ -21,9 +21,9 @@ class ApplicationController < ActionController::Base
 end
 ```
 
-## Example 2
+## Example 2: Sign Up (Registration)
 
-### 1. Make a new controller "registrations_controller.rb" and customize the appropriate method:
+Make a new controller "registrations_controller.rb" and customize the appropriate method:
 
 ```ruby
 class RegistrationsController < Devise::RegistrationsController
@@ -51,7 +51,7 @@ You can see the whole lists of methods to customize on Devise source:
 
 https://github.com/plataformatec/devise/blob/master/app/controllers/devise/registrations_controller.rb
 
-## Example 3
+## Example 3: Routes
 
 Devise will by default redirect to the root_path. However, if you defined a `user_root_path` for your user model (`admin_root_path` for an admin model and so on), Devise will use it instead:
 
