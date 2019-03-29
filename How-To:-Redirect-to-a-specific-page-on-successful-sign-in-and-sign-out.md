@@ -1,3 +1,5 @@
+_This page is about redirecting to a **specific** page. For redirecting to the **current** page, see [How To: Redirect back to current page after sign in, sign out, sign up, update](https://github.com/plataformatec/devise/wiki/How-To:-Redirect-back-to-current-page-after-sign-in,-sign-out,-sign-up,-update)_
+
 ## Example 1
 
 Add this to your ApplicationController
