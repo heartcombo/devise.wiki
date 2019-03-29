@@ -3,7 +3,7 @@
 First generate the model and migration for the Admin role:
 
 ```sh
-$ rails generate devise Admins
+$ rails generate devise Admin
 ```
 
 Configure your Admin model
