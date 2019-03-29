@@ -23,6 +23,36 @@ end
 
 ## Example 2
 
+### 1. Make a new controller "registrations_controller.rb" and customize the appropriate method:
+
+```ruby
+class RegistrationsController < Devise::RegistrationsController
+  protected
+
+  def after_sign_up_path_for(resource)
+    '/an/example/path' # Or :prefix_to_your_route
+  end
+end
+```
+
+If the account that is registered is confirmable and not active yet, you have to override after_inactive_sign_up_path_for method.
+
+```ruby
+class RegistrationsController < Devise::RegistrationsController
+  protected
+
+  def after_inactive_sign_up_path_for(resource)
+    '/an/example/path' # Or :prefix_to_your_route
+  end
+end
+```
+
+You can see the whole lists of methods to customize on Devise source:
+
+https://github.com/plataformatec/devise/blob/master/app/controllers/devise/registrations_controller.rb
+
+## Example 3
+
 Devise will by default redirect to the root_path. However, if you defined a `user_root_path` for your user model (`admin_root_path` for an admin model and so on), Devise will use it instead:
 
 ```ruby
@@ -63,34 +93,4 @@ def after_sign_out_path_for(resource_or_scope)
   # logic here
 end
 ```
-
-## Example 3
-
-### 1. Make a new controller "registrations_controller.rb" and customize the appropriate method:
-
-```ruby
-class RegistrationsController < Devise::RegistrationsController
-  protected
-
-  def after_sign_up_path_for(resource)
-    '/an/example/path' # Or :prefix_to_your_route
-  end
-end
-```
-
-If the account that is registered is confirmable and not active yet, you have to override after_inactive_sign_up_path_for method.
-
-```ruby
-class RegistrationsController < Devise::RegistrationsController
-  protected
-
-  def after_inactive_sign_up_path_for(resource)
-    '/an/example/path' # Or :prefix_to_your_route
-  end
-end
-```
-
-You can see the whole lists of methods to customize on Devise source:
-
-https://github.com/plataformatec/devise/blob/master/app/controllers/devise/registrations_controller.rb
 
