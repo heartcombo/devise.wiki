@@ -66,22 +66,6 @@ end
 
 ## Example 3
 
-### Setting up the controller for sign out
-
-```ruby
-# app/controllers/application_controller.rb
-
-class ApplicationController < ActionController::Base
-  def after_sign_out_path_for(resource_or_scope)
-    whatever_path
-  end
-end
-```
-
-For [logout](https://github.com/plataformatec/devise/blob/master/lib/devise/controllers/helpers.rb#L243) it doesn't work the same way as login. So replace `whatever_path` by any path you want to redirect the user after logout.
-
-## Example 4
-
 ### 1. Make a new controller "registrations_controller.rb" and customize the appropriate method:
 
 ```ruby
@@ -110,7 +94,7 @@ You can see the whole lists of methods to customize on Devise source:
 
 https://github.com/plataformatec/devise/blob/master/app/controllers/devise/registrations_controller.rb
 
-## Example 5
+## Example 4
 
 You can override the default behaviour by creating an `after_sign_in_path_for` [[RDoc](http://rubydoc.info/github/plataformatec/devise/master/Devise/Controllers/Helpers:after_sign_in_path_for)] method in your `ApplicationController` and have it return the path for the page you want:
 
