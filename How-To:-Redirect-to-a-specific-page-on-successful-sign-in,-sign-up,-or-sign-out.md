@@ -2,7 +2,7 @@ _This page is about redirecting to a **specific** page. For redirecting to the *
 
 ## Example 1
 
-Add this to your ApplicationController
+You can override the default behaviour by creating an `after_sign_in_path_for` [[RDoc](http://rubydoc.info/github/plataformatec/devise/master/Devise/Controllers/Helpers:after_sign_in_path_for)] method in your `ApplicationController` and have it return the path for the page you want. There exists a similar method for sign out; `after_sign_out_path_for` [[RDoc](http://rubydoc.info/github/plataformatec/devise/master/Devise/Controllers/Helpers:after_sign_out_path_for)]
 
 ```ruby
 class ApplicationController < ActionController::Base
@@ -95,16 +95,6 @@ You can see the whole lists of methods to customize on Devise source:
 https://github.com/plataformatec/devise/blob/master/app/controllers/devise/registrations_controller.rb
 
 ## Example 4
-
-You can override the default behaviour by creating an `after_sign_in_path_for` [[RDoc](http://rubydoc.info/github/plataformatec/devise/master/Devise/Controllers/Helpers:after_sign_in_path_for)] method in your `ApplicationController` and have it return the path for the page you want:
-
-```ruby
-def after_sign_in_path_for(resource_or_scope)
- current_user
-end
-```
-
-There exists a similar method for sign out; `after_sign_out_path_for` [[RDoc](http://rubydoc.info/github/plataformatec/devise/master/Devise/Controllers/Helpers:after_sign_out_path_for)]
 
 ### After sign up
 You need to overwrite this method in your own **RegistrationsController**
