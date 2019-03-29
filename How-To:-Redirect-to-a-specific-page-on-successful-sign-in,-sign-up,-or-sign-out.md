@@ -23,18 +23,6 @@ end
 
 ## Example 2
 
-You can override the default behaviour by creating an `after_sign_in_path_for` [[RDoc](http://rubydoc.info/github/plataformatec/devise/master/Devise/Controllers/Helpers:after_sign_in_path_for)] method in your ApplicationController and have it return the path for the page you want:
-
-```ruby
-def after_sign_in_path_for(resource)
-  current_user_path
-end
-```
-
-There exists a similar method for sign out; `after_sign_out_path_for` [[RDoc](http://rubydoc.info/github/plataformatec/devise/master/Devise/Controllers/Helpers:after_sign_out_path_for)]
-
-## Example 3
-
 Devise will by default redirect to the root_path. However, if you defined a `user_root_path` for your user model (`admin_root_path` for an admin model and so on), Devise will use it instead:
 
 ```ruby
@@ -76,7 +64,7 @@ def after_sign_out_path_for(resource_or_scope)
 end
 ```
 
-## Example 4
+## Example 3
 
 Imagine we have the following devise user `User`.
 
@@ -121,7 +109,7 @@ end
 
 For [logout](https://github.com/plataformatec/devise/blob/master/lib/devise/controllers/helpers.rb#L243) it doesn't work the same way as login. So replace `whatever_path` by any path you want to redirect the user after logout.
 
-## Example 5
+## Example 4
 
 ### 1. Make a new controller "registrations_controller.rb" and customize the appropriate method:
 
@@ -151,7 +139,7 @@ You can see the whole lists of methods to customize on Devise source:
 
 https://github.com/plataformatec/devise/blob/master/app/controllers/devise/registrations_controller.rb
 
-## Example 6
+## Example 5
 
 You can override the default behaviour by creating an `after_sign_in_path_for` [[RDoc](http://rubydoc.info/github/plataformatec/devise/master/Devise/Controllers/Helpers:after_sign_in_path_for)] method in your `ApplicationController` and have it return the path for the page you want:
 
