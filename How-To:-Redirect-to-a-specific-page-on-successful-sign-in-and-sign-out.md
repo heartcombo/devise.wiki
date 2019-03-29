@@ -1,3 +1,26 @@
+## Example 1
+
+Add this to your ApplicationController
+
+```ruby
+class ApplicationController < ActionController::Base
+  
+  protected
+
+  def after_sign_in_path_for(resource)
+    # return the path based on resource
+  end
+
+  def after_sign_out_path_for(resource)
+    # return the path based on resource
+  end
+
+
+end
+```
+
+## Example 2
+
 You can override the default behaviour by creating an `after_sign_in_path_for` [[RDoc](http://rubydoc.info/github/plataformatec/devise/master/Devise/Controllers/Helpers:after_sign_in_path_for)] method in your ApplicationController and have it return the path for the page you want:
 
 ```ruby
