@@ -1,6 +1,6 @@
 ## redirect back to current page after signin?
 
-See [[How To: Redirect to a specific page on successful sign in, sign up, or sign out]].
+See [[How To: Redirect back to current page after sign in, sign out, sign up, update]]
 
 ## redirect back to current page after oauth signin?
 
