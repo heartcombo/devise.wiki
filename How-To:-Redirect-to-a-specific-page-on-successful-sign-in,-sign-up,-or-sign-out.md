@@ -84,13 +84,5 @@ If what you really want is to change the way `/` redirects for logged-in vs. una
 #### Route Naming Note
 As of Rails 4+, two routes with the same **name** will raise an exception at app load time. In the above example, it is important to note that the two routes respond to the same URL but they have two different route names (`authenticated_root_path` and `root_path`).
 
-### After signing out
 
-This works a lot like the above, except you use the method:
-
-```ruby
-def after_sign_out_path_for(resource_or_scope)
-  # logic here
-end
-```
 
