@@ -33,17 +33,6 @@ end
 
 There exists a similar method for sign out; `after_sign_out_path_for` [[RDoc](http://rubydoc.info/github/plataformatec/devise/master/Devise/Controllers/Helpers:after_sign_out_path_for)]
 
-### Keeping user on the same page after signing out
-
-```ruby
-def after_sign_out_path_for(resource_or_scope)
-  request.referrer
-end
-```
-
-### Note:
-Some versions of Devise may have issues with properly redirecting after signing in ([See Issue 4742](https://github.com/plataformatec/devise/issues/4742)). Upgrade to the latest version while troubleshooting to help with isolating the issue.
-
 ## Example 3
 
 Devise will by default redirect to the root_path. However, if you defined a `user_root_path` for your user model (`admin_root_path` for an admin model and so on), Devise will use it instead:
@@ -173,14 +162,6 @@ end
 ```
 
 There exists a similar method for sign out; `after_sign_out_path_for` [[RDoc](http://rubydoc.info/github/plataformatec/devise/master/Devise/Controllers/Helpers:after_sign_out_path_for)]
-
-### Keeping user on the same page after signing out
-
-```ruby
-def after_sign_out_path_for(resource_or_scope)
-  URI.parse(request.referer).path if request.referer
-end
-```
 
 ### After sign up
 You need to overwrite this method in your own **RegistrationsController**
