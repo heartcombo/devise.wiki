@@ -94,21 +94,3 @@ You can see the whole lists of methods to customize on Devise source:
 
 https://github.com/plataformatec/devise/blob/master/app/controllers/devise/registrations_controller.rb
 
-## Example 4
-
-### After sign up
-You need to overwrite this method in your own **RegistrationsController**
-
-```ruby
-def after_sign_up_path_for(resource)
-  after_sign_in_path_for(resource)
-end
-```
-
-If the **Confirmed** module is enabled, the method `after_inactive_sign_up_path_for` should be redefined:
-
-```ruby
-def after_inactive_sign_up_path_for(resource)
-  welcome_index_path
-end
-```
