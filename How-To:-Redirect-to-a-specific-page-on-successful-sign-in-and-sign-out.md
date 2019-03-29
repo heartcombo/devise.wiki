@@ -129,3 +129,34 @@ end
 ```
 
 For [logout](https://github.com/plataformatec/devise/blob/master/lib/devise/controllers/helpers.rb#L243) it doesn't work the same way as login. So replace `whatever_path` by any path you want to redirect the user after logout.
+
+## Example 5
+
+### 1. Make a new controller "registrations_controller.rb" and customize the appropriate method:
+
+```ruby
+class RegistrationsController < Devise::RegistrationsController
+  protected
+
+  def after_sign_up_path_for(resource)
+    '/an/example/path' # Or :prefix_to_your_route
+  end
+end
+```
+
+If the account that is registered is confirmable and not active yet, you have to override after_inactive_sign_up_path_for method.
+
+```ruby
+class RegistrationsController < Devise::RegistrationsController
+  protected
+
+  def after_inactive_sign_up_path_for(resource)
+    '/an/example/path' # Or :prefix_to_your_route
+  end
+end
+```
+
+You can see the whole lists of methods to customize on Devise source:
+
+https://github.com/plataformatec/devise/blob/master/app/controllers/devise/registrations_controller.rb
+
