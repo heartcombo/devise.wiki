@@ -8,4 +8,4 @@ https://github.com/plataformatec/devise/blob/master/CHANGELOG.md
 
 ### Further Reading
 
-* http://joanswork.com/devise-3-1-update/
+* https://web.archive.org/web/20161021135914/http://joanswork.com/devise-3-1-update/
