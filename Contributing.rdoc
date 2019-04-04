@@ -28,5 +28,5 @@ rake
 To run a single test, specify the file in the `TEST` environment variable:
 
 ```
-rake test TEST=test/controllers/password_controller.rb
+rake test TEST=test/controllers/passwords_controller_test.rb
 ```
