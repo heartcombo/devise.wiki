@@ -30,7 +30,7 @@ config.omniauth :facebook, "APP_ID", "APP_SECRET"
 ```
 
 If you are seeing something like _Could not authenticate you from Facebook because “Invalid credentials”_
-you many need to add `token_params: { parse: :json }` to your config, i.e.:
+you may need to add `token_params: { parse: :json }` to your config, i.e.:
 
 ```ruby
 config.omniauth :facebook, "APP_ID", "APP_SECRET", token_params: { parse: :json }
