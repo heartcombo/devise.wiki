@@ -2,6 +2,8 @@ You may notice that by default your auth failure message look something like "In
 
 Why is "Email" capitalized? Because Devise is using `User.human_attribute_name(:email)`, which tends to be capitalized.
 
+**Note that this issue might be solved (at least for English, as e.g. in German the capitalization is correct) in future versions of devise, with https://github.com/plataformatec/devise/pull/4834**
+
 You can control i18n of parameters to authentication failure messages by doing something like this:
 
 In `app/models/custom_devise_failure_app.rb`:
