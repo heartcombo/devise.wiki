@@ -20,7 +20,6 @@ Will generate db/migrate/YYYYMMDDxxx_add_trackable_to_devise.rb. Add the followi
 
 ```ruby
 class AddTrackableToDevise < ActiveRecord::Migration
-  # Note: You can't use change, as User.update_all will fail in the down migration
   def up
     add_column :users, :sign_in_count, :integer, default: 0, null: false
     add_column :users, :current_sign_in_at, :datetime
