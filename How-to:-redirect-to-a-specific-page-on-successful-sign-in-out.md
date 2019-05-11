@@ -1,0 +1,1 @@
+ <input type="hidden" name="target" value="/dashboard"/>
