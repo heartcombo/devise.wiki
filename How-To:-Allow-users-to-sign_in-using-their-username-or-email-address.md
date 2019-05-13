@@ -55,6 +55,7 @@ def self.find_for_database_authentication warden_conditions
   where(conditions).where(["lower(username) = :value OR lower(email) = :value", {value: login.strip.downcase}]).first
 end
 ```
+Note: No need to use `lower` as MySQL's strings are case-insensitive already.
 
   * **For Mongoid:**
 
