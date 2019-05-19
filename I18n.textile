@@ -30,7 +30,7 @@ see "devise-i18n":https://github.com/tigrish/devise-i18n
 
 h4. Bangla (devise.bn.yml)
 
-"https://gist.github.com/maruf-freelancer/8683b3d5c7a5b7ff092c":https://gist.github.com/maruf-freelancer/8683b3d5c7a5b7ff092c by "@maruf-freelancer":https://github.com/maruf-freelancer
+"https://gist.github.com/mhbcse/8683b3d5c7a5b7ff092c":https://gist.github.com/mhbcse/8683b3d5c7a5b7ff092c by "@maruf-freelancer":https://github.com/maruf-freelancer
 
 h4. Bosnian (devise.ba.yml)
 
