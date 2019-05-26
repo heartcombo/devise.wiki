@@ -33,7 +33,7 @@ Next come the sign_up links.  Again, these can be substituted with something els
   </li>
 <% else %>
   <li>
-  <%= link_to('Register', new_user_registration_path)  %>
+  <%= link_to('Register', new_user_registration_path) %>
   </li>
 <% end %>
 ```
