@@ -8,7 +8,7 @@ First add sign_in/out links, so the appropriate one will show up depending on wh
   </li>
 <% else %>
   <li>
-  <%= link_to('Login', new_user_session_path)  %>  
+  <%= link_to('Login', new_user_session_path) %>  
   </li>
 <% end %>
 ```
