@@ -8,6 +8,7 @@ h2. Rails 5.0.0 Example
 | RailsApps | "Devise and Rails":https://github.com/RailsApps/rails-devise | Rails 5.0, Devise 4.2, plus Bootstrap or Foundation |
 | RailsApps | "Devise and Pundit and Rails":https://github.com/RailsApps/rails-devise-pundit | Rails 5.0, Devise 4.2, showing how to use Pundit for authorization |
 | Mohit Jain | "Devise, Facebook, Twitter, Google, Github, Linkedin":https://github.com/mohitjain/social-login-in-rails | Rails 5.1.5, Devise 4.4.1, Bootstrap, TurboLinks, carrierwave, MySql, Active Record. with "Demo":http://social-login-in-rails.herokuapp.com/ |
+| Joshua Needham | "Rails 5 Devise Omniauth Omniauth-Facebook Bootstrap":https://github.com/joshuaneedham/rails-5-devise-omniauth-facebook-bootstrap | Rails 5.2.2.1, Devise 4.6.1, OmniAuth 1.9.0, sassc 2.0.1, Bootstrap 4.3.1, TurboLinks, Active Record.|
 
 
 h2. Rails 4.0 Examples
