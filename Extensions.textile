@@ -112,6 +112,9 @@ h3. External authentication integration
 *ldap_authenticatable* - Adds support for LDAP authentication via simple bind.
 "http://github.com/cschiewek/devise_ldap_authenticatable":http://github.com/cschiewek/devise_ldap_authenticatable
 
+*devise_pam_authenticatable2* - Adds support for PAM authentification
+"https://github.com/devkral/devise_pam_authenticatable2":https://github.com/devkral/devise_pam_authenticatable2
+
 *rpx_connectable* - Adds support for "RPX":http://www.rpxnow.com authentication. "RPX":http://www.rpxnow.com provides free and paid services to handle many authentication providers (facebook, twitter, OpenID...) using a single API.
 "http://github.com/slainer68/devise_rpx_connectable":http://github.com/slainer68/devise_rpx_connectable
 
