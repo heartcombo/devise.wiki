@@ -128,6 +128,7 @@ h4. Finnish (devise.fi.yml)
 
 h4. French (devise.fr.yml)
 
+"https://gist.github.com/leopirolo/b148850bcc1f7718a99d7f8b2b85ddbf":https://gist.github.com/leopirolo/b148850bcc1f7718a99d7f8b2b85ddbf by "@leopirolo":https://github.com/leopirolo/ (Devise 4.6.2)
 "https://gist.github.com/qsypoq/4cf3b858ff8242ffb013":https://gist.github.com/qsypoq/4cf3b858ff8242ffb013 by "@Qsypoq":https://github.com/Qsypoq (Devise 3.5.3)
 "https://gist.github.com/13a7d64eb6f1351363e8":https://gist.github.com/13a7d64eb6f1351363e8 by "@GRoguelon":https://github.com/GRoguelon (Devise 3.4.1)
 "https://gist.github.com/10009321":https://gist.github.com/10009321 by "@GRoguelon":https://github.com/GRoguelon (Devise 3.2.4)
