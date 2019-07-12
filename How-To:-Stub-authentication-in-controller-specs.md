@@ -2,7 +2,7 @@ These are instructions for allowing you to use resource test doubles instead of 
 
 This approach certainly needs some evolution, but it's a start.
 
-To stub out your user for an action that expects an authenticated user, you'll want some code like this (once you've got `Devise::TestHelpers` loaded):
+To stub out your user for an action that expects an authenticated user, you'll want some code like this (once you've got `Devise::Test::ControllerHelpers` loaded):
 
 ```ruby
   user = double('user')
@@ -43,11 +43,12 @@ As a more fleshed out example, I have the following in a file I've added to my a
 Require the helper in `spec_helper.rb`:
 
 ```ruby
+  require 'rails_helper'
   require 'support/controller_helpers'
   ...
   RSpec.configure do |config|
     ...
-    config.include Devise::TestHelpers, :type => :controller
+    config.include Devise::Test::ControllerHelpers, :type => :controller
     config.include ControllerHelpers, :type => :controller
     ...
   end
