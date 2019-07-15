@@ -17,7 +17,7 @@ namespace :devise do
   # DANGER! This locks out all users. You probably only want this when all passwords have been compromised.
   desc "DANGER: Resets all passwords AND then sends password reset instructions to all users. This will lockout all users until they reset their password."
   task reset_and_send_password_reset_instructions: :environment do
-    User.all.each do |user|
+    User.find_each do |user|
       # Generate random, long password that the user will never know:
       new_password = Devise.friendly_token(50)
       user.reset_password(new_password, new_password)
