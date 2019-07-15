@@ -3,6 +3,7 @@ Feel free to add your own how-to and categorize it in this list.
 ## Upgrading
 
 * [Upgrade: General Instructions](https://github.com/plataformatec/devise/wiki/How-To:-Upgrade:-General-Instructions)
+* [Upgrade to Devise 4.4](https://github.com/plataformatec/devise/wiki/How-To:-Upgrade-to-Devise-4.4.0)
 * [Upgrade to Devise 3.1](https://github.com/plataformatec/devise/wiki/How-To:-Upgrade-to-Devise-3.1)
 * [Upgrade to Devise 2.2](https://github.com/plataformatec/devise/wiki/How-To:-Upgrade-to-Devise-2.2)
 * [Upgrade to Devise 2.1](https://github.com/plataformatec/devise/wiki/How-To:-Upgrade-to-Devise-2.1)
