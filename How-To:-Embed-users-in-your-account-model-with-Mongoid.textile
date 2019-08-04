@@ -2,4 +2,4 @@ If you have multiple accounts in your system, each with many users, and you're u
 
 "This gist":http://gist.github.com/446144 shows what you need to do to your User model to get this to work. The main change is to <code>User#find</code>, which translates its parameters into a call to <code>Account#find</code> instead, then returns the relevant user.
 
-Note that you can't just use <code>Account.find :first, :user => options[:conditions]</code>, because, according to the "MongoDB docs":http://www.mongodb.org/display/DOCS/Dot+Notation+(Reaching+into+Objects)#DotNotation%28ReachingintoObjects%29-DotNotationvs.Subobjects, you need to match *all* fields on a subobject, whereas dot notation will let you away with partial matches.
+Note that you can't just use <code>Account.find :first, :user => options[:conditions]</code>, because, according to the "MongoDB docs":http://www.mongodb.org/display/DOCS/Dot+Notation+(Reaching+into+Objects)#DotNotation%28ReachingintoObjects%29-DotNotationvs.Subobjects, you need to match *all* fields on a subobject, whereas dot notation will let you get away with partial matches.
