@@ -139,6 +139,7 @@ h4. French (devise.fr.yml)
 
 h4. German (devise.de.yml)
 
+"https://gist.github.com/chinito/fe7f6fd9df92c2cd2a7479cf8ec5a48a":https://gist.github.com/chinito/fe7f6fd9df92c2cd2a7479cf8ec5a48a" (Du) by "@chinito":https://github.com/chinito (Devise 4.6.2)
 "https://gist.github.com/thomasklemm/6821669":https://gist.github.com/thomasklemm/6821669 (Du) by "@thomasklemm":https://github.com/thomasklemm (Devise 3.1)
 "https://gist.github.com/wintersolutions/377b413424444ec61133":https://gist.github.com/wintersolutions/377b413424444ec61133 (Sie) by "@wintersoutions":https://github.com/wintersolutions/ (Devise 3.1)
 "https://gist.github.com/corny/6175434":https://gist.github.com/corny/6175434 (Du) by "@corny":https://github.com/corny (Devise 3.0)
