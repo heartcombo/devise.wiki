@@ -329,6 +329,10 @@ h4. Ukrainian (devise.uk.yml)
 "https://gist.github.com/1502781":https://gist.github.com/1502781 by "@kolodiazhnyi":https://github.com/kolodiazhnyi
 "https://gist.github.com/emeraldMaster/5270173":https://gist.github.com/emeraldMaster/5270173 (devise >= 2.2)
 
+h4. Urdu (devise.ur.yml)
+
+"https://gist.github.com/Ali-raza-khan/d55f4bbec27277d9447e9e4d7875b39f"
+
 h4. Thai (devise.th.yml)
 
 "https://gist.github.com/73e186ddd80d625ac3af":https://gist.github.com/73e186ddd80d625ac3af by "@not001praween001":https://github.com/not001praween001
