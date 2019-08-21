@@ -331,7 +331,7 @@ h4. Ukrainian (devise.uk.yml)
 
 h4. Urdu (devise.ur.yml)
 
-"https://gist.github.com/Ali-raza-khan/d55f4bbec27277d9447e9e4d7875b39f":https://gist.github.com/Ali-raza-khan/d55f4bbec27277d9447e9e4d7875b39f
+"https://gist.github.com/Ali-raza-khan/d55f4bbec27277d9447e9e4d7875b39f":https://gist.github.com/Ali-raza-khan/d55f4bbec27277d9447e9e4d7875b39f by "@ali-raza-khan":https://github.com/Ali-raza-khan
 
 h4. Thai (devise.th.yml)
 
