@@ -1,4 +1,5 @@
-This page pre-dates ActiveJob.  If you are using Rails >= 4.2 with ActiveJob, there's a [README Section](https://github.com/plataformatec/devise#activejob-integration) that explains what to do.
+### ActiveJob
+If you are using Rails >= 4.2 with ActiveJob, there's a [README Section](https://github.com/plataformatec/devise#activejob-integration) that explains what to do.
 
 ------------------
 
