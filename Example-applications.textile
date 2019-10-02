@@ -3,7 +3,7 @@ A list of example Rails applications that demonstrate how to use Devise. When ad
 h2. Rails 6.0.0 Example
 
 |_. Author |_. Project |_. Comments |
-| Pon Muthu Selvam| "Devise with Rails 6":https://github.com/imhta/rails_6_devise_example | Rails 6, Devise 4.2 plus Bootstrap |
+| Pon Muthu Selvam| "Devise with Rails 6":https://github.com/imhta/rails_6_devise_example | Rails 6, Devise 4.2 plus Bootstrap and Github oauth |
 
 h2. Rails 5.0.0 Example
 
