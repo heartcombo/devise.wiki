@@ -3,7 +3,7 @@
 require 'spec_helper'
 
 describe "Spec for Sign Up" do     
-     it "should create new user account" do     
+  it "should create new user account" do     
 	visit new_user_registration_path    
 	email = "abcd@example.com"    
 	fill_in 'user_email', :with => email    
@@ -11,5 +11,5 @@ describe "Spec for Sign Up" do
 	fill_in 'user_password_confirmation', :with => "password"    
 	click_button 'Sign up'    
 	expect(page).to have_content "Welcome! You have signed up successfully."    
-    end    
+  end    
 end</code></pre>
