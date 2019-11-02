@@ -25,8 +25,8 @@ Include a `prepend_before_action` for any action you want to secure:
 
 ### Devise::RegistrationsController
 
-To add ReCaptcha in registration page, create a 'app/controllers/registrations_controller.rb` or 
-generate registrations controller using `rails g devise:controllers users -c=registrations `
+To add ReCaptcha in registration page, create a `app/controllers/registrations_controller.rb` or 
+generate it using `rails g devise:controllers users -c=registrations`
 
 ```ruby
 class RegistrationsController < Devise::RegistrationsController
@@ -52,8 +52,8 @@ devise_for :users, controllers: { ... , registrations: "registrations", ... }
 
 ### Devise::SessionsController
 
-To add ReCaptcha in login page, create a 'app/controllers/sessions_controller.rb` or 
-generate sessions controller using `rails g devise:controllers users -c=sessions `
+To add ReCaptcha in login page, create a `app/controllers/sessions_controller.rb` or 
+generate it using `rails g devise:controllers users -c=sessions`
 
 ```ruby
 class SessionsController < Devise::SessionsController
@@ -78,7 +78,7 @@ devise_for :users, controllers: { ... , sessions: "sessions", ... }
 ### Devise::PasswordsController
 
 To add ReCaptcha in password reset page, , create a `app/controllers/passwords_controller.rb` or 
-generate passwords controller using `rails g devise:controllers users -c=passwords `
+generate it using `rails g devise:controllers users -c=passwords `
 
 ```ruby
 class PasswordsController < Devise::PasswordsController
