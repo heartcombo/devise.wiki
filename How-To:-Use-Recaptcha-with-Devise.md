@@ -49,6 +49,30 @@ and configure devise for using your controller changing `config/routes.rb`
 devise_for :users, controllers: { ... , registrations: "registrations", ... }
 ```
 
+### Devise::SessionsController
+
+To add ReCaptcha in login page, create a 'app/controllers/sessions_controller.rb` 
+
+```ruby
+class SessionsController < Devise::SessionsController
+  prepend_before_action :check_captcha, only: [:create] # Change this to be any actions you want to protect.
+
+  private
+    def check_captcha
+      unless verify_recaptcha
+        self.resource = resource_class.new sign_in_params
+        respond_with_navigational(resource) { render :new }
+      end 
+    end
+end
+```
+
+and configure devise for using your controller changing `config/routes.rb`
+
+``` ruby
+devise_for :users, controllers: { ... , sessions: "sessions", ... }
+```
+
 ### Devise::PasswordsController
 
 To add ReCaptcha in password reset page, , create a `app/controllers/passwords_controller.rb`
