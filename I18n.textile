@@ -183,6 +183,7 @@ h4. Indonesian (devise.id.yml)
 "https://gist.github.com/754652":https://gist.github.com/754652, by "@yulrizka":https://github.com/yulrizka
 "https://gist.github.com/ardianys/d4eea8cf005dc7c03fdd":https://gist.github.com/ardianys/d4eea8cf005dc7c03fdd, by "@ardianys":https://github.com/ardianys (Devise 3.2) forked from @yulrizka 
 "https://gist.github.com/freeskys/539cac860badae94a26a":https://gist.github.com/freeskys/539cac860badae94a26a, by "freeskys":https://github.com/freeskys (Devise >= 3.4.1)
+"https://gist.github.com/piharpi/77bac07738228521267232ea634ff4a9":https://gist.github.com/piharpi/77bac07738228521267232ea634ff4a9, by "piharpi":https://github.com/piharpi (Devise >= 4.7.1)
 
 h4. Italian (devise.it.yml)
 
