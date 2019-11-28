@@ -11,6 +11,15 @@ class CustomFailureApp < Devise::FailureApp
     end
     super
   end
+
+  # You need to override respond
+  def respond
+    if warden_message == :unconfirmed
+      Rails.logger.debug "redirect"
+      return redirect
+    end
+    super
+  end
 end
 </code></pre>
 And add the following in config/initializers/devise.rb:
