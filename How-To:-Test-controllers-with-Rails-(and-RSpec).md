@@ -21,7 +21,7 @@ end
 ```
 
 Note: If you are using the confirmable module, you should set a `confirmed_at` date inside the [Factory](https://github.com/thoughtbot/factory_bot) or call
-`confirm!` before `sign_in`.
+`confirm` before `sign_in`.
 
 Here is the basics to prepare inside your Factory:
 ```ruby
