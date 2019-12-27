@@ -30,7 +30,7 @@ This is the easiest approach. It simply modifies the confirmation action to redi
       protected
         def after_confirmation_path_for(resource_name, resource)
           token = resource.send(:set_reset_password_token)
-          edit_password_url(resource, reset_password_token: token)
+          edit_password_path(resource, reset_password_token: token)
         end
     ```
 1. Add a test in your model to catch any changes in Devise's behavior in the future (because `set_reset_password_token` is a protected method):
