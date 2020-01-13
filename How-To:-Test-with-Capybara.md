@@ -22,7 +22,7 @@ end
 Then, within your test, you can make a call to the warden helper `login_as` with a user resource and specifying the `:scope => :user` to 'log in' a test user.
 
 ```ruby
-user = User.create!(:email => ''test@example.com', :password => 'f4k3p455w0rd')
+user = User.create!(:email => 'test@example.com', :password => 'f4k3p455w0rd')
 login_as(user, :scope => :user)
 ```
 
@@ -53,7 +53,7 @@ If you have added any fields to your User model, you will need to add these here
 If you are using devise's confirmable module, you will need to ensure that the newly created user also has the 'confirmed_at' field filled in: 
 
 ```ruby
-user = User.create!(:email => ''test@example.com', :password => 'f4k3p455w0rd')
+user = User.create!(:email => 'test@example.com', :password => 'f4k3p455w0rd')
 user.confirmed_at = Time.now
 user.save
 ```
@@ -76,7 +76,7 @@ end
 If for some reason you need to log out a logged in test user, you can use Warden's `logout` helper.
 
 ```ruby
-user = User.create!(:email => ''test@example.com', :password => 'f4k3p455w0rd')
+user = User.create!(:email => 'test@example.com', :password => 'f4k3p455w0rd')
 login_as(user, :scope => :user, :run_callbacks => false)
 logout(:user)
 ```
@@ -92,7 +92,7 @@ If you're wondering why we can't just use Devise's built in `sign_in` and `sign_
 If you have trouble using Warden's login_as method with the **capybara-webkit** driver, try setting run_callbacks to false in the login_as options struct
 
 ```ruby
-user = User.create!(:email => ''test@example.com', :password => 'f4k3p455w0rd')
+user = User.create!(:email => 'test@example.com', :password => 'f4k3p455w0rd')
 login_as(user, :scope => :user, :run_callbacks => false)
 ```
 
