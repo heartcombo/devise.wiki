@@ -22,9 +22,17 @@ end
 Then, within your test, you can make a call to the warden helper `login_as` with a user resource and specifying the `:scope => :user` to 'log in' a test user.
 
 ```ruby
+user = User.create!(:email => ''test@example.com', :password => 'f4k3p455w0rd')
+login_as(user, :scope => :user)
+```
+
+If you are using a gem like [FactoryBot](https://github.com/thoughtbot/factory_bot) you can make these process simpler.
+
+```ruby
 user = FactoryBot.create(:user)
 login_as(user, :scope => :user)
 ```
+
 You will then need to create a corresponding user factory in your factories file (e.g. `spec/factories.rb`, `test/factories.rb`). This will look something like this:
 
 ```ruby
@@ -39,12 +47,13 @@ FactoryBot.define do
   end
 end
 ```
+
 If you have added any fields to your User model, you will need to add these here. For more details see the [FactoryBot docs](https://github.com/thoughtbot/factory_bot/wiki/Usage).
 
 If you are using devise's confirmable module, you will need to ensure that the newly created user also has the 'confirmed_at' field filled in: 
 
 ```ruby
-user = FactoryBot.create(:user)
+user = User.create!(:email => ''test@example.com', :password => 'f4k3p455w0rd')
 user.confirmed_at = Time.now
 user.save
 ```
@@ -66,7 +75,8 @@ end
 
 If for some reason you need to log out a logged in test user, you can use Warden's `logout` helper.
 
-```rubyuser = FactoryBot.create(:user)
+```ruby
+user = User.create!(:email => ''test@example.com', :password => 'f4k3p455w0rd')
 login_as(user, :scope => :user, :run_callbacks => false)
 logout(:user)
 ```
@@ -80,18 +90,21 @@ If you're wondering why we can't just use Devise's built in `sign_in` and `sign_
 
 ## Capybara-Webkit
 If you have trouble using Warden's login_as method with the **capybara-webkit** driver, try setting run_callbacks to false in the login_as options struct
+
 ```ruby
-user = FactoryBot.create(:user)
+user = User.create!(:email => ''test@example.com', :password => 'f4k3p455w0rd')
 login_as(user, :scope => :user, :run_callbacks => false)
 ```
 
 ## If your login works using Capybara/Rack::Test, but not in Capybara/Selenium
 make sure to set transactional fixtures to false in your Rspec spec_helper.rb file
+
 ```ruby
 RSpec.configure do |config|
   config.use_transactional_fixtures = false
 end
 ```
+
 See answers here for details: http://stackoverflow.com/questions/6154687/rails-integration-test-with-selenium-as-webdriver-cant-sign-in
 
 See also: http://stackoverflow.com/a/12330557/3137294
