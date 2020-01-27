@@ -12,7 +12,7 @@ If the application has no user, the registration page will be rendered.
 Alter the `devise_for` line in config/routes.rb to override the registration controller:
 
 ```ruby
-devise_for :users, controllers: { registrations: "registrations"}
+devise_for :users, controllers: { registrations: "registrations" }
 ```
 
 ## Step 2
