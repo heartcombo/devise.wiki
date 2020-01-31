@@ -30,5 +30,3 @@ If the password length is checked by another method ([such as `config.password_l
     errors.add :password, 'Complexity requirement not met. Please use: 1 uppercase, 1 lowercase, 1 digit and 1 special character'
   end
 ```
-
-```
