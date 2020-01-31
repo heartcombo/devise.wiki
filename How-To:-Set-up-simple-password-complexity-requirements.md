@@ -6,7 +6,7 @@ June 2016:
 
 Here is a simple method of adding a password strength / complexity requirement to devise without using devise security extension (using extension is recommended.)
 
-Example: add the following line to user.rb in app/models directory. Edit Regex to your liking
+Example: add the following line to `app/models/user.rb`. Edit Regex to your liking
 
 ```ruby
   validate :password_complexity
@@ -19,9 +19,9 @@ Example: add the following line to user.rb in app/models directory. Edit Regex t
   end
 ```
 
-Afterwards, password created by the user, admin must meet the regex requirements.
+Afterwards, password created by the user (or admin) must meet the regex requirements.
 
-if the password length is checked by another method, this suits better:
+If the password length is checked by another method ([such as `config.password_length`](https://github.com/heartcombo/devise/wiki/Customize-minimum-password-length)), this suits better:
 ```ruby
   def password_complexity
     # Regexp extracted from https://stackoverflow.com/questions/19605150/regex-for-password-must-contain-at-least-eight-characters-at-least-one-number-a
