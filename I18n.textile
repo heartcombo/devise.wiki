@@ -119,7 +119,7 @@ This fill will be added automatically when using the generator.
 
 h4. Estonian (devise.et.yml)
 
-"https://gist.github.com/Fornacula/b7a3d79ec227242e4aa8572f0e511bd5":https://gist.github.com/Fornacula/b7a3d79ec227242e4aa8572f0e511bd5 by "@Fornacula":https://github.com/Fornacula
+"https://gist.github.com/Fornacula/b7a3d79ec227242e4aa8572f0e511bd5":https://gist.github.com/Fornacula/b7a3d79ec227242e4aa8572f0e511bd5 by "@Fornacula":https://github.com/Fornacula (Devise v4.7.1)
 
 h4. Finnish (devise.fi.yml)
 
