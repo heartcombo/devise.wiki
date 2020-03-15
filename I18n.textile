@@ -208,8 +208,8 @@ See "devise-i18n":https://github.com/tigrish/devise-i18n
 h4. Korean (devise.ko.yml)
 
 "https://gist.github.com/2375422":https://gist.github.com/2375422 by "@ruseel":https://github.com/ruseel
-
 "https://github.com/ryush00/devise-i18n/commit/73bb67c6abd8bcfb652b47ec29ab4db67d684b30":https://github.com/ryush00/devise-i18n/commit/73bb67c6abd8bcfb652b47ec29ab4db67d684b30 by "@ryush00":https://github.com/ryush00
+"https://gist.github.com/JuYeong0413/e2c67b081e904bfc343890164e8b415a":https://gist.github.com/JuYeong0413/e2c67b081e904bfc343890164e8b415a by "@JuYeong0413":https://github.com/JuYeong0413 (Devise 4.7.1)
 
 h4. Latvian (devise.lv.yml)
 
