@@ -37,4 +37,4 @@ and then in your `devise.yml` file:
       email: "email"
 ```
 
-Ideally Devise would support an optional `authentication_keys` key in the YML file out of the box, so you could have control over these params without a custom failure app, but this works right now and is not particularly hacky. There is support for this method in the test suite even, see [here](https://github.com/plataformatec/devise/blob/master/test/failure_app_test.rb#L171).
+Ideally Devise would support an optional `authentication_keys` key in the YML file out of the box, so you could have control over these params without a custom failure app, but this works right now and is not particularly hacky. There is support for this method in the test suite even, see [here](https://github.com/plataformatec/devise/blob/master/test/failure_app_test.rb#L192).
