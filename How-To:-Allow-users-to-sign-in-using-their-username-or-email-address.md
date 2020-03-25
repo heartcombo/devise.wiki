@@ -112,7 +112,7 @@ Be sure to add case *insensitivity* to your validations on `:username`:
 ```ruby
 # app/models/user.rb
 
-validates :username, presence: :true, uniqueness: { case_sensitive: false }
+validates :username, presence: true, uniqueness: { case_sensitive: false }
 ```
 
 Alternatively, change the find conditions like so:
