@@ -311,6 +311,8 @@ h4. Spanish (devise.es.yml)
 "https://gist.github.com/daao87/e9a0be2f302c971f9d92":https://gist.github.com/daao87/e9a0be2f302c971f9d92 (Argentina [tú] for devise 3.4.1) by "@daao87":https://github.com/daao87
 "https://gist.github.com/rrussell/3b9c45c560146f35b11b67846fb629c8":https://gist.github.com/rrussell/3b9c45c560146f35b11b67846fb629c8 by "@rrussell":https://github.com/rrussell (for Devise 4.2.0)
 "https://gist.github.com/gugat/9fc7df71a5fad2e594a479fe8df93a89":https://gist.github.com/gugat/9fc7df71a5fad2e594a479fe8df93a89 by "@gugat":https://github.com/gugat (for Devise 4.3.0) , forked from "3b9c45c560146f35b11b67846fb629c8":https://gist.github.com/rrussell/3b9c45c560146f35b11b67846fb629c8
+"https://gist.github.com/lmrodriguezr/d7ab31022b34145d1dcf1529515589a0":https://gist.github.com/lmrodriguezr/d7ab31022b34145d1dcf1529515589a0 by "@lmrodriguezr":https://github.com/lmrodriguezr (for Devise 4.7.0) , forked from "9fc7df71a5fad2e594a479fe8df93a89":https://gist.github.com/gugat/9fc7df71a5fad2e594a479fe8df93a89
+
 
 h4. Swedish (devise.sv.yml)
 
