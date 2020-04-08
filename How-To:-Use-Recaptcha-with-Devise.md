@@ -1,14 +1,14 @@
-To add Google's ReCaptcha to your site:
+To add Google's reCAPTCHA to your site:
 
-## Install ReCaptcha gem
+## Install reCAPTCHA gem
 
-Please see [ReCaptcha gem](https://github.com/ambethia/recaptcha) for installation details and API key setup.
+Please see [reCAPTCHA gem](https://github.com/ambethia/recaptcha) for installation details and API key setup.
 
 Some of the available options for `#verify_recaptcha` can be found [here](https://github.com/ambethia/recaptcha#verify_recaptcha).
 
-## Add ReCaptcha to views
+## Add reCAPTCHA to views
 
-Add `<%= recaptcha_tags %>` to the forms you want to protect and show recaptcha error. 
+Add `<%= recaptcha_tags %>` to the forms you want to protect and show reCAPTCHA error. 
 
 Example for a page `app/views/devise/registrations/new.html.erb`
 
@@ -19,13 +19,13 @@ Example for a page `app/views/devise/registrations/new.html.erb`
 
 For details on how to edit devise views see [configuring-views](https://github.com/plataformatec/devise#configuring-views).
 
-## Add ReCaptcha verification in controllers
+## Add reCAPTCHA verification in controllers
 
 Include a `prepend_before_action` for any action you want to secure:
 
 ### Devise::RegistrationsController
 
-To add ReCaptcha in registration page, create a `app/controllers/registrations_controller.rb` or 
+To add reCAPTCHA in registration page, create a `app/controllers/registrations_controller.rb` or 
 generate it using `rails g devise:controllers users -c=registrations`
 
 ```ruby
@@ -36,7 +36,7 @@ class RegistrationsController < Devise::RegistrationsController
     def check_captcha
       unless verify_recaptcha
         self.resource = resource_class.new sign_up_params
-        resource.validate # Look for any other validation errors besides Recaptcha
+        resource.validate # Look for any other validation errors besides reCAPTCHA
         set_minimum_password_length
         respond_with_navigational(resource) { render :new }
       end 
@@ -52,7 +52,7 @@ devise_for :users, controllers: { ... , registrations: "registrations", ... }
 
 ### Devise::SessionsController
 
-To add ReCaptcha in login page, create a `app/controllers/sessions_controller.rb` or 
+To add reCAPTCHA in login page, create a `app/controllers/sessions_controller.rb` or 
 generate it using `rails g devise:controllers users -c=sessions`
 
 ```ruby
@@ -77,7 +77,7 @@ devise_for :users, controllers: { ... , sessions: "sessions", ... }
 
 ### Devise::PasswordsController
 
-To add ReCaptcha in password reset page, , create a `app/controllers/passwords_controller.rb` or 
+To add reCAPTCHA in password reset page, , create a `app/controllers/passwords_controller.rb` or 
 generate it using `rails g devise:controllers users -c=passwords `
 
 ```ruby
