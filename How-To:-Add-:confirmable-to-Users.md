@@ -99,3 +99,14 @@ def confirmation_required?
   false
 end
 ```
+
+### Forcing email update when using `:reconfirmable`
+
+With `:reconfirmable`, all email update will require confirmation. If you need to email attribute the update without confirmation (no email sent), you can use the `skip_reconfirmation!` method.
+
+```ruby
+user = User.first
+user.email = 'admin@app.com'
+user.skip_reconfirmation!
+user.save!
+```
