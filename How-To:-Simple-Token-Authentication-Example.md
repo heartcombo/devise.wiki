@@ -1,4 +1,4 @@
-The [TokenAuthenticatable strategy has been removed from Devise](https://github.com/plataformatec/devise/issues/2739). As a consequence, the examples in this page are out of date.
+The [TokenAuthenticatable strategy has been removed from Devise](https://github.com/plataformatec/devise/issues/2739) because it's [vulnerable to timing attacks](https://codahale.com/a-lesson-in-timing-attacks/). As a consequence, the examples in this page are out of date.
 
 See [this gist by José Valim][gist] and some popular alternatives below.
 
