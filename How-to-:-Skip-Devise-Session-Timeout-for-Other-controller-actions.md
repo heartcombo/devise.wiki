@@ -11,8 +11,8 @@ rails 6 try
 I had to modify this slightly, for my needs, and I also skipped trackable.
 This meant when I visited another action which didn't skip timeout it got timed out as though the skipped page as not visited.
 
- ` 
- prepend_before_action   :skip_timeout, only: [:show]
+``` 
+prepend_before_action :skip_timeout, only: [:show]
 
 def skip_timeout
 
@@ -20,4 +20,5 @@ def skip_timeout
 
     request.env["devise.skip_timeout"] = true
 
-  end`
+  end
+```
