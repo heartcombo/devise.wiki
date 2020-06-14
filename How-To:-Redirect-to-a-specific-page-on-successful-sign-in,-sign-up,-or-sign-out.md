@@ -47,6 +47,15 @@ class RegistrationsController < Devise::RegistrationsController
 end
 ```
 
+Finally, you need to make Devise aware of this overridden controller by editing your routes file. if you have:
+```ruby
+devise_for :users
+```
+It will now become:
+```ruby
+devise_for :users, :controllers => {:registrations => "registrations"}
+```
+
 You can see the whole lists of methods to customize on Devise source:
 
 https://github.com/plataformatec/devise/blob/master/app/controllers/devise/registrations_controller.rb
