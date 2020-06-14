@@ -26,7 +26,7 @@ user = User.create!(:email => 'test@example.com', :password => 'f4k3p455w0rd')
 login_as(user, :scope => :user)
 ```
 
-If you are using a gem like [FactoryBot](https://github.com/thoughtbot/factory_bot) you can make these process simpler.
+If you are using a gem like [FactoryBot](https://github.com/thoughtbot/factory_bot) you can make this process simpler.
 
 ```ruby
 user = FactoryBot.create(:user)
