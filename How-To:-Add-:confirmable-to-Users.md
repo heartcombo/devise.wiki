@@ -20,7 +20,7 @@ Then, do the migration as:
 rails g migration add_confirmable_to_devise
 ```
 
-Will generate ``db/migrate/YYYYMMDDxxx_add_confirmable_to_devise.rb``. Add the following to it in order to do the migration.
+This will generate ``db/migrate/YYYYMMDDxxx_add_confirmable_to_devise.rb``. Add the following to it in order to do the migration.
 
 ```ruby
 class AddConfirmableToDevise < ActiveRecord::Migration
