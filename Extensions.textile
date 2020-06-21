@@ -89,6 +89,9 @@ h3. Miscellaneous
 *devise_date_restrictable* - restrict a user’s account by date range (valid from/until/between).
 "https://github.com/jonpearse/devise_date_restrictable":https://github.com/jonpearse/devise_date_restrictable
 
+*devise_slack_notifiable* - slack notifications for registrations and confirmations
+""https://github.com/invoicity/devise_slack_notifiable:https://github.com/invoicity/devise_slack_notifiable
+
 h3. External authentication integration
 
 *devise-browserid* - Adds support for Mozilla Persona / BrowserID authentication. 
