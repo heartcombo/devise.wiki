@@ -90,7 +90,7 @@ h3. Miscellaneous
 "https://github.com/jonpearse/devise_date_restrictable":https://github.com/jonpearse/devise_date_restrictable
 
 *devise_slack_notifiable* - slack notifications for registrations and confirmations
-""https://github.com/invoicity/devise_slack_notifiable:https://github.com/invoicity/devise_slack_notifiable
+"https://github.com/invoicity/devise_slack_notifiable":https://github.com/invoicity/devise_slack_notifiable
 
 h3. External authentication integration
 
