@@ -25,3 +25,20 @@ Luckily, there is a simple way to add Devise authentication to the resque-web fr
 
 That's it! If an un-authenticated user attempts to visit `/jobs` they'll get redirected to your devise login page, after logging in devise will redirect them back to the `/jobs` URL. (Or whatever URL they were attempting to access, `/jobs/schedule` etc.) 
 
+If you'd like to do additional authorization checks (eg: if the logged in user is an admin), here's one way to achieve this:
+
+```ruby
+#routes.rb
+...
+
+  admin_constraint = lambda do |request|
+    current_user = request.env['warden'].user
+    current_user.present? && current_user.respond_to?(:is_admin?) && current_user.is_admin?
+  end
+
+  constraints admin_constraint do
+    mount Resque::Server.new, at: '/resque-web'
+  end
+
+...
+```
