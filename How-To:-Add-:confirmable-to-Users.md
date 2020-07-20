@@ -41,6 +41,7 @@ class AddConfirmableToDevise < ActiveRecord::Migration
   def down
     remove_columns :users, :confirmation_token, :confirmed_at, :confirmation_sent_at
     # remove_columns :users, :unconfirmed_email # Only if using reconfirmable
+    remove_index :users, :confirmation_token
   end
 end
 ```
