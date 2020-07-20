@@ -84,7 +84,7 @@ In `config/routes.rb`, add this line so that Devise will use your custom Confirm
 Restart the web server, and you should have it.
 
 ### Allowing Unconfirmed Access
-If you want to add a "grace period" where unconfirmed users may still login, use the `allow_unconfirmed_access_for` config option (which defaults to 0):  
+If you want to add a "grace period" where unconfirmed users may still login, use the `allow_unconfirmed_access_for` config option (which defaults to 0):
 
 ```ruby
 # in Devise Initializer
@@ -99,6 +99,18 @@ protected
 def confirmation_required?
   false
 end
+```
+
+#### Sending confirmation emails to all existing users
+
+If you want to allow users to log in, but not register as `confirmed?`, do the following:
+- enable reconfirmable by creating `unconfirmed_email` column in previous user migration
+- set `config.allow_unconfirmed_access_for` to a valid time period
+
+Now, all users will be able to log in and you may send them a confirmation instruction with:
+
+```ruby
+User.find_each { |user| user.send_confirmation_instructions }
 ```
 
 ### Forcing email update when using `:reconfirmable`
