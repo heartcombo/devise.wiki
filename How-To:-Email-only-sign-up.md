@@ -15,7 +15,7 @@ This is the easiest approach. It simply modifies the confirmation action to redi
 1. If you haven't already, follow the Devise instructions for [configuring views](https://github.com/plataformatec/devise#configuring-views)
 1. Remove the `password` and `password_confirmation` inputs from your views/devise/registrations/new.html.erb
 1. Override the Devise definition of `password_required?` in your model:
-    ```
+    ```ruby
       protected
         def password_required?
           confirmed? ? super : false
@@ -26,7 +26,7 @@ This is the easiest approach. It simply modifies the confirmation action to redi
     1. the submit button value from "Change my password" to "Set my password"
 1. If you haven't already, follow the Devise instructions for [configuring controllers](https://github.com/plataformatec/devise#configuring-controllers) specifically for ConfirmationsController
 1. Override the Devise definition of `after_confirmation_path_for` in your ConfirmationsController:
-    ```
+    ```ruby
       protected
         def after_confirmation_path_for(resource_name, resource)
           token = resource.send(:set_reset_password_token)
@@ -34,7 +34,7 @@ This is the easiest approach. It simply modifies the confirmation action to redi
         end
     ```
 1. Add a test in your model to catch any changes in Devise's behavior in the future (because `set_reset_password_token` is a protected method):
-    ```
+    ```ruby
       describe '#set_reset_password_token' do
         it 'returns the plaintext token' do
           potential_token = subject.send(:set_reset_password_token)
@@ -48,7 +48,7 @@ This is the easiest approach. It simply modifies the confirmation action to redi
 ### For Devise 2
 1. Follow the steps above except the final 2
 1. Override the Devise definition of `after_confirmation_path_for` in your ConfirmationsController:
-    ```
+    ```ruby
       protected
         def after_confirmation_path_for(resource_name, resource)
           token = resource.send(:generate_reset_password_token)
@@ -56,7 +56,7 @@ This is the easiest approach. It simply modifies the confirmation action to redi
         end
     ```
 1. Add a test in your model to alert you to any changes in Devise's behavior in the future (because `generate_reset_password_token` is a protected method):
-    ```
+    ```ruby
       describe '#generate_reset_password_token' do
         it 'returns the plaintext token' do
           potential_token = subject.send(:generate_reset_password_token)
@@ -69,7 +69,7 @@ This is the easiest approach. It simply modifies the confirmation action to redi
 ### Custom redirect after setting password
 
 If you want to change where your user is redirected after setting their password, override the Devise definition of `after_resetting_password_path_for` in your PasswordsController:
-```
+```ruby
   protected
     def after_resetting_password_path_for(resource)
       some_other_url
