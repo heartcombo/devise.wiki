@@ -14,7 +14,7 @@ The first step then is to add an OmniAuth gem to your application. This can be d
 gem 'omniauth-facebook'
 ```
 
-Here we'll use Facebook as an example, but you are free to use whatever and as many OmniAuth gems as you'd like. Generally, the gem name is "omniauth-%{provider}" where provider can be "facebook" or "twitter", for example. For a full list of these providers, please check [OmniAuth's list of strategies](https://github.com/intridea/omniauth/wiki/List-of-Strategies). 
+Here we'll use Facebook as an example, but you are free to use whatever and as many OmniAuth gems as you'd like. Generally, the gem name is "omniauth-#{provider}" where provider can be "facebook" or "twitter", for example. For a full list of these providers, please check [OmniAuth's list of strategies](https://github.com/intridea/omniauth/wiki/List-of-Strategies). 
 
 Next up, you should add the columns "provider" (string) and "uid" (string) to your User model. 
 
