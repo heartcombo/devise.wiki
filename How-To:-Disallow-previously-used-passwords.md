@@ -34,6 +34,8 @@ Modify the User model to enable the validation, and to save each password in a P
   private
   
   def store_digest
+    # <attribute>_changed? should be replace to saved_change_to_<attribute>? if you are using rails 5.1+.
+    # https://github.com/rails/rails/commit/16ae3db5a5c6a08383b974ae6c96faac5b4a3c81#diff-d853d726a0a949328b3a7fb8f9592c7e
     if encrypted_password_changed?
       PasswordHistory.create(:user => self, :encrypted_password => encrypted_password)
     end
