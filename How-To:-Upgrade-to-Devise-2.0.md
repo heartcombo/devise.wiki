@@ -50,6 +50,8 @@ en:
 
 If you also used Devise's `render_with_scope` method, you may notice that we removed it on 2.0 versions. If you used this method on your controllers (and have properly added your `scoped_path`) you should now only do a `render 'template'`, because Devise overrides Rails's `_prefixes` method and thus the correct path is added to the Rails lookup. 
 
+If you used Devise's `unless_confirmed`method, you may notice that we removed it on 2.0 versions, so you should now replace it by the method `confirmed?`
+
 Finally, in case you started using Devise in your app some time ago, your schema may be out of date and you need to update it:
 
 * Devise now always uses the password salt as basis for the remember token. You can remove the `remember_token` column from your models and set `Devise.use_salt_as_remember_token` to true;
