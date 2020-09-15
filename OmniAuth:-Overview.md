@@ -78,6 +78,9 @@ The callback should be implemented as an action with the same name as the provid
 
 ```ruby
 class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
+  # See https://github.com/omniauth/omniauth/wiki/FAQ#rails-session-is-clobbered-after-callback-on-developer-strategy
+  skip_before_action :verify_authenticity_token, only: :facebook
+
   def facebook
     # You need to implement the method below in your model (e.g. app/models/user.rb)
     @user = User.from_omniauth(request.env["omniauth.auth"])
@@ -281,3 +284,7 @@ If for some reason Devise cannot load your strategy class, you can set it explic
 ```ruby
 config.omniauth :facebook, "APP_ID", "APP_SECRET", :strategy_class => OmniAuth::Strategies::Facebook
 ```
+
+### Session is lost after callback
+
+OpenId or SAML Callbacks are sent using HTTP POST, and rails is doing the right thing and clobbering the session after the callback since the authenticity token is missing. To fix this you need to [disable forgery protection](https://github.com/omniauth/omniauth/wiki/FAQ#rails-session-is-clobbered-after-callback-on-openid-providers).
