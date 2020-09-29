@@ -11,7 +11,17 @@ class MyMailer < Devise::Mailer
 end
 ```
 
-Then, in your `config/initializers/devise.rb`, set `config.mailer` to `"MyMailer"`.
+Then, in your `config/initializers/devise.rb`, set `config.mailer` to `"MyMailer"`. Note that this overrides the mailer used for _all_ devise modules.
+
+If you'd like to set the mailer for a single resource, you can override the `devise_mailer` method in your resource: 
+```ruby
+  # app/models/my_model.rb
+
+  protected
+  def devise_mailer
+    Devise.mailer = MyAmazingMailer
+  end
+```
 
 You may now use your `MyMailer` in the same way as any other mailer. In case you want to override specific mails to add extra headers, you can do so by simply overriding the method and calling `super` at the end of your custom method, to trigger Devise's default behavior. 
 
