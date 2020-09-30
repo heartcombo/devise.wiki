@@ -1,5 +1,5 @@
 # API Mode Compatibility Guide
-This guide is meant to shine a bit of light onto deploying devise in Rails 'API-only' applications. Due to the nature of an api-only deployment, many of the features provided in a traditional (or full) Rail application are not available, such as forms and cookies. There is no 'views' for presenting forms, so knowledge of the request structure is required in the client. That said, if your client knows where to put the right parameters, you can continue to use devise as your authentication solution.
+This guide is meant to shine a bit of light onto deploying devise in Rails 'API-only' applications. Due to the nature of an api-only deployment, many of the features provided in a traditional (or full) Rails application are not available, such as forms and cookies. There is no 'views' for presenting forms, so knowledge of the request structure is required in the client. That said, if your client knows where to put the right parameters, you can continue to use devise as your authentication solution.
 
 ## Assumptions
 Rails 'API-only' applications are defined as applications specifically configured as such (created with `rails new my-app --api-only` for instance) and where `Devise.parent_controller` extends from `ActionController::API` (and not `ActionController::Base`).
