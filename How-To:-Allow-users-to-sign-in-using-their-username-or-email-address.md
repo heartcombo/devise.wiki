@@ -1,5 +1,3 @@
-Note: this is a duplicate of https://github.com/plataformatec/devise/wiki/How-To:-Allow-users-to-sign_in-using-their-username-or-email-address
-
 ## Allow users to Sign In using their username or email address
 
 For this example, we will assume your model is called `User`.
@@ -43,6 +41,8 @@ end
 Add `login` as an `User`:
 
 ```ruby
+# app/models/user.rb
+
   attr_writer :login
 
   def login
@@ -112,7 +112,7 @@ Be sure to add case *insensitivity* to your validations on `:username`:
 ```ruby
 # app/models/user.rb
 
-validates :username, presence: true, uniqueness: { case_sensitive: false }
+  validates :username, presence: true, uniqueness: { case_sensitive: false }
 ```
 
 Alternatively, change the find conditions like so:
@@ -130,6 +130,7 @@ id     | username                   | email
 **2**  | **harry_potter@gmail.com** | **real_email@gmail.com**
 
 The problem is at user #2, he is using #1's email as his username. What would happen if #1 try to log in by his email `harry_potter@gmail.com`? With the above query:
+
 ```ruby
 where(conditions).where(["username = :value OR lower(email) = lower(:value)", { :value => login }]).first
 ```
@@ -137,14 +138,16 @@ where(conditions).where(["username = :value OR lower(email) = lower(:value)", { 
 User #1 (harrypotter) will never be able to log in to the system, because that query always return #2.
 
 To fix it, we can add one more validation to check format of username to not allow `@` character:
+
 ```ruby
 # app/models/user.rb
 
-# Only allow letter, number, underscore and punctuation.
+  # only allow letter, number, underscore and punctuation.
   validates_format_of :username, with: /^[a-zA-Z0-9_\.]*$/, :multiline => true
 ```
 
-Or, even more secure with this validation:
+You could also check if the same email as the username already exists in the database:
+
 ```ruby
 # app/models/user.rb
 
@@ -201,9 +204,10 @@ or
 ```sh
 rails g devise:views users
 ```
+
 in case you have multiple models and you want customized views. 
 
-Simply modify `config/initializers/devise.rb` file to have
+Simply modify `config/initializers/devise.rb` file to have:
 
 ```ruby
 config.scoped_views = true
@@ -220,10 +224,10 @@ script/generate devise_views
 `sessions/new.html.erb`:
 
 ```diff
-  -  <p><%= f.label :email %><br />
-  -  <%= f.email_field :email %></p>
-  +  <p><%= f.label :login %><br />
-  +  <%= f.text_field :login %></p>
+-  <p><%= f.label :email %><br />
+-  <%= f.email_field :email %></p>
++  <p><%= f.label :login %><br />
++  <%= f.text_field :login %></p>
 ```
 
 *Use :login and not :username in the sessions/new.html.erb*
@@ -231,20 +235,21 @@ script/generate devise_views
 `registrations/new.html.erb`:
 
 ```diff
-  +  <p><%= f.label :username %><br />
-  +  <%= f.text_field :username %></p>
-     <p><%= f.label :email %><br />
-     <%= f.email_field :email %></p>
++  <p><%= f.label :username %><br />
++  <%= f.text_field :username %></p>
+  <p><%= f.label :email %><br />
+  <%= f.email_field :email %></p>
 ```
 
 `registrations/edit.html.erb`:
 
 ```diff
-  +  <p><%= f.label :username %><br />
-  +  <%= f.text_field :username %></p>
-     <p><%= f.label :email %><br />
-     <%= f.email_field :email %></p>
++  <p><%= f.label :username %><br />
++  <%= f.text_field :username %></p>
+  <p><%= f.label :email %><br />
+  <%= f.email_field :email %></p>
 ```
+
 Newer versions have different HTML.
 
 ###  Allow users to recover their password or confirm their account using their username
@@ -262,6 +267,7 @@ config.confirmation_keys = [ :username ]
 
 #### Use `find_first_by_auth_conditions` instead of `find_for_database_authentication`
 Replace (in your `User.rb`):
+
 ```ruby
 def self.find_for_database_authentication(warden_conditions)
   conditions = warden_conditions.dup
@@ -289,24 +295,25 @@ def self.find_first_by_auth_conditions(warden_conditions)
   end
 end
 ```
+
 #### Update your views
 
 `passwords/new.html.erb`:
 
 ```diff
-  -  <p><%= f.label :email %><br />
-  -  <%= f.email_field :email %></p>
-  +  <p><%= f.label :username %><br />
-  +  <%= f.text_field :username %></p>
+-  <p><%= f.label :email %><br />
+-  <%= f.email_field :email %></p>
++  <p><%= f.label :username %><br />
++  <%= f.text_field :username %></p>
 ```
 
 `confirmations/new.html.erb`:
 
 ```diff
-  -  <p><%= f.label :email %><br />
-  -  <%= f.email_field :email %></p>
-  +  <p><%= f.label :username %><br />
-  +  <%= f.text_field :username %></p>
+-  <p><%= f.label :email %><br />
+-  <%= f.email_field :email %></p>
++  <p><%= f.label :username %><br />
++  <%= f.text_field :username %></p>
 ```
 
 ### Gmail or me.com Style
