@@ -14,18 +14,18 @@ Devise.setup do |config|
 end
 ```
 
-By doing this, the validatable module will scope the :email uniqueness validation to the defined keys.
+By doing this, the validatable module will scope the `:email` uniqueness validation to the defined keys.
 
 ## Additional work
-Unfortunetely, using this option has some caveats and additional work is needed to make the scope work.
+Unfortunately, using this option has some caveats and additional work is needed to make the scope work as desired and without affecting some other functionalities of Devise.
 
 ### Updating the unique index
-Devise adds an database unique index to the `email` attribute. Even if you add the `email_scope` option, this index will continue to exist, so you need to manually remove it. It's also important to add another unique index, but scoped to our needs.
+Devise adds a database unique index to the `email` attribute. Even if you add the `email_scope` option, this index will continue to exist, so you need to manually remove it. It's also important to add another unique index scoped to our needs.
 
 ```ruby
 class ChangesUniqueIndexOfUsers < ActiveRecord::Migration
   def up
-    remove_index :users :email
+    remove_index :users, :email
     add_index :users, [:email, :account_id], unique: true
   end
 
