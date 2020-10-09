@@ -4,7 +4,7 @@ Luckily, Devise provides a mechanism to specify a default scope, allowing us to 
 
 ## Steps for Rails 3.0 forward
 
-All1 you need to do is to specify in your routes the `devise_scope` being accessed in that URL:
+All you need to do is to specify in your routes the `devise_scope` being accessed in that URL:
 
 ```ruby
 devise_scope :user do
