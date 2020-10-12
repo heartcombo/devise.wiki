@@ -2,7 +2,7 @@ By default, Devise's validatable module validates the uniqueness of the email at
 
 But, sometimes, it's useful to scope the email uniqueness validation into some context. Using subdomains or some soft-deletion approach are good examples of these cases.
 
-## The scope_email option
+## The email_scope option
 Devise now comes with an option to define an array of scopes for email validation.
 
 Let's suppose your `User` model belongs to an `Account` and you want to allow the same email into multiple Accounts. You just need to add the `email_scope` option to your `devise.rb` file like this:
