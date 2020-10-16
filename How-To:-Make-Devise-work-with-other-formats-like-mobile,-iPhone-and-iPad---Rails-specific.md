@@ -33,4 +33,4 @@ This code has to correspond to your format (ie: :to_ios, :to_ipad, :to_mobile)
 Mime::Type.register_alias "text/html", :ios
 ```
 
-6. Note that if you use OAUTH for Facebook you will need to configure it to use facebook's mobile authentication path. This [post](http://www.heathrmoor.com/blog/2012/03/27/devise-omniauth-login-to-mobile-facebook/) explains how.
+6.Note that if you use OAUTH for Facebook you will need to configure it to use facebook's mobile authentication path. This [post](http://www.heathrmoor.com/blog/2012/03/27/devise-omniauth-login-to-mobile-facebook/) explains how.
