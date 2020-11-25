@@ -210,7 +210,7 @@ Then in your Devise configuration, require the file, and pass it to Devise confi
 ```ruby
 # config/initiailzers/devise.rb
 
-require Rails.root.join("lib", "strategies", "my_strategy")
+require "strategies/my_strategy"
 
 Devise.setup do
   config.omniauth :my_service, :strategy_class => Strategies::MyStrategy
