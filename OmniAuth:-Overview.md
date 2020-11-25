@@ -189,6 +189,36 @@ class ApplicationController < ActionController::Base
 end
 ```
 
+# Custom strategies
+
+If you want to use Omniauth to connect to a system where there isn't a gem (eg. an internal system, or a specific customer), you can make your own strategy.
+
+First, read https://github.com/omniauth/omniauth/wiki/Strategy-Contribution-Guide for information about how to write the strategy. If you don't want to bundle it as a gem, you can put it in your Rails app's `lib` directory.
+
+```ruby
+# lib/strategies/my_strategy.rb
+
+module Strategies
+  class MyStrategy
+    include OmniAuth::Strategy
+  end
+end
+```
+
+Then in your Devise configuration, require the file, and pass it to Devise config as a `strategy_class`.
+
+```ruby
+# config/initiailzers/devise.rb
+
+require Rails.root.join("lib", "strategies", "my_strategy")
+
+Devise.setup do
+  config.omniauth :my_service, :strategy_class => Strategies::MyStrategy
+end
+```
+
+During development, you'll need to restart your server when making changes to the strategy class, since it is loaded as a middleware and not touched by the autoloader. See the [Rails docs](https://edgeguides.rubyonrails.org/autoloading_and_reloading_constants.html#autoloading-when-the-application-boots) for more information about autoloading.
+
 # Troubleshooting
 
 ### User didn't allow email permissions
