@@ -15,7 +15,7 @@ And for behaviours where the user is not signed in:
 ```ruby
   allow(request.env['warden'])
     .to receive(:authenticate!)
-    .and_throw(:warden, {:scope => :user})
+    .and_throw(:warden, {scope: :user})
 ```
 
 If you're paying attention, you'll see there's the scope for the given resource - adapt that as necessary (and it's especially important if you're using more than one resource scope for Devise in your app).
@@ -30,7 +30,7 @@ As a more fleshed out example, I have the following in a file I've added to my a
   module ControllerHelpers
     def sign_in(user = double('user'))
       if user.nil?
-        allow(request.env['warden']).to receive(:authenticate!).and_throw(:warden, {:scope => :user})
+        allow(request.env['warden']).to receive(:authenticate!).and_throw(:warden, {scope: :user})
         allow(controller).to receive(:current_user).and_return(nil)
       else
         allow(request.env['warden']).to receive(:authenticate!).and_return(user)
@@ -48,8 +48,8 @@ Require the helper in `spec_helper.rb`:
   ...
   RSpec.configure do |config|
     ...
-    config.include Devise::Test::ControllerHelpers, :type => :controller
-    config.include ControllerHelpers, :type => :controller
+    config.include Devise::Test::ControllerHelpers, type: :controller
+    config.include ControllerHelpers, type: :controller
     ...
   end
 ```
