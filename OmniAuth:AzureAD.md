@@ -1,4 +1,4 @@
-## Settung up Omniauth for AzureAD
+## Setting up Omniauth for AzureAD
 
 I followed [this guide from medium](https://medium.com/committed-engineers/setup-azure-ad-oauth-2-0-with-ruby-on-rails-and-devise-39848e3ed532) with some modifications:
 
