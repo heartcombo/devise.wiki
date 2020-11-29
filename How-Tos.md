@@ -74,7 +74,7 @@ Feel free to add your own how-to and categorize it in this list.
 * [OmniAuth: Overview](https://github.com/plataformatec/devise/wiki/OmniAuth:-Overview)
 * [OmniAuth: Testing](https://github.com/plataformatec/devise/wiki/OmniAuth:--Testing)
 * [Omniauthable, sign out action and rememberable](https://github.com/plataformatec/devise/wiki/Omniauthable,-sign-out-action-and-rememberable)
-
+* [OmniAuth: Azure AD](https://github.com/plataformatec/devise/wiki/OmniAuth:AzureAD)
 
 ## Testing
 
