@@ -140,6 +140,8 @@ rails db:migrate
 
 ### Open topics
 
+- [ ] Add a Sign-up and Login page which shows social login buttons (Sign in with Microsoft)
+- [ ] [Discuss the necessary steps to become a verified publisher with an MPN ID](https://serverfault.com/questions/1044101/cannot-add-verified-publisher-mpn-id-to-azure-multi-tenant-app)
 - [ ] Store and manage access and refresh tokens (if we ever wanted to do something with it https://docs.microsoft.com/en-us/graph/tutorials/ruby?tutorial-step=3)
 - [ ] Get a developer login strategy to work (CSRF is not implemented currently for the OmniAuth Developer strategy)
 - [ ] Showing errors better.
