@@ -2,16 +2,18 @@ You can override the default behaviour by creating an `after_sign_in_path_for` [
 
 ```
 def after_sign_in_path_for(resource)
- current_user_path
+  current_user_path
 end
 ```
 
 There exists a similar method for sign out: `after_sign_out_path_for` [[RDoc](https://rubydoc.info/github/plataformatec/devise/master/Devise/Controllers/Helpers:after_sign_out_path_for)]
 
 ## Keeping user on the same page after signing out:
+
+Default value is `root_path`.
+
 ```
 def after_sign_out_path_for(resource_or_scope)
-  # root_path by default
   request.referrer
 end
 ```
