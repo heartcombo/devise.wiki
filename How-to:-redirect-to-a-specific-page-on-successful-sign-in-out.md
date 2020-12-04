@@ -2,7 +2,7 @@ You can override the default behaviour by creating an `after_sign_in_path_for` [
 
 ```
 def after_sign_in_path_for(resource)
-  current_user_path
+ current_user_path
 end
 ```
 
@@ -14,6 +14,6 @@ Default value is `root_path`.
 
 ```
 def after_sign_out_path_for(resource_or_scope)
-  request.referrer
+ request.referrer
 end
 ```
