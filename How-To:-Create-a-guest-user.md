@@ -117,14 +117,14 @@ Follow this instructions: [How To: Test controllers with Rails 3 and 4 (and RSpe
 module ControllerMacros
   # ...
   def login_guest(guest = false)
-    guest ||= FactoryGirl.create(:guest_user)
+    guest ||= FactoryBot.create(:guest_user)
     @request.session[:guest_user_id] = guest.id
   end
 end
 ```
 Add `:guest_user` to your `users.rb` factory:
 ```ruby
-FactoryGirl.define do
+FactoryBot.define do
   factory :user do
     ...
   end
