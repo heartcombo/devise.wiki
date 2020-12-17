@@ -4,7 +4,7 @@ Here we are going to provide a few solutions on how to allow users to change the
 
 ## Solution 1
 
-Just make such link in your view:
+Make the following link in your view:
 
 ```erb
 <%= link_to "Change your password", edit_user_registration_path %>
