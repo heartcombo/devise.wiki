@@ -1,4 +1,6 @@
-This guide reflects current versions of Devise (written as of 4.3 tested on 4.2).
+The following guides are already implemented in Devise 4.7 version
+
+The guide below reflects current versions of Devise (written as of 4.3 tested on 4.2).
 
 Redirecting back to the "current page" involves saving the current url in the session and then retrieving the url from the session after the user is authenticated / signed out. This should only really be done for GET requests as the other http methods (POST, PUT, PATCH, DELETE) are not [idempotent](http://restcookbook.com/HTTP%20Methods/idempotency/) and should not be repeated automatically.
 
