@@ -39,7 +39,7 @@ To redirect to the stored location after the user signs in you would override th
 
 ```ruby
 def after_sign_in_path_for(resource_or_scope)
-  stored_location_for(resource_or_scope)
+  stored_location_for(resource_or_scope) || super
 end
 ```
 
