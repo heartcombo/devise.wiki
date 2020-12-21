@@ -1,4 +1,4 @@
-The following guides are already implemented in Devise 4.7 version
+**# The following guides are already implemented in Devise 4.7 version**
 
 The guide below reflects current versions of Devise (written as of 4.3 tested on 4.2).
 
