@@ -3,7 +3,7 @@ There are two approaches by which you can do this: (i) A Simple Approach and (ii
 ## (1) Simple Approach
 **spec/rails_helper.rb**
 
-```
+```ruby
 RSpec.configure do |config|
   # ...
   config.include Devise::Test::IntegrationHelpers, type: :request
