@@ -1,6 +1,8 @@
-Since version 1.2, Devise supports integration with [OmniAuth](http://github.com/intridea/omniauth). This wiki page will cover the basics to have this integration working using an OAuth provider as example.
+Since version 1.2, Devise supports integration with [OmniAuth](https://github.com/omniauth/omniauth). This wiki page will cover the basics to have this integration working using an OAuth provider as example.
 
 Since version 1.5, Devise supports OmniAuth 1.0 forward which will be the version covered by this tutorial.
+
+For usage with OmniAuth 2.0+, a couple extra steps are necessary for security reasons, and will be highlighted below. You can read more in their [v2.0.0 release notes](https://github.com/omniauth/omniauth/releases/tag/v2.0.0).
 
 # Before you start
 
@@ -14,7 +16,13 @@ The first step then is to add an OmniAuth gem to your application. This can be d
 gem 'omniauth-facebook'
 ```
 
-Here we'll use Facebook as an example, but you are free to use whatever and as many OmniAuth gems as you'd like. Generally, the gem name is "omniauth-#{provider}" where provider can be "facebook" or "twitter", for example. For a full list of these providers, please check [OmniAuth's list of strategies](https://github.com/intridea/omniauth/wiki/List-of-Strategies). 
+_OmniAuth 2.0+_: make sure you also add the [OmniAuth Rails CSRF Protection](https://github.com/cookpad/omniauth-rails_csrf_protection) gem to your `Gemfile`:
+
+```ruby
+gem 'omniauth-rails_csrf_protection'
+```
+
+Here we'll use Facebook as an example, but you are free to use whatever and as many OmniAuth gems as you'd like. Generally, the gem name is `"omniauth-#{provider}"` where provider can be "facebook" or "twitter", for example. For a full list of these providers, please check [OmniAuth's list of strategies](https://github.com/omniauth/omniauth/wiki/List-of-Strategies). 
 
 Next up, you should add the columns "provider" (string) and "uid" (string) to your User model. 
 
@@ -36,7 +44,7 @@ you may need to add `token_params: { parse: :json }` to your config, i.e.:
 config.omniauth :facebook, "APP_ID", "APP_SECRET", token_params: { parse: :json }
 ```
 
-To alter the permissions or scopes requested, check the [omniauth-facebook](https://github.com/mkdynamic/omniauth-facebook) gem's README.
+To alter the permissions or scopes requested, check the [omniauth-facebook](https://github.com/simi/omniauth-facebook) gem's README.
 
 After configuring your strategy, you need to make your model (e.g. `app/models/user.rb`) omniauthable:
 
@@ -59,9 +67,20 @@ Note that Devise does not create `*_url` methods. While you will never use the c
 <%= link_to "Sign in with Facebook", user_facebook_omniauth_authorize_path %>
 ```
 
+_OmniAuth 2.0+_ requires using HTTP `POST` as the request method to initiate the authentication, so your link should be configured with `method: :post`: (this requires rails-ujs or similar to create `POST` requests)
+
+```ruby
+<%= link_to "Sign in with Facebook", user_facebook_omniauth_authorize_path, method: :post %>
+
+# you can also switch to using `button_to`, which doesn't require rails-ujs for performing POST requests:
+<%= button_to "Sign in with Facebook", user_facebook_omniauth_authorize_path %>
+```
+
+While it should still be possible to configure OmniAuth 2.0+ to continue accepting `GET` requests, it's really not advisable due to the [possibility of CSRF attacks](https://nvd.nist.gov/vuln/detail/CVE-2015-9284).
+
 >**Note**: The `{provider}` in the above `*_path` methods matches the symbol of the provider passed to Devise's config block. Please check that `omniauth-*` gem's **README** to know which symbol you should use.
 
-By clicking on the above link, the user will be redirected to `Facebook`. (If this link doesn't exist, try restarting the server.) After inserting their credentials, they will be redirected back to your application's callback method. To implement a callback, the first step is to go back to our `config/routes.rb` file and tell Devise in which controller we will implement Omniauth callbacks:
+By clicking on the above link/button, the user will be redirected to `Facebook`. (If this link doesn't exist, try restarting the server.) After inserting their credentials, they will be redirected back to your application's callback method. To implement a callback, the first step is to go back to our `config/routes.rb` file and tell Devise in which controller we will implement Omniauth callbacks:
 
 ```ruby
 devise_for :users, controllers: { omniauth_callbacks: 'users/omniauth_callbacks' }
@@ -86,7 +105,7 @@ class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
     @user = User.from_omniauth(request.env["omniauth.auth"])
 
     if @user.persisted?
-      sign_in_and_redirect @user, event: :authentication #this will throw if @user is not activated
+      sign_in_and_redirect @user, event: :authentication # this will throw if @user is not activated
       set_flash_message(:notice, :success, kind: "Facebook") if is_navigational_format?
     else
       session["devise.facebook_data"] = request.env["omniauth.auth"].except(:extra) # Removing extra as it can overflow some session stores
@@ -102,7 +121,7 @@ end
 
 This action has a few aspects worth describing:
 
-1. All information retrieved from Facebook by OmniAuth is available as a hash at `request.env["omniauth.auth"]`. Check the [OmniAuth docs](https://github.com/intridea/omniauth/wiki/Auth-Hash-Schema) and each [omniauth-facebook](https://github.com/mkdynamic/omniauth-facebook#auth-hash) gem's README to know which information is being returned.
+1. All information retrieved from Facebook by OmniAuth is available as a hash at `request.env["omniauth.auth"]`. Check the [OmniAuth docs](https://github.com/omniauth/omniauth/wiki/Auth-Hash-Schema) and each [omniauth-facebook](https://github.com/simi/omniauth-facebook#auth-hash) gem's README to know which information is being returned.
 
 2. When a valid user is found, they can be signed in with one of two Devise methods: `sign_in` or `sign_in_and_redirect`. Passing `:event => :authentication` is optional. You should only do so if you wish to use [Warden callbacks](http://stackoverflow.com/a/13389324/1160916).
 
@@ -159,7 +178,7 @@ end
 
 And that is all you need! After you get your integration working, it's time to write some integration tests:
 
-[https://github.com/intridea/omniauth/wiki/Integration-Testing](https://github.com/intridea/omniauth/wiki/Integration-Testing)
+[https://github.com/omniauth/omniauth/wiki/Integration-Testing](https://github.com/omniauth/omniauth/wiki/Integration-Testing)
 
 # Using OmniAuth without other authentications
 
@@ -291,7 +310,7 @@ config.omniauth :facebook, "APP_ID", "APP_SECRET",
   client_options: { ssl: { ca_file: '/usr/lib/ssl/certs/ca-certificates.crt' } }
 ```
 
-If you are using a strategy that uses the OAuth gem eg [omniauth-oauth](https://github.com/intridea/omniauth-oauth) then specify the certificate file this way:
+If you are using a strategy that uses the OAuth gem eg [omniauth-oauth](https://github.com/omniauth/omniauth-oauth) then specify the certificate file this way:
 
 ```ruby
 config.omniauth :facebook, "APP_ID", "APP_SECRET",
@@ -305,7 +324,7 @@ require "omniauth-facebook"
 config.omniauth :facebook, "APP_ID", "APP_SECRET", client_options: { ssl: { verify: !Rails.env.development? } }
 ```
 
-A deeper discussion of this error can be found here: https://github.com/intridea/omniauth/issues/260
+A deeper discussion of this error can be found here: https://github.com/omniauth/omniauth/issues/260
 
 ### Cannot load strategy class
 
