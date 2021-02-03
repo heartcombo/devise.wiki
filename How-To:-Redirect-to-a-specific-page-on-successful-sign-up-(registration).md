@@ -1,12 +1,5 @@
 The proposed way is available since Devise 1.2.rc
 
-## 0. Little note from [@1c7](https://github.com/1c7)
-The following method doesn't work for me.    
-Then I search around on Google, cost me about 30 minute. I tried at least 3 way to do this. (redirect after sign up)     
-Finally, this work: [How To: redirect to a specific page on successful sign_in, sign_out, and or sign_up](https://github.com/heartcombo/devise/wiki/How-To:-Redirect-to-a-specific-page-on-successful-sign-in,-sign-up,-or-sign-out)  
-(My env: Rails 5, Devise 4.2)  
-I don't really know should I delete this page.. ( it may work on older version? )
-
 ## 1. Make a new controller "registrations_controller.rb" and customize the appropriate method:
 
 ```ruby
