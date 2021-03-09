@@ -1,8 +1,9 @@
-Best solution would be so use a 3rd party library like strong_password that tries to comply with NIST requirements: 
+# Recommendation
+Best solution would be so use a 3rd party library like **strong_password** that tries to comply with NIST requirements: 
 
 https://github.com/bdmac/strong_password
 
-June 2016:
+# Manual solution
 
 Here is a simple method of adding a password strength / complexity requirement to devise without using devise security extension (using extension is recommended.)
 
