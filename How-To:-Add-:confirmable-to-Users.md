@@ -115,7 +115,7 @@ User.find_each { |user| user.send_confirmation_instructions }
 
 ### Forcing email update when using `:reconfirmable`
 
-With `:reconfirmable`, all email update will require confirmation. If you need to email attribute the update without confirmation (no email sent), you can use the `skip_reconfirmation!` method.
+With `:reconfirmable`, all email updates will require confirmation. If you need to update the email attribute without sending confirmation email, use the `skip_reconfirmation!` method.
 
 ```ruby
 user = User.first
