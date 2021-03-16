@@ -49,8 +49,8 @@ class ApplicationController < ActionController::Base
   end
 
   def create_guest_user
-    u = User.new(:name => "guest", :email => "guest_#{Time.now.to_i}#{rand(100)}@example.com")
-    u.save!(:validate => false)
+    u = User.new(name: "guest", email: "guest_#{Time.now.to_i}#{rand(100)}@example.com")
+    u.save!(validate: false)
     session[:guest_user_id] = u.id
     u
   end
@@ -72,13 +72,13 @@ In this way, the handoff code you write in your `logging_in` function will be ca
 Finally in order to fix the problem with ajax requests you have to turn off protect_from_forgery for the controller action with the ajax request:
 
 ```ruby
-skip_before_filter :verify_authenticity_token, :only => [:name_of_your_action] 
+skip_before_filter :verify_authenticity_token, only: [:name_of_your_action] 
 ```
 
 Another option is to remove protect_from_forgery from application_controller.rb and put in each of your controllers and use :except on the ajax ones:
 
 ```ruby   
-protect_from_forgery :except => :receive_guest
+protect_from_forgery only: :receive_guest
 ```
 
 Last but not least, don't forget to add ```helper_method :current_or_guest_user``` to the controller to make the method accessible in views.
