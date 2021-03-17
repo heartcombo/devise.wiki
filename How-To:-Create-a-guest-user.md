@@ -88,8 +88,9 @@ Last but not least, don't forget to add ```helper_method :current_or_guest_user`
 ### Authentication (this may interfere with the current_user helper)
 If you wish to continue using `before_filter :authenticate_user!` and have it apply to the guest user, you will need to add a new [Warden strategy](https://github.com/hassox/warden/wiki/Strategies).  For example:
 
-In initializers/some_initializer.rb
-```
+In initializers/some_initializer.rb:
+
+```ruby
 Warden::Strategies.add(:guest_user) do
   def valid?
     session[:guest_user_id].present?
@@ -101,8 +102,10 @@ Warden::Strategies.add(:guest_user) do
   end
 end
 ```
-And in initializers/devise.rb
-```
+
+And in initializers/devise.rb:
+
+```ruby
 Devise.setup do |config|
   # ...
   config.warden do |manager|
@@ -125,6 +128,7 @@ module ControllerMacros
   end
 end
 ```
+
 Add `:guest_user` to your `users.rb` factory:
 
 ```ruby
