@@ -8,13 +8,13 @@ Some of the available options for `#verify_recaptcha` can be found [here](https:
 
 ## Add reCAPTCHA to views
 
-Add `<%= recaptcha_tags %>` to the forms you want to protect and show reCAPTCHA error. 
+Add `recaptcha_tags` for reCAPTCHAv2 (or `recaptcha_v3` for reCAPTCHAv3) to the forms you want to protect and show reCAPTCHA error. 
 
 Example for a page `app/views/devise/registrations/new.html.erb`
 
 ```ruby
 <%= flash[:recaptcha_error] %>
-<%= recaptcha_tags %>
+<%= recaptcha_tags %> # <%= recaptcha_v3(action: 'signup') %> for v3
 ```
 
 For details on how to edit devise views see [configuring-views](https://github.com/plataformatec/devise#configuring-views).
@@ -35,7 +35,7 @@ class RegistrationsController < Devise::RegistrationsController
   private
 
   def check_captcha
-    return if !verify_recaptcha
+    return if !verify_recaptcha # verify_recaptcha(action: 'signup') for v3
 
     self.resource = resource_class.new sign_up_params
     resource.validate # Look for any other validation errors besides reCAPTCHA
@@ -66,7 +66,7 @@ class SessionsController < Devise::SessionsController
   private
 
   def check_captcha
-    return if !verify_recaptcha
+    return if !verify_recaptcha # verify_recaptcha(action: 'login') for v3
 
     self.resource = resource_class.new sign_in_params
     respond_with_navigational(resource) do
@@ -95,7 +95,7 @@ class PasswordsController < Devise::PasswordsController
   private
 
   def check_captcha
-    return if !verify_recaptcha
+    return if !verify_recaptcha # verify_recaptcha(action: 'password/reset') for v3
 
     self.resource = resource_class.new
     respond_with_navigational(resource) do
