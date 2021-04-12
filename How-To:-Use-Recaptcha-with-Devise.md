@@ -38,7 +38,10 @@ class RegistrationsController < Devise::RegistrationsController
         self.resource = resource_class.new sign_up_params
         resource.validate # Look for any other validation errors besides reCAPTCHA
         set_minimum_password_length
-        respond_with_navigational(resource) { render :new }
+        respond_with_navigational(resource) do
+          flash.discard(:recaptcha_error) # We need to discard flash to avoid showing it on the next page reload
+          render :new
+        end
       end 
     end
 end
@@ -63,7 +66,10 @@ class SessionsController < Devise::SessionsController
     def check_captcha
       unless verify_recaptcha
         self.resource = resource_class.new sign_in_params
-        respond_with_navigational(resource) { render :new }
+        respond_with_navigational(resource) do
+          flash.discard(:recaptcha_error) # We need to discard flash to avoid showing it on the next page reload
+          render :new
+        end
       end 
     end
 end
@@ -89,7 +95,10 @@ class PasswordsController < Devise::PasswordsController
   def check_captcha
     unless verify_recaptcha
       self.resource = resource_class.new
-      respond_with_navigational(resource) { render :new }
+      respond_with_navigational(resource) do
+        flash.discard(:recaptcha_error) # We need to discard flash to avoid showing it on the next page reload
+        render :new
+      end
     end
   end
 end
