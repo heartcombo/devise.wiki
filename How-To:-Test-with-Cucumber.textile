@@ -90,7 +90,7 @@ Scenario: Willing to edit my account
 
 h3. Authenticating using warden
 
-You can use "warden testing helpers":http://wiki.github.com/hassox/warden/testing, although it is more an RSpec matter.
+You can use "warden testing helpers":https://github.com/wardencommunity/warden/wiki/testing, although it is more an RSpec matter.
 
 h3. Redirects
 
