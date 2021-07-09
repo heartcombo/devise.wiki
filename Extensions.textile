@@ -92,6 +92,9 @@ h3. Miscellaneous
 *devise_slack_notifiable* - slack notifications for registrations and confirmations
 "https://github.com/invoicity/devise_slack_notifiable":https://github.com/invoicity/devise_slack_notifiable
 
+*castle_devise* - prevent bot registrations and account takeover attacks with "Castle":https://castle.io
+"https://github.com/castle/castle_devise":https://github.com/castle/castle_devise
+
 h3. External authentication integration
 
 *devise-browserid* - Adds support for Mozilla Persona / BrowserID authentication. 
