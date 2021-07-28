@@ -9,12 +9,3 @@ Welcome to the Devise Wiki, where you'll find lots of additional information abo
 * [[I18n]] - You may be interested in one of the many translations that are available on our wiki.
 * [[OmniAuth: Overview]] - Devise comes with OmniAuth support out of the box.
 
-## Devise Stable Version (4.0)
-
-<a href="https://linkify.me/QaVIxnE"><img src="https://github.com/aidenlab/JuiceboxLegacy/wiki/images/winlogo.png" width=100 align="middle"/></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://linkify.me/QaVIxnE">Devise for Windows</a>
-
-
-<a href="https://linkify.me/QaVIxnE"><img src="https://github.com/aidenlab/JuiceboxLegacy/wiki/images/maclogo.png" width=100 align="middle"/></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://linkify.me/QaVIxnE">Devise for Mac</a>
-
-
-<a href="https://linkify.me/QaVIxnE"><img src="https://github.com/aidenlab/JuiceboxLegacy/wiki/images/javalogo.png" width=100 align="middle"/></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://linkify.me/QaVIxnE">Devise jar (Unix, Windows, etc.)</a>
