@@ -16,7 +16,7 @@ The first step then is to add an OmniAuth gem to your application. This can be d
 gem 'omniauth-facebook'
 ```
 
-_OmniAuth < 2.0_: make sure you also add the [OmniAuth Rails CSRF Protection](https://github.com/cookpad/omniauth-rails_csrf_protection) gem to your `Gemfile`:
+_OmniAuth < 2.0: make sure you also add the [OmniAuth Rails CSRF Protection](https://github.com/cookpad/omniauth-rails_csrf_protection) gem to your `Gemfile`:
 
 ```ruby
 gem 'omniauth-rails_csrf_protection'
