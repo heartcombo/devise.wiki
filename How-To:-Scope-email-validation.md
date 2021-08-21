@@ -1,3 +1,5 @@
+[This feature](https://github.com/heartcombo/devise/pull/5094#issuecomment-703928855) is not merged.
+
 By default, Devise's validatable module validates the uniqueness of the email attribute in the User model.
 
 But, sometimes, it's useful to scope the email uniqueness validation into some context. Using subdomains or some soft-deletion approach are good examples of these cases.
