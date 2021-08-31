@@ -42,7 +42,10 @@ h3. Miscellaneous
 *devise_traceable* - Tracing Devise Model (Model Stamp login and logout)
 "http://github.com/shenoudab/devise_traceable":http://github.com/shenoudab/devise_traceable
 
-*devise_lastseenable* - Just adds a last_seen datetime that's updated whenever authenticate! is called.
+*devise_last_seen* - Ensure that devise will update a flag/timestamp on the model whenever a user is authenticated.
+"https://github.com/brunoocasali/devise_last_seen":https://github.com/brunoocasali/devise_last_seen
+
+*devise_lastseenable* - Just adds a last_seen datetime that's updated whenever authenticate! is called (not maintained).
 "https://github.com/ctide/devise_lastseenable":https://github.com/ctide/devise_lastseenable
 
 *devise_security* - Add "enterprise" functionality (strong passwords, password expire..., new: captcha support)
