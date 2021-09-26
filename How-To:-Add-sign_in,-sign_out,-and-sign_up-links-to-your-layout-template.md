@@ -10,7 +10,7 @@
 <% end %>
 ```
 
-### Sophisticated setup
+### Advanced setup
 
 First add sign_in/out links, so the appropriate one will show up depending on whether the user is _already_ signed in:
 
