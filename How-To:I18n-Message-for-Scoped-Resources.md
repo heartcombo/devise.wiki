@@ -7,8 +7,7 @@ I want the different messages to popup when they try to login and fail.
   ```ruby
    devise:
     failure:
-      user:
-        invalid: 'Invalid email or password.'
-      student:
-        invalid: 'Invalid user ID or password.'
+      user_invalid: 'Invalid email or password.'
+      student_invalid: 'Invalid user ID or password.'
    ```
+https://github.com/heartcombo/devise/blob/5d5636f03ac19e8188d99c044d4b5e90124313af/test/mailers/reset_password_instructions_test.rb#L74
