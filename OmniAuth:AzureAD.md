@@ -57,7 +57,7 @@ class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
         else
             flash[:alert] = @user.errors.full_messages.join("<br>")
             Rails.logger.error "Couldn't login user: " + @user.errors.inspect
-            redirect_back(fallback_location: root_path)
+            redirect_back(fallback_location: root_path, allow_other_host: false) # Don't redirect back to Microsoft
         end
     end
 end
