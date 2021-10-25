@@ -29,12 +29,14 @@ This was a bit tricky, because I didn't like the auth URL to be called `azure-ac
   config.omniauth :microsoft,
                   client_id:     Rails.application.credentials.azure[:client_id],
                   client_secret: Rails.application.credentials.azure[:client_secret],
-                  tenant_id:     Rails.application.credentials.azure[:tenant_id],
+                  tenant_id:     Rails.application.credentials.azure[:tenant_id], # Remove for 'common' end-point.
                   name: 'microsoft',
                   strategy_class: OmniAuth::Strategies::AzureActivedirectoryV2
 ```
 
-Note that I am not passing the credentials by ENV, so you need to add the following to your `credentials.yml.enc`:
+Note 1: If you don't want to use your own `tenant_id` for app registrations, then remove the `tenant_id: ...` line. This will call the `common endpoint` and allow multi-tenant sign-ups to your app.
+
+Note 2: I am not passing the credentials by ENV, so you need to add the following to your `credentials.yml.enc`:
 
 ```
 # config/credentials.yml.enc
