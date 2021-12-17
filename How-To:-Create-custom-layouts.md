@@ -83,6 +83,9 @@ If you want the same layout for all Devise views, except for when the user is ed
 
 ```ruby
 config.to_prepare do
+  # Optional: Ensure that Routes and therefore Controller mixins like authenticate_user! are defined before autoloading Controllers
+  Rails.application.reload_routes!
+
   Devise::SessionsController.layout "devise"
   Devise::RegistrationsController.layout proc{ |controller| user_signed_in? ? "application" : "devise" }
   Devise::ConfirmationsController.layout "devise"
