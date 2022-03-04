@@ -28,7 +28,7 @@ Override the following methods in your model (often `user.rb`):
 
 ```ruby
 def active_for_authentication? 
-  super && approved? 
+  super && approved?
 end 
   
 def inactive_message 
@@ -43,8 +43,9 @@ devise:
   registrations:
     user:
       signed_up_but_not_approved: 'You have signed up successfully but your account has not been approved by your administrator yet'
-  failure:
-    not_approved: 'Your account has not been approved by your administrator yet.'
+  errors:
+    messages:
+      not_approved: 'Your account has not been approved by your administrator yet.'
 ```
 
 ## Controllers and Views
@@ -126,7 +127,7 @@ In the model (app/model/user.rb):
 def self.send_reset_password_instructions(attributes={})
   recoverable = find_or_initialize_with_errors(reset_password_keys, attributes, :not_found)
   if !recoverable.approved?
-    recoverable.errors.add(:base, I18n.t('devise.failure.not_approved'))
+    recoverable.errors.add(:base, :not_approved)
   elsif recoverable.persisted?
     recoverable.send_reset_password_instructions
   end
