@@ -125,12 +125,11 @@ In the model (app/model/user.rb):
 ```ruby
 def self.send_reset_password_instructions(attributes={})
   recoverable = find_or_initialize_with_errors(reset_password_keys, attributes, :not_found)
-  return recoverable unless recoverable.persisted?
-
-  if recoverable.approved?
+  if !recoverable.approved?
+    recoverable.errors[:base] << I18n.t("devise.failure.not_approved")
+  elsif recoverable.persisted?
     recoverable.send_reset_password_instructions
-  else
-    recoverable.errors.add(:base, 'devise.failure.not_approved')
   end
+  recoverable
 end
 ```
