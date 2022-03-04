@@ -134,4 +134,5 @@ def self.send_reset_password_instructions(attributes={})
     end
   end
   recoverable
+end
 ```
