@@ -34,7 +34,7 @@ Instead, here are 3 ways a `Log out` link will work:
 <%= button_to "Log out", destroy_user_session_path, method: :delete, data: { turbo: false } %>
 ```
 
-### Bonus
+## Bonus
 
 Here's a minimal set up for devise links that you might want to add to your app:
 
