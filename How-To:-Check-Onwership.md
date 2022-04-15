@@ -3,7 +3,7 @@ https://github.com/x1wins/tutorial-rails-rest-api#authorize
 
 - ApplicationController
 ```ruby
-class ApplicationController < ActionController::API
+    class ApplicationController < ActionController::API
       def is_owner user_id
         unless user_id == @current_user.id
           render json: nil, status: :forbidden
