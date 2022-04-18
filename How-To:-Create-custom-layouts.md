@@ -102,3 +102,5 @@ Rails.application.config.to_prepare do
   # And/or Sessions, Confirmations, Unlocks, Passwords
 end
 ```
+
+Another approach to assigning the Devise Mailer layout is to change the `config.parent_mailer` from `ActionMailer::Base` to a mailer defined within the application, for example: `ApplicationMailer`. 
