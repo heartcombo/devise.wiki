@@ -1,5 +1,10 @@
 A list of example Rails applications that demonstrate how to use Devise. When adding your own examples, please add both Rails and Devise versions to your descriptions.
 
+h2. Rails 7.0.0 Example
+
+|_. Author |_. Project |_. Comments |
+| Timothy Marias| "Devise with Rails 7":https://github.com/timothyjamesmarias/rails_7_devise_example | Rails 7, Devise 4.8.1 and Bootstrap |
+
 h2. Rails 6.0.0 Example
 
 |_. Author |_. Project |_. Comments |
