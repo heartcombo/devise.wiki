@@ -97,7 +97,7 @@ class PasswordsController < Devise::PasswordsController
   private
 
   def check_captcha
-    return if !verify_recaptcha # verify_recaptcha(action: 'password/reset') for v3
+    return if verify_recaptcha # verify_recaptcha(action: 'password/reset') for v3
 
     self.resource = resource_class.new
 
