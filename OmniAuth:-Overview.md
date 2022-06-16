@@ -240,6 +240,19 @@ During development, you'll need to restart your server when making changes to th
 
 # Troubleshooting
 
+### "Request phase initiated" doesn't trigger
+```shell
+bin/rails middleware
+```
+all configured strategies should appear in the middleware list, if not, maybe something is overwriting `config.omniauth :provider` like being nested in a block like this
+```ruby
+Rails.application.reloader.to_prepare do
+  ...
+  config.omniauth :provider
+  ...
+end
+```
+
 ### User didn't allow email permissions
 
 In the new Facebook login dialog the user can decline to provide email address.
