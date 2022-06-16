@@ -248,7 +248,7 @@ all configured strategies should appear in the middleware list, if not, maybe so
 ```ruby
 Rails.application.reloader.to_prepare do
   ...
-  config.omniauth :provider
+  config.omniauth :provider # BAD, DO NOT DEFINE STRATEGY INSIDE A BLOCK LIKE THIS
   ...
 end
 ```
