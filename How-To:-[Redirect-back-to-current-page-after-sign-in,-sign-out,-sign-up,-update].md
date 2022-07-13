@@ -70,7 +70,7 @@ class ApplicationController < ActionController::Base
 end
 ```
 
-The stored location is used by the [after_sign_in_path_for](https://github.com/plataformatec/devise/blob/master/lib/devise/controllers/helpers.rb#L213) helper. By setting it the helper will use it.
+The stored location is used by the [after_sign_in_path_for](https://github.com/plataformatec/devise/blob/master/lib/devise/controllers/helpers.rb#L215) helper. By setting it the helper will use it.
 
 In this case the user will be redirected to the last viewed page before he is authenticated. You can replace `request.fullpath` by anything you want.
 
