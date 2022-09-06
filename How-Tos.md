@@ -107,6 +107,7 @@ Feel free to add your own how-to and categorize it in this list.
 * [Configure a master password](https://github.com/plataformatec/devise/wiki/How-To:-Configure-a-master-password)
 * [Customize user account status validation when logging in](https://github.com/plataformatec/devise/wiki/How-To:-Customize-user-account-status-validation-when-logging-in)
 * [Disable user from destroying their account](https://github.com/plataformatec/devise/wiki/How-To:-Disable-user-from-destroying-their-account)
+* [Disable user from destroying their account (alternative method: by overwriting routes.rb)](https://github.com/plataformatec/devise/wiki/How-To:-Disable-user-from-destroying-their-account-alternative-method)
 * [Disallow previously used passwords](https://github.com/plataformatec/devise/wiki/How-To:-Disallow-previously-used-passwords)
 * [Dynamic user registration timeout](https://github.com/plataformatec/devise/wiki/How-To:-Add-timeout_in-value-dynamically)
 * [Embed users in your account model with Mongoid](https://github.com/plataformatec/devise/wiki/How-To:-Embed-users-in-your-account-model-with-Mongoid)
