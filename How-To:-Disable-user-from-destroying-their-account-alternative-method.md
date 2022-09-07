@@ -10,3 +10,5 @@ You can also achieve a similar result by overriding the paths in `config/routes.
 ```
 
 You can use this method to disable any other routes in Devise. 
+
+One drawback of this method is that the original route will still show up in `bin/rails routes` but if this does not bother you, then I think this is a simpler way to disable routes.
