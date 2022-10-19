@@ -146,9 +146,9 @@ end
 ```
 
 This method tries to find an existing user by the `provider` and `uid` fields. If no user is found, a new one is created with a random password and some extra information.
-Note that the [`first_or_create` method](http://apidock.com/rails/v3.2.1/ActiveRecord/Relation/first_or_create) automatically sets the `provider` and `uid` fields when creating a new user. The [`first_or_create!` method](http://apidock.com/rails/v3.2.1/ActiveRecord/Relation/first_or_create!) operates similarly, except that it will raise an Exception if the user record fails validation.
+Note that the [`find_or_create_by` method](https://api.rubyonrails.org/classes/ActiveRecord/Relation.html#method-i-find_or_create_by) automatically sets the `provider` and `uid` fields when creating a new user. The [`find_or_create_by!` method](https://api.rubyonrails.org/classes/ActiveRecord/Relation.html#method-i-find_or_create_by-21) operates similarly, except that it will raise an Exception if the user record fails validation.
 
-Additionally, note that using `first_or_create` won't update the data during a subsequent sign-in. If you want that, check out https://dev.to/rodreegez/creating-and-updating-users-with-omniauth-4b08
+Additionally, note that using `find_or_create_by` won't update the data during a subsequent sign-in. If you want that, check out https://dev.to/rodreegez/creating-and-updating-users-with-omniauth-4b08
  
 Notice that Devise's `RegistrationsController` by default calls `User.new_with_session` before building a resource. This means that, if we need to copy data from session whenever a user is initialized before sign up, we just need to implement `new_with_session` in our model. Here is an example that copies the facebook email if available:
 
