@@ -25,8 +25,13 @@ class ApplicationController < ActionController::Base
     # - The request is handled by a Devise controller such as Devise::SessionsController as that could cause an 
     #    infinite redirect loop.
     # - The request is an Ajax request as this can lead to very unexpected behaviour.
+    # - The request is not a Turbo Frame request ([turbo-rails](https://github.com/hotwired/turbo-rails/blob/main/app/controllers/turbo/frames/frame_request.rb))
     def storable_location?
-      request.get? && is_navigational_format? && !devise_controller? && !request.xhr? 
+      request.get? &&
+        is_navigational_format? &&
+        !devise_controller? &&
+        !request.xhr? &&
+        !turbo_frame_request?
     end
 
     def store_user_location!
@@ -123,6 +128,7 @@ class ApplicationController < ActionController::Base
     # - The request is handled by a Devise controller such as Devise::SessionsController as that could cause an 
     #    infinite redirect loop.
     # - The request is an Ajax request as this can lead to very unexpected behaviour.
+    # - The request is not a [Turbo Frame]( request
     def storable_location?
       request.get? && !devise_controller? && !request.xhr? 
     end
