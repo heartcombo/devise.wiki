@@ -34,6 +34,21 @@ Instead, here are 3 ways a `Log out` link will work:
 <%= button_to "Log out", destroy_user_session_path, method: :delete, data: { turbo: false } %>
 ```
 
+If you still need to use `rails-ujs` with Rails 7, the link_to links above will not work unless you add turbo_stream as a navigational format.
+
+Open config/initializers/devise.rb for editing. In the file, locate the Devise.setup block and add the following highlighted line (there might be other blocks of code inside the Devise.setup block, but you can ignore those):
+
+config/initializers/devise.rb
+```ruby
+Devise.setup do |config|
+  # ...
+
+  config.navigational_formats = ['*/*', :html, :turbo_stream]
+
+  # ...
+end
+```
+
 ## Bonus
 
 Here's a minimal set up for devise links that you might want to add to your app:
