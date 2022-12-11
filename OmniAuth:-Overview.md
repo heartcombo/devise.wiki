@@ -72,8 +72,12 @@ _OmniAuth 2.0+_ requires using HTTP `POST` as the request method to initiate the
 ```ruby
 <%= link_to "Sign in with Facebook", user_facebook_omniauth_authorize_path, method: :post %>
 
+# if you are getting a CORS error, and are using Turbo, you can disable it for this link:
+<%= link_to "Sign in with Facebook", user_facebook_omniauth_authorize_path, method: :post, data { turbo: false } %>
+
 # you can also switch to using `button_to`, which doesn't require rails-ujs for performing POST requests:
 <%= button_to "Sign in with Facebook", user_facebook_omniauth_authorize_path %>
+
 ```
 
 While it should still be possible to configure OmniAuth 2.0+ to continue accepting `GET` requests, it's really not advisable due to the [possibility of CSRF attacks](https://nvd.nist.gov/vuln/detail/CVE-2015-9284).
