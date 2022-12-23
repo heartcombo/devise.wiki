@@ -28,6 +28,11 @@ First, update the lockable configuration properties in `config/initializers/devi
   # Warn on the last attempt before the account is locked.
   config.last_attempt_warning = true
 ```
+Also you may need to set paranoid mode to false if the last attempt warning message does not show.
+NB this has other effects you should consider.
+```ruby
+  config.paranoid = false
+```
 
 Then, add devise `:lockable` to your `models/user.rb` file
 ```ruby
