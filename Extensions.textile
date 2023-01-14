@@ -32,6 +32,9 @@ h3. Mailing List Support
 
 h3. Miscellaneous
 
+*devise-api* -  It provides support for access tokens and refresh tokens, which allow you to authenticate API requests and keep the user's session active for a longer period of time on the client side
+"https://github.com/nejdetkadir/devise-api":https://github.com/nejdetkadir/devise-api
+
 *cantango* - Integrates Devise, Roles and CanCan with Permits for a Rails 3 app
 "http://github.com/kristianmandrup/cantango":http://github.com/kristianmandrup/cantango
 (Replaces *cream*, "http://github.com/kristianmandrup/cream":http://github.com/kristianmandrup/cream)
