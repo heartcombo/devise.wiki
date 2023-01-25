@@ -10,6 +10,8 @@
 <% end %>
 ```
 
+For Rails 7 with Turbo you will need to use `data: { "turbo-method": :delete }` instead of `method: :delete`.
+
 ### Advanced setup
 
 First add sign_in/out links, so the appropriate one will show up depending on whether the user is _already_ signed in:
