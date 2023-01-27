@@ -5,14 +5,16 @@
 To dynamically set the timeout for each user, you can define a method in the user model called `timeout_in` that
 returns the timeout value.
 
-    class User < ActiveRecord::Base
-      devise (...), :timeoutable
+```ruby
+class User < ActiveRecord::Base
+  devise (...), :timeoutable
 
-      def timeout_in
-       return 1.year if admin?
-       1.days
-      end
-    end
+  def timeout_in
+    return 1.year if admin?
+    1.day
+  end
+end
+```
 
 `timeout_in` should return a integer with the number of
 seconds (the `timedout?` method that devise uses calls the `ago` method on what `timeout_in`
