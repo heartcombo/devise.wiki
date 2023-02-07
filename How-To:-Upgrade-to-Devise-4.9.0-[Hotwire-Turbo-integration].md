@@ -83,6 +83,8 @@ Example:
 
 When copying the views to your app, you can just keep the version you need (rails-ujs or Turbo).
 
+_Note:_ [turbo-rails v1.3.0+](https://github.com/hotwired/turbo-rails/releases/tag/v1.3.0) should be used for `data: { turbo_confirm: "<message>" }` compatibility in buttons, prior to that you should use `form: { data: { turbo_confirm: "<message>" } }` so that the option gets set on the form wrapping the button. (it includes [Turbo 7.2.0](https://github.com/hotwired/turbo/releases/tag/v7.2.0), which contains this fix https://github.com/hotwired/turbo/pull/564 for that behavior.)
+
 #### `data-method` vs `data-turbo-method`
 
 The `data-method` option that sets the request method for link submissions needs to change to `data-turbo-method`. This is not necessary for `button_to` or `form`s since Turbo can handle those, but links used rails-ujs to submit and need to be changed to match Turbo now. 
