@@ -58,7 +58,7 @@ Most of the below information is relevant for anyone using the default Devise sh
 
 #### OmniAuth sign in links in the shared views changed to buttons
 
-OmniAuth "Sign in with" links where implemented using `method: :post` in order to send POST requests to the server that would then redirect to the OmniAuth provider, which required rails-ujs to work. This doesn't work with Turbo (i.e. via `data: { turbo_method: :post }`, as it will raise a CORS error when trying to follow the redirect after the POST fetch request.
+OmniAuth "Sign in with" links where implemented using `method: :post` in order to send POST requests to the server that would then redirect to the provider, which required rails-ujs to work. This doesn't work with Turbo (i.e. via `data: { turbo_method: :post }`, as it will raise a CORS error when trying to follow the redirect after the POST fetch request.
 
 To keep compatibility with both Hotwire/Turbo and rails-ujs by default in the shared views, these links were changed to buttons (using the `button_to` helper) that generate HTML forms with `method=POST`. Since rails-ujs is no longer the default for new Rails apps, this allows the OmniAuth buttons to work in both cases.
 
