@@ -1,3 +1,7 @@
+## Make sure you read the OmniAuth Overview first
+
+It's recommended to check out this [OmniAuth Overview](https://github.com/heartcombo/devise/wiki/OmniAuth:-Overview) for more information on OmniAuth in general, before proceeding. It shows a different integration example but gives a good idea of how it looks like.
+
 ## Setting up Omniauth for AzureAD
 
 I followed [this guide from medium](https://medium.com/committed-engineers/setup-azure-ad-oauth-2-0-with-ruby-on-rails-and-devise-39848e3ed532) with some modifications:
@@ -18,6 +22,8 @@ I used [the omniauth-azure-activedirectory-v2 gem](https://github.com/RIPGlobal/
 gem 'omniauth-azure-activedirectory-v2'
 ```
 Run `bundle install`.
+
+Note: with OmniAuth 2+ you probably need to install `omniauth-rails_csrf_protection` as well. Check the overview wiki for more info.
 
 2.) Configure Devise
 
@@ -93,14 +99,16 @@ The business logic above needs the following addition to the User model so that 
 end
 ```
 
-5.) Put a login link on your page (e.g. application.html.erb)
+5.) Put a link or button on your page (e.g. application.html.erb)
 
 I would suggest to add the `prompt: 'select_account'` option. This causes the login page at login.microsoft.com to prompt the user to always select his/her account. Without this option, the user might be silently logged in with the account currently active in the browser. See [the documentation on the `prompt` parameter for further information](https://docs.microsoft.com/en-us/azure/active-directory/develop/v2-oauth2-implicit-grant-flow#send-the-sign-in-request).
 
 ```
 # app/views/layouts/application.html.erb
-<%= link_to "Login", user_microsoft_omniauth_authorize_path(prompt: 'select_account'), class: 'navbar-link'  %>
+<%= button_to "Login", user_microsoft_omniauth_authorize_path(prompt: 'select_account'), class: 'navbar-link', method: :post %>
 ``` 
+
+Note: before OmniAuth 2 you were allowed to use `GET` requests, so your button/link might need to be tweaked accordingly depending on the OmniAuth version you're using.
 
 6.) Add routes:
 
