@@ -101,12 +101,12 @@ Example:
 <%= link_to "Sign out", destroy_user_session_path, method: :delete %>
 
 <%# works with Turbo %>
-<%= link_to "Sign out", destroy_user_session_path, data: { turbo_method: :delete } %>
 <%= button_to "Sign out", destroy_user_session_path, method: :delete %>
+<%= link_to "Sign out", destroy_user_session_path, data: { turbo_method: :delete } %>
 
 <%# works with rails-ujs and Turbo %>
-<%= link_to "Sign out", destroy_user_session_path, method: :delete, data: { turbo_method: :delete } %>
 <%= button_to "Sign out", destroy_user_session_path, method: :delete %>
+<%= link_to "Sign out", destroy_user_session_path, method: :delete, data: { turbo_method: :delete } %>
 ```
 
 Make sure your app uses the proper options if you're using links, or switch to buttons wrapped in a form for broader compatibility.
