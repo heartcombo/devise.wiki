@@ -73,15 +73,18 @@ Example:
 ```erb
 <%# works with rails-ujs but does not work with Turbo %>
 <%= button_to "Cancel my account", registration_path(resource_name), data: { confirm: "Are you sure?" }, method: :delete %>
+<%= link_to "Cancel my account", registration_path(resource_name), data: { confirm: "Are you sure?" }, method: :delete %>
 
 <%# works with Turbo but does not work with rails-ujs %>
 <%= button_to "Cancel my account", registration_path(resource_name), data: { turbo_confirm: "Are you sure?" }, method: :delete %>
+<%= link_to "Cancel my account", registration_path(resource_name), data: { turbo_confirm: "Are you sure?", turbo_method: :delete } %>
 
-<%# Devise implementation that works with both for compatibility %>
+<%# works with rails-ujs and Turbo %>
 <%= button_to "Cancel my account", registration_path(resource_name), data: { confirm: "Are you sure?", turbo_confirm: "Are you sure?" }, method: :delete %>
+<%= link_to "Cancel my account", registration_path(resource_name), data: { confirm: "Are you sure?", turbo_confirm: "Are you sure?", turbo_method: :delete }, method: :delete %>
 ```
 
-When copying the views to your app, you can just keep the version you need (rails-ujs or Turbo).
+Devise uses the `button_to` approach on its shared links for easier/better compatibility with both. When copying the views to your app, you can just keep the version you need (rails-ujs or Turbo). 
 
 _Note:_ [turbo-rails v1.3.0+](https://github.com/hotwired/turbo-rails/releases/tag/v1.3.0) should be used for `data: { turbo_confirm: "<message>" }` compatibility in buttons, prior to that you should use `form: { data: { turbo_confirm: "<message>" } }` so that the option gets set on the form wrapping the button. (it includes [Turbo 7.2.0](https://github.com/hotwired/turbo/releases/tag/v7.2.0), which [contains this fix](https://github.com/hotwired/turbo/pull/564) for that behavior.)
 
