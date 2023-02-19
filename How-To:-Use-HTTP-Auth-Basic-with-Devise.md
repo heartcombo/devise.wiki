@@ -34,5 +34,5 @@ This assumes that the user's password has been set to `"password"`. If you're us
 ``` yaml
 one:
   email: 'some@user.com'
-  encrypted_password: <%= Devise.bcrypt(User, 'password') %>
+  encrypted_password: <%= Devise::Encryptor.digest(User, 'password') %>
 ```
