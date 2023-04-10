@@ -33,6 +33,8 @@ end
 
 ```
 
+ps: in case you have the confirmable module enabled, you will need to call `user.confirm` before `sign_is user`.
+
 And you're off to the races!
 
 
