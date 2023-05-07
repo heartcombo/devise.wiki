@@ -57,6 +57,9 @@ h3. Miscellaneous
 *devise-basecamper* - Add basecamp-style subdomain scoped authentication
 "https://github.com/digitalopera/devise-basecamper":https://github.com/digitalopera/devise-basecamper
 
+*devise-passkeys* - Tiddle-style devise extension for passkeys support
+"https://github.com/ruby-passkeys/devise-passkeys":https://github.com/ruby-passkeys/devise-passkeys
+
 *devise-two-factor* - Barebones two-factor authentication support
 "https://github.com/tinfoil/devise-two-factor":https://github.com/tinfoil/devise-two-factor
 
