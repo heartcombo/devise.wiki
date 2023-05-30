@@ -33,7 +33,7 @@ end
 
 ```
 
-ps: in case you have the confirmable module enabled, you will need to call `user.confirm` before `sign_is user`.
+ps: in case you have the confirmable module enabled, you will need to call `user.confirm` before `sign_in user`.
 
 And you're off to the races!
 
