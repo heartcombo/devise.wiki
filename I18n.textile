@@ -116,7 +116,7 @@ h4. English (default)
 
 "https://github.com/plataformatec/devise/blob/master/config/locales/en.yml":https://github.com/plataformatec/devise/blob/master/config/locales/en.yml
 
-This fill will be added automatically when using the generator.
+This file will be added automatically when using the generator.
 
 h4. Estonian (devise.et.yml)
 
