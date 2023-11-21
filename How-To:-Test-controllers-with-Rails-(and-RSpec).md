@@ -1,4 +1,4 @@
-Check the [source](https://github.com/plataformatec/devise/blob/master/lib/devise/test/controller_helpers.rb) for the current best practice regarding controller testing with Devise.
+Check the [source](https://github.com/heartcombo/devise/blob/main/lib/devise/test/controller_helpers.rb) for the current best practice regarding controller testing with Devise.
 
 ## Controller tests (Minitest)
 
