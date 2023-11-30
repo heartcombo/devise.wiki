@@ -9,10 +9,15 @@ The easiest method is to provide your own controller as a subclass of a Devise c
 
 ```ruby
 # With custom single controller
-class User::RegistrationsController < Devise::RegistrationsController
+class Users::RegistrationsController < Devise::RegistrationsController
   layout "devise", only: [:edit]
 end
 
+# then add this to your routes:
+devise_for :users, controllers: { registrations: 'users/registrations' }
+```
+
+```
 # With custom Devise parent controller
 # config/initializers/devise.rb
 config.parent_controller = 'MyBaseDeviseController'
