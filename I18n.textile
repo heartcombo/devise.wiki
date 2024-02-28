@@ -322,6 +322,7 @@ h4. Swedish (devise.sv.yml)
 h4. Turkish (device.tr.yml)
 
 "https://gist.github.com/1564962":https://gist.github.com/1564962 by "@cihad":https://github.com/cihad
+"https://gist.github.com/ismailarilik/a422d1baebb5f19b03c50da825648771":https://gist.github.com/ismailarilik/a422d1baebb5f19b03c50da825648771 by "@ismailarilik":https://github.com/ismailarilik (Devise 4.9)
 
 h4. Vietnamese (devise.vi.yml)
 
