@@ -101,7 +101,7 @@ class User < ActiveRecord::Base
 end
 ```
 
-### Create a custom controller to pass subdomain
+#### Create a custom controller to pass subdomain
 
 To provide the subdomain in the attributes you need to define them in params like:
 
@@ -114,5 +114,18 @@ class Users::PasswordsController < Devise::PasswordsController
 
     super
   end
+end
+```
+
+#### Use custom controller for password resets
+
+Align your routes to use the new controller with something like this:
+
+```ruby
+# config/routes.rb
+Rails.application.routes.draw do
+   devise_for :users, controllers: {
+     passwords: "users/passwords"
+   }
 end
 ```
