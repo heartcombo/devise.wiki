@@ -3,6 +3,7 @@
 1. Modify the Devise-generated migration to remove the index on email uniqueness constraint
 2. Change login keys to include `:subdomain`
 3. Override Devise hook method `find_for_authentication`
+4. Override Devise hook method `send_reset_password_instructions`
 
 ### Modify migration
 
@@ -77,3 +78,41 @@ end
 ```
 
 Congrats, User login is now scoped to subdomain!
+
+
+### Password recovery with subdomain
+
+By default devise will query the user by email only. This won't work, if you have a user registered with same email for different subdomains.
+
+#### Overwrite Devise send reset password instructions
+
+```ruby
+# app/models/user.rb
+class User < ActiveRecord::Base
+  def self.send_reset_password_instructions(attributes = {})
+    # define extra condition to select the right user
+    recoverable = where(:email => attributes[:email], :subdomain => attributes[:subdomain])
+
+    # just copied from Devise::Models::Recoverable#send_reset_password_instructions
+    recoverable = recoverable.find_or_initialize_with_errors(reset_password_keys, attributes, :not_found)
+    recoverable.send_reset_password_instructions if recoverable.persisted?
+    recoverable
+  end
+end
+```
+
+### Create a custom controller to provide request
+
+To provide the subdomain in the attributes you need to define them in params like:
+
+```ruby
+# app/controllers/users/passwords_controller.rb
+class Users::PasswordsController < Devise::PasswordsController
+  def create
+    # set host to current request host. this will be passed to send_reset_password_instructions method in User.
+    params[:user][:host] = request.host
+
+    super
+  end
+end
+```
