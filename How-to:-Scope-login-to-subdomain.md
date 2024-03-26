@@ -101,7 +101,7 @@ class User < ActiveRecord::Base
 end
 ```
 
-### Create a custom controller to provide request
+### Create a custom controller to pass subdomain
 
 To provide the subdomain in the attributes you need to define them in params like:
 
@@ -110,7 +110,7 @@ To provide the subdomain in the attributes you need to define them in params lik
 class Users::PasswordsController < Devise::PasswordsController
   def create
     # set host to current request host. this will be passed to send_reset_password_instructions method in User.
-    params[:user][:host] = request.host
+    params[:user][:subdomain] = request.subdomain
 
     super
   end
