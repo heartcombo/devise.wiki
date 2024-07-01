@@ -19,7 +19,7 @@ First off: if you have questions about Devise, please search the Wiki and Google
 * Please try to reproduce the bug in devise test suite. Devise test suite is a Rails application as any other (check test/rails_app in the repository) making it easy to reproduce bugs;
 * Or try to isolate the bug in a smaller application and push it to github;
 
-Remember that this is an open-source project, and the contributions of volunteers have made it possible. Please be polite and provide as much information as possible so that we can help you!
+Remember that this is an open-source project, and the contributions of volunteers have made it possible. Please be polite and provide as much information as possible so that we can help you!!
 
 4) Our Issues Tracker is available here: 
 
