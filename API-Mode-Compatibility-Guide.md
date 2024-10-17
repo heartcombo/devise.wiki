@@ -4,11 +4,14 @@ This guide is meant to shine a bit of light onto deploying devise in Rails 'API-
 ## Assumptions
 Rails 'API-only' applications are defined as applications specifically configured as such (created with `rails new my-app --api-only` for instance) and where `Devise.parent_controller` extends from `ActionController::API` (and not `ActionController::Base`).
 
-Unless otherwise noted, all requests are expected to be JSON, eg.
+Unless otherwise noted, all requests are expected to be JSON, containing **BOTH** headers:
 ```
   Content-Type: 'application/json'
   Accept: 'application/json'
 ```
+
+To receive JSON responses, ensure that you haven't added JSON in the navigational formats in `config/initializers/devise.rb`
+
 ## Postman collection
 I've created a postman collection for testing this (points to a local rails server).
 [![Run in Postman](https://run.pstmn.io/button.svg)](https://app.getpostman.com/run-collection/03eb9dc02659fe7b85b5)
