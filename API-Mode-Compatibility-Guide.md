@@ -10,8 +10,6 @@ Unless otherwise noted, all requests are expected to be JSON, containing **BOTH*
   Accept: 'application/json'
 ```
 
-To receive JSON responses, ensure that you haven't added JSON in the navigational formats in `config/initializers/devise.rb`
-
 ## Postman collection
 I've created a postman collection for testing this (points to a local rails server).
 [![Run in Postman](https://run.pstmn.io/button.svg)](https://app.getpostman.com/run-collection/03eb9dc02659fe7b85b5)
