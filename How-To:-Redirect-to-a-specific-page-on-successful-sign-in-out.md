@@ -5,7 +5,7 @@ Imagine we have the following devise user `User`.
 # app/controllers/application_controller.rb
 ```ruby
 class ApplicationController < ActionController::Base
-  after_filter :store_action
+  after_action :store_action
   
   def store_action
     return unless request.get? 
