@@ -247,6 +247,7 @@ h4. Polish (devise.pl.yml)
 "https://gist.github.com/1685976":https://gist.github.com/1685976 by "@kszksz":https://github.com/kszksz (devise 2.0.0)
 "https://gist.github.com/1958933":https://gist.github.com/1958933 by "@Nowaker":https://github.com/nowaker (devise 2.0.1 + language fixes)
 "https://gist.github.com/mitfik/9299359":https://gist.github.com/mitfik/9299359 by "@mitfik":https://github.com/mitfik (devise >= 3.0 )
+"https://gist.github.com/Panczo/26f8ec543d7b596e535a14022e9d26e7":https://gist.github.com/Panczo/26f8ec543d7b596e535a14022e9d26e7 by "@Panczo":https://github.com/Panczo (Devise 4.9)
 
 h4. Portugal Portuguese (devise.pt-PT.yml)
 
