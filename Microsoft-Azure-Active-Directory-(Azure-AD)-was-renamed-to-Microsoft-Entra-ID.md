@@ -2,11 +2,11 @@
 
 It's recommended to check out this [OmniAuth Overview](https://github.com/heartcombo/devise/wiki/OmniAuth:-Overview) for more information on OmniAuth in general, before proceeding. It shows a different integration example but gives a good idea of how it looks like.
 
-## Setting up Omniauth for AzureAD
+## Setting up Omniauth for Microsoft Entra ID
 
 I followed [this guide from medium](https://medium.com/committed-engineers/setup-azure-ad-oauth-2-0-with-ruby-on-rails-and-devise-39848e3ed532) with some modifications:
 
-0.) Login to [portal.azure.com](https://portal.azure.com) and go to `Azure Active Directory -> App Registrations` and register your web application.
+0.) Login to [portal.azure.com](https://portal.azure.com) and go to `Microsoft Entra ID -> App Registrations` and register your web application.
 
 - Take note of the `client_id`, the `tenant_id` on the `Overview` dashboard.
 - Under `Authentication` add `http://localhost:3000/users/auth/microsoft/callback` and `https://<your domain>/users/auth/microsoft/callback`
