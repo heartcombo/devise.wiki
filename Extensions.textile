@@ -153,3 +153,6 @@ h3. External authentication integration
 
 *devise-jwt* - JWT token authentication with devise
 "https://github.com/waiting-for-dev/devise-jwt":https://github.com/waiting-for-dev/devise-jwt
+
+*devise-twilio-verify* - Adds two-factor authentication (2FA) support with SMS and TOTP through the Twilio Verify API
+"https://github.com/jayywolff/twilio-verify-devise":https://github.com/jayywolff/twilio-verify-devise
