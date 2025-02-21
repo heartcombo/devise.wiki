@@ -8,7 +8,7 @@ h2. Set default locale (config/application.rb)
 
 h3. Use the devise-i18n gem
 
-An effort to homogenize translations for devise is being made here: "https://github.com/tigrish/devise-i18n":https://github.com/tigrish/devise-i18n. Help translate on "Locale":https://www.localeapp.com/projects/377!
+An effort to homogenize translations for devise is being made here: "https://github.com/devise-i18n/devise-i18n":https://github.com/devise-i18n/devise-i18n. Help translate on "Locale":https://www.localeapp.com/projects/377!
 
 h3. Use a custom locale file
 
