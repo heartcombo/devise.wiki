@@ -1,6 +1,10 @@
 h2. Customize your own I18n solution. 
 
-One easy way is to overwrite "app/helpers/devise_helper.rb":https://github.com/plataformatec/devise/blob/master/app/helpers/devise_helper.rb, which is mentioned as "A simple way to show error messages for the current devise resource. If you need to customize this method, you can either overwrite it in your application helpers or copy the views to your application." in the comment.
+A simple way to customize error messages is by using the partial: <pre><code><%= render "devise/shared/error_messages", resource: resource %></code></pre>
+This partial is used by default to display error messages and makes customization easier. 
+To modify how errors are displayed, you can:
+* Copy the partial from Devise into your app/views folder for direct customization.
+* Run the following command to copy all Devise views into your app: <pre><code>rails g devise:views</code></pre>
 
 h2. Set default locale (config/application.rb)
 
@@ -8,7 +12,7 @@ h2. Set default locale (config/application.rb)
 
 h3. Use the devise-i18n gem
 
-An effort to homogenize translations for devise is being made here: "https://github.com/devise-i18n/devise-i18n":https://github.com/devise-i18n/devise-i18n. Help translate on "Locale":https://www.localeapp.com/projects/377!
+An effort to homogenize translations for devise is being made here: "https://github.com/devise-i18n/devise-i18n":https://github.com/devise-i18n/devise-i18n.
 
 h3. Use a custom locale file
 
