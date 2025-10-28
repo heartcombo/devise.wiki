@@ -26,7 +26,7 @@ After this you can generate Devise views using the following command:
 ```bash
 rails generate devise:views
 ```
-And then you’ll need to modify the views in `app/views/devise/sessions/new.html.erb` and `app/views/devise/registrations/new.html.erb` to use the new form field.
+And then you’ll need to modify the views in `app/views/devise/sessions/new.html.erb` and `app/views/devise/registrations/new.html.erb` to use the new form field. Don't miss changing the field type from `f.email_field` to `f.text_field` to avoid running afoul of browser validation.
 
 Finally, you might need to change the error message that gets shown to the users if they provide incorrect credentials or when they are not found. You do this in `config/locales/devise.en.yml`. Look for the following:
 ```yml
