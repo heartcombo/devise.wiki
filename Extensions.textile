@@ -104,6 +104,9 @@ h3. Miscellaneous
 *castle_devise* - prevent bot registrations and account takeover attacks with "Castle":https://castle.io
 "https://github.com/castle/castle_devise":https://github.com/castle/castle_devise
 
+*devise-webauthn* - authentication with passkeys and two factor authentication with security keys.
+"https://github.com/cedarcode/devise-webauthn":https://github.com/cedarcode/devise-webauthn
+
 h3. External authentication integration
 
 *devise-browserid* - Adds support for Mozilla Persona / BrowserID authentication. 
