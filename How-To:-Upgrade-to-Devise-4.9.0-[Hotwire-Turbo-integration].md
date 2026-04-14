@@ -14,9 +14,9 @@ From the [Turbo documentation on form submissions](https://turbo.hotwired.dev/ha
 
 > After a stateful request from a form submission, Turbo Drive expects the server to return an [HTTP 303 redirect response](https://en.wikipedia.org/wiki/HTTP_303), which it will then follow and use to navigate and update the page without reloading.
 >
-> The exception to this rule is when the response is rendered with either a 4xx or 5xx status code. This allows form validation errors to be rendered by having the server respond with `422 Unprocessable Entity` and a broken server to display a “Something Went Wrong” screen on a `500 Internal Server Error`.
+> The exception to this rule is when the response is rendered with either a 4xx or 5xx status code. This allows form validation errors to be rendered by having the server respond with `422 Unprocessable Content` and a broken server to display a “Something Went Wrong” screen on a `500 Internal Server Error`.
 
-Devise (and Responders) have historically responded with `200 OK` for form validation errors, and redirected with `302 Found`, both of which have been the Rails defaults for rendering and redirects. Since Hotwire/Turbo, Rails has been changing its defaults to better match this new expected behavior of responding with `422 Unprocessable Entity` and redirecting non-GET requests with `303 See Other`.
+Devise (and Responders) have historically responded with `200 OK` for form validation errors, and redirected with `302 Found`, both of which have been the Rails defaults for rendering and redirects. Since Hotwire/Turbo, Rails has been changing its defaults to better match this new expected behavior of responding with `422 Unprocessable Content` and redirecting non-GET requests with `303 See Other`.
 
 For better Hotwire / Turbo integration and these new defaults, Devise requires the latest [`Responders`](https://github.com/heartcombo/responders) version (v3.1.0 or higher), which allows configuring the status used for validation error responses (`error_status`) and for redirects after POST/PUT/PATCH/DELETE requests (`redirect_status`).
 
@@ -26,13 +26,13 @@ Newly generated apps (running the `rails generate devise:install`) will be setup
 # config/initializers/devise.rb
 Devise.setup do |config|
   # ...
-  config.responder.error_status = :unprocessable_entity
+  config.responder.error_status = :unprocessable_content
   config.responder.redirect_status = :see_other
   # ...
 end
 ```
 
-For backwards compatibility, Devise is configured internally with `error_status` as `:ok` (`200 OK`), and `redirect_status` as `:found` (`302 Found`). Configuring it like above would set the error and redirect statuses to `422 Unprocessable Entity` and `303 See Other` respectively, to match the behavior expected by Hotwire/Turbo.
+For backwards compatibility, Devise is configured internally with `error_status` as `:ok` (`200 OK`), and `redirect_status` as `:found` (`302 Found`). Configuring it like above would set the error and redirect statuses to `422 Unprocessable Content` and `303 See Other` respectively, to match the behavior expected by Hotwire/Turbo.
 
 Trying to set these configs on the latest Devise but with an older version of Responders that does not support them, will issue a warning and have no effect.
 
