@@ -122,6 +122,16 @@ See [this SO question](http://stackoverflow.com/questions/18623661/why-is-capyba
 
 Some more up to date shared DB connection details are [here](https://gist.github.com/josevalim/470808)
 
+## Flaky logins with JavaScript drivers (login "randomly" lost)
+
+If you use a JavaScript driver (Cuprite, or Selenium + Chrome), you may occasionally see a spec fail with the user **logged out** despite a `login_as` in the `before` block — you land on the sign-in page instead of the page under test, and it passes on a re-run.
+
+`login_as` doesn't log in immediately; it queues a one-shot block on `Warden._on_next_request`, applied to the **first non-asset request to reach Warden**. With a JS driver, a request leaking from the *previous* example (an in-flight XHR the browser hadn't finished when Capybara reset the session) can reach Warden before your own `visit` and consume that queued login against a throw-away session, leaving your real request unauthenticated.
+
+Note the usual `Warden.test_reset!` in an `after` hook does **not** address this — it clears *stale queued logins*, but here a stale *request* consumes a *fresh* login. See [teamcapybara/capybara#702](https://github.com/teamcapybara/capybara/issues/702) and [#1692](https://github.com/teamcapybara/capybara/issues/1692) for the underlying race.
+
+One robust fix is to bind the queued login to the request your example actually makes, using a marker HTTP header (a leaked request can't carry it — Chrome won't add a header to an already-dispatched request), and apply the login only to the request carrying it. This keeps one-shot semantics, so logout still works. A drop-in module and a deterministic reproduction spec are available here: https://gist.github.com/maikels-agent/646c8b29cf381156e5719d5e7e450771
+
 ----
 Good luck and happy testing. 
 [Blog post with more details](http://schneems.com/post/15948562424/speed-up-capybara-tests-with-devise)
