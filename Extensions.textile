@@ -104,6 +104,9 @@ h3. Miscellaneous
 *castle_devise* - prevent bot registrations and account takeover attacks with "Castle":https://castle.io
 "https://github.com/castle/castle_devise":https://github.com/castle/castle_devise
 
+*devise-cloudflare-turnstile* - Protect Devise forms with "Cloudflare Turnstile":https://developers.cloudflare.com/turnstile/ (CAPTCHA alternative). Auto-injects the widget and verifies responses with no Devise view or controller changes.
+"https://github.com/vkononov/devise-cloudflare-turnstile":https://github.com/vkononov/devise-cloudflare-turnstile
+
 *devise-webauthn* - authentication with passkeys and two factor authentication with security keys.
 "https://github.com/cedarcode/devise-webauthn":https://github.com/cedarcode/devise-webauthn
 
